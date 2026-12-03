@@ -7,9 +7,11 @@
   markets, listed infrastructure, commodities and bitcoin on one basis (1D/1M/3M/6M/1Y/YTD, local currency),
   with total return (Yahoo adjusted close) for ETFs and stocks; currency returns vs USD so the page can show
   USD returns; VIX, MOVE and DXY levels; ICE BofA option-adjusted spreads from FRED.
-- US Treasury par yield curve (home.treasury.gov CSV): latest + 1M/3M/6M/1Y-ago curves.
-- US inflation: CPI and core CPI from the BLS public API (NSA for y/y, SA for m/m, as BLS reports them);
+- US Treasury par yield curve (home.treasury.gov CSV, FRED H.15 series as fallback and for missing look-backs):
+  latest + 1M/3M/6M/1Y-ago curves.
+- US inflation: CPI and core CPI from FRED (BLS data; NSA for y/y, SA for m/m), BLS public API as fallback;
   PCE and core PCE from FRED (SA, BEA basis). 13 months of y/y plus latest m/m.
+- FRED goes through the official API when the FRED_API_KEY secret is set.
 - UK 5Y and 10Y par yields (Bank of England IADB): latest + 1M/3M/6M/1Y ago.
 - Money markets, daily: SOFR (New York Fed API, FRED fallback), 12M Euribor (EMMI fixings via
   euribor-rates.eu), TIIE 28 days and TIIE de Fondeo (Banxico SIE).
@@ -155,41 +157,62 @@ def quote_block(rows, dec_map=None):
     return out
 
 
+# US Treasury par curve: Treasury's own CSV first (same-day), FRED's H.15 constant-maturity series as fallback and
+# for look-backs Treasury's files lack. FRED carries the same par yields, published one business day later.
+FRED_UST = [("3M", "DGS3MO"), ("6M", "DGS6MO"), ("1Y", "DGS1"), ("2Y", "DGS2"), ("5Y", "DGS5"), ("10Y", "DGS10"),
+            ("30Y", "DGS30")]
+
+
+def ust_frame_fred():
+    start = dt.date.today() - dt.timedelta(days=430)
+    df = pd.DataFrame({t: fred_series(sid, start=start) for t, sid in FRED_UST})
+    return df.dropna(how="all").sort_index()
+
+
+def curve_at(df, cols, d):
+    sub = df[df.index <= pd.Timestamp(d)]
+    if sub.empty:
+        return None, None
+    row = sub.iloc[-1]
+    pts = [{"t": t, "y": (round(float(row[c]), 2) if c in row and pd.notna(row[c]) else None)} for t, c in cols]
+    return sub.index[-1].date(), pts
+
+
 def treasury():
     today = dt.date.today()
-    frames = []
-    missing = []
+    frames, missing = [], []
     for y in (today.year - 1, today.year):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
                f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-        try:  # a failed prior-year file (404 since Dec 2026) only costs the 1Y look-back
-            r = get_retry(url, tries=2 if y < today.year else 4)
+        try:  # both years returned 404 on 3 Dec 2026; FRED covers what is missing
+            r = get_retry(url, tries=2, timeout=60)
             frames.append(pd.read_csv(io.StringIO(r.text)))
         except Exception as e:
-            if y == today.year:
-                raise
             missing.append(f"{y}: {repr(e)[:120]}")
-            log("treasury: prior-year file failed, continuing without it", y)
-    df = pd.concat(frames)
-    df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
-    df = df.set_index("Date").sort_index()
-
-    def curve_at(d):
-        sub = df[df.index <= pd.Timestamp(d)]
-        if sub.empty:
-            return None, None
-        row = sub.iloc[-1]
-        pts = [{"t": t, "y": (round(float(row[c]), 2) if c in row and pd.notna(row[c]) else None)} for t, c in UST_COLS]
-        return sub.index[-1].date(), pts
-
-    last_d, pts = curve_at(df.index[-1])
-    hist = []
+            log("treasury: file failed", y)
+    fred_cols = [(t, t) for t, _ in FRED_UST]
+    if not any(f"{today.year}:" in m for m in missing):
+        df = pd.concat(frames)
+        df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
+        df = df.set_index("Date").sort_index()
+        cols, via = UST_COLS, "Treasury"
+    else:
+        df, cols, via = ust_frame_fred(), fred_cols, "FRED"
+    last_d, pts = curve_at(df, cols, df.index[-1])
+    hist, fdf = [], None
     for k, n in HORIZONS:
-        d, p = curve_at(months_back(last_d, n))
+        d, p = curve_at(df, cols, months_back(last_d, n))
+        if not d and via == "Treasury":  # prior-year file missing: take the look-back from FRED
+            try:
+                fdf = ust_frame_fred() if fdf is None else fdf
+                d, p = curve_at(fdf, fred_cols, months_back(last_d, n))
+            except Exception as e:
+                missing.append(f"FRED look-back {k}: {repr(e)[:80]}")
         if d:
             hist.append({"k": k, "d": d.isoformat(), "pts": p})
-    return {"asOf": last_d.isoformat(), "curve": pts, "hist": hist, "missing": missing,
-            "src": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"}
+    src = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+           if via == "Treasury" else "https://fred.stlouisfed.org/series/DGS10 (H.15, DGS3MO to DGS30)")
+    return {"asOf": last_d.isoformat(), "curve": pts, "hist": hist, "via": via, "missing": missing, "src": src}
 
 
 def get_retry(url, tries=4, timeout=120):
@@ -285,7 +308,17 @@ def infl_from(s, sm, labels):
 
 
 def cpi_block():
+    """FRED (BLS data, NSA for y/y and SA for m/m) first; the BLS public API as fallback."""
     out = {}
+    try:
+        start = dt.date.today() - dt.timedelta(days=900)
+        for key, nsa, sa in (("CPI", "CPIAUCNS", "CPIAUCSL"), ("Core CPI", "CPILFENS", "CPILFESL")):
+            out[key] = infl_from(fred_series(nsa, start=start), fred_series(sa, start=start),
+                                 {"source": "FRED (BLS data)", "yoySeries": nsa, "momSeries": sa})
+        return out
+    except Exception as e:
+        log("CPI via FRED failed, using BLS:", repr(e)[:120])
+        out = {}
     for key, nsa, sa in (("CPI", "CUUR0000SA0", "CUSR0000SA0"), ("Core CPI", "CUUR0000SA0L1E", "CUSR0000SA0L1E")):
         out[key] = infl_from(bls_series(nsa), bls_series(sa),
                              {"source": "BLS", "yoySeries": nsa, "momSeries": sa})
