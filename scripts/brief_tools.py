@@ -111,7 +111,10 @@ def apply_us_curve(ed, mk, log):
     D = ust["asOf"]
     tn = [p["t"] for p in us.get("curve", [])] or [p["t"] for p in ust["curve"]]
     us["curve"] = [p for p in ust["curve"] if p["t"] in tn]
-    us["curveAsOf"] = f"{short(D)} · US Treasury par curve"
+    us["curveAsOf"] = f"{short(D)} · US Treasury par curve" + (" (via FRED)" if ust.get("via") == "FRED" else "")
+    if ust.get("via") == "FRED":
+        log.append(f"US CURVE FROM FRED (Treasury file failed: {'; '.join(ust.get('missing', []))[:160]}): "
+                   f"as of {D}, one business day behind Treasury; fine to use, mention it in notes")
     us["curveHist"] = [{"k": h["k"], "d": h["d"], "pts": [p for p in h["pts"] if p["t"] in tn]} for h in ust.get("hist", [])]
     y = {p["t"]: p["y"] for p in us["curve"]}
     for r in us.get("rows", []):
