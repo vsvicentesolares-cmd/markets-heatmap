@@ -2,7 +2,11 @@
 """Daily market data for the Daily Markets Brief (written to data/markets.json).
 
 - Indices, FX, commodities: Yahoo Finance daily closes (yfinance). Changes vs the last close
-  on or before the same calendar date 1, 6 and 12 months earlier; YTD vs last close of prior year.
+  on or before the same calendar date 1, 3, 6 and 12 months earlier; YTD vs last close of prior year.
+- Cross-asset (xasset): equities, government bonds, IG and high-yield credit, real estate, listed private
+  markets, listed infrastructure, commodities and bitcoin on one basis (1D/1M/3M/6M/1Y/YTD, local currency),
+  with total return (Yahoo adjusted close) for ETFs and stocks; currency returns vs USD so the page can show
+  USD returns; VIX, MOVE and DXY levels; ICE BofA option-adjusted spreads from FRED.
 - US Treasury par yield curve (home.treasury.gov CSV): latest + 1M/3M/6M/1Y-ago curves.
 - US inflation: CPI and core CPI from the BLS public API (NSA for y/y, SA for m/m, as BLS reports them);
   PCE and core PCE from FRED (SA, BEA basis). 13 months of y/y plus latest m/m.
@@ -68,10 +72,14 @@ SESSION = {"^GSPC": ("America/New_York", 16, 20), "^NDX": ("America/New_York", 1
            "^IBEX": ("Europe/Madrid", 17, 55), "^FTSE": ("Europe/London", 16, 55),
            "^STOXX50E": ("Europe/Berlin", 17, 50), "^N225": ("Asia/Tokyo", 15, 50)}
 DEFAULT_SESSION = ("America/New_York", 17, 20)  # FX day and CME/ICE futures settle by ~17:00 New York
+SUFFIX_SESSION = {".DE": ("Europe/Berlin", 17, 55), ".AS": ("Europe/Amsterdam", 17, 55),
+                  ".MC": ("Europe/Madrid", 17, 55), ".ST": ("Europe/Stockholm", 17, 50),
+                  ".L": ("Europe/London", 16, 55), ".MX": ("America/Mexico_City", 15, 20)}
 
 
 def complete_sessions(s, sym, now=None):
-    tz, hh, mm = SESSION.get(sym, DEFAULT_SESSION)
+    suf = "." + sym.rsplit(".", 1)[1] if "." in sym and not sym.startswith("^") else ""
+    tz, hh, mm = SESSION.get(sym) or SUFFIX_SESSION.get(suf, DEFAULT_SESSION)
     now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ZoneInfo(tz))
     today = now.date()
     closed = (now.hour, now.minute) >= (hh, mm)
@@ -83,10 +91,49 @@ def pct(a, b):
     return round((a / b - 1) * 100, 2) if (a is not None and b) else None
 
 
+RET_KEYS = (("m1", 1), ("m3", 3), ("m6", 6), ("y1", 12))
+
+
+def clean_series(col, sym, weekdays=True):
+    s = col[sym].dropna() if sym in col.columns else pd.Series(dtype=float)
+    s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
+    if weekdays:
+        s = s[s.index.dayofweek < 5]  # Yahoo sometimes adds a Sunday bar for FX
+    return complete_sessions(s, sym)
+
+
+def series_stats(s, last_d=None):
+    """Returns over 1D/1M/3M/6M/1Y/YTD from a date-indexed Series (anchors: last close on or before the
+    same calendar date; null if none within 7 days). last_d pins the end date (default: last bar)."""
+    if last_d is not None:
+        s = s[s.index <= pd.Timestamp(last_d)]
+    if len(s) < 2:
+        return None
+    last_d, last = s.index[-1].date(), float(s.iloc[-1])
+    rec = {"d": last_d.isoformat(), "last": last, "d1": pct(last, float(s.iloc[-2])), "anchors": {}, "vals": {}}
+    for key, n in RET_KEYS:
+        tgt = months_back(last_d, n)
+        ad, av = on_or_before(s, tgt)
+        ok = ad and (tgt - ad).days <= 7
+        rec[key] = pct(last, av) if ok else None
+        rec["anchors"][key] = ad.isoformat() if ad else None
+        rec["vals"][key] = av if ok else None
+    ad, av = on_or_before(s, dt.date(last_d.year - 1, 12, 31))
+    ok = ad and ad.year == last_d.year - 1
+    rec["ytd"] = pct(last, av) if ok else None
+    rec["anchors"]["ytd"] = ad.isoformat() if ad else None
+    rec["vals"]["ytd"] = av if ok else None
+    rec["vals"]["d1"] = float(s.iloc[-2])
+    return rec
+
+
+def yf_download(syms):
+    return yf.download(sorted(set(syms)), period="2y", interval="1d", auto_adjust=False, group_by="column",
+                       threads=True, progress=False)
+
+
 def quote_block(rows, dec_map=None):
-    syms = [r[1] for r in rows]
-    df = yf.download(syms, period="2y", interval="1d", auto_adjust=False, group_by="column",
-                     threads=True, progress=False)
+    df = yf_download([r[1] for r in rows])
     close = df["Close"]
     out = []
     for r in rows:
@@ -94,25 +141,16 @@ def quote_block(rows, dec_map=None):
         rec = {"n": name, "sym": sym}
         if len(r) > 2:
             rec["unit"] = r[2]
-        s = close[sym].dropna() if sym in close.columns else pd.Series(dtype=float)
-        s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
-        s = s[s.index.dayofweek < 5]  # Yahoo sometimes adds a Sunday bar for FX
-        s = complete_sessions(s, sym)
-        if len(s) < 2:
+        st = series_stats(clean_series(close, sym))
+        if not st:
             rec["error"] = "no data"
             out.append(rec)
             continue
-        last_d, last = s.index[-1].date(), float(s.iloc[-1])
-        prev = float(s.iloc[-2])
-        rec.update({"d": last_d.isoformat(), "lvl": round(last, (dec_map or {}).get(name, 4 if last < 50 else 2)),
-                    "d1": pct(last, prev), "anchors": {}})
-        for key, n in (("m1", 1), ("m6", 6), ("y1", 12)):
-            ad, av = on_or_before(s, months_back(last_d, n))
-            rec[key] = pct(last, av) if ad and (months_back(last_d, n) - ad).days <= 7 else None
-            rec["anchors"][key] = ad.isoformat() if ad else None
-        ad, av = on_or_before(s, dt.date(last_d.year - 1, 12, 31))
-        rec["ytd"] = pct(last, av) if ad and ad.year == last_d.year - 1 else None
-        rec["anchors"]["ytd"] = ad.isoformat() if ad else None
+        last = st["last"]
+        rec.update({"d": st["d"], "lvl": round(last, (dec_map or {}).get(name, 4 if last < 50 else 2)),
+                    "d1": st["d1"], "anchors": st["anchors"]})
+        for k in ("m1", "m3", "m6", "y1", "ytd"):
+            rec[k] = st[k]
         out.append(rec)
     return out
 
@@ -120,11 +158,18 @@ def quote_block(rows, dec_map=None):
 def treasury():
     today = dt.date.today()
     frames = []
+    missing = []
     for y in (today.year - 1, today.year):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
                f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-        r = get_retry(url)
-        frames.append(pd.read_csv(io.StringIO(r.text)))
+        try:  # a failed prior-year file (404 since Dec 2026) only costs the 1Y look-back
+            r = get_retry(url, tries=2 if y < today.year else 4)
+            frames.append(pd.read_csv(io.StringIO(r.text)))
+        except Exception as e:
+            if y == today.year:
+                raise
+            missing.append(f"{y}: {repr(e)[:120]}")
+            log("treasury: prior-year file failed, continuing without it", y)
     df = pd.concat(frames)
     df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
     df = df.set_index("Date").sort_index()
@@ -143,7 +188,7 @@ def treasury():
         d, p = curve_at(months_back(last_d, n))
         if d:
             hist.append({"k": k, "d": d.isoformat(), "pts": p})
-    return {"asOf": last_d.isoformat(), "curve": pts, "hist": hist,
+    return {"asOf": last_d.isoformat(), "curve": pts, "hist": hist, "missing": missing,
             "src": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"}
 
 
@@ -161,8 +206,9 @@ def get_retry(url, tries=4, timeout=120):
     raise last
 
 
-def fred_series(sid):
-    r = get_retry(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", tries=2, timeout=45)
+def fred_series(sid, start=None, tries=2, timeout=45):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}" + (f"&cosd={start.isoformat()}" if start else "")
+    r = get_retry(url, tries=tries, timeout=timeout)
     df = pd.read_csv(io.StringIO(r.text))
     dcol = df.columns[0]
     s = pd.to_numeric(df[sid], errors="coerce")
@@ -215,7 +261,7 @@ def cpi_block():
 def pce_block():
     out = {}
     for key, sid in (("PCE", "PCEPI"), ("Core PCE", "PCEPILFE")):
-        s = fred_series(sid)
+        s = fred_series(sid, start=dt.date.today() - dt.timedelta(days=900), tries=3, timeout=60)
         out[key] = infl_from(s, s, {"source": "FRED", "yoySeries": sid, "momSeries": sid})
     return out
 
@@ -506,10 +552,122 @@ def sie_tiie_block():
     return out
 
 
+# ---------------------------------------------------------------- cross-asset
+# id, name, Yahoo candidates (first with data wins; EUR lines for UCITS ETFs), asset class, region, market
+# (DM/EM/Global), basis (TR = adjusted close incl. distributions, P = price), currency.
+XASSET = [
+    ("spx", "S&P 500", ["^GSPC"], "Equities", "US", "DM", "P", "USD"),
+    ("sx5e", "Euro Stoxx 50", ["^STOXX50E"], "Equities", "Europe", "DM", "P", "EUR"),
+    ("ibex", "IBEX 35", ["^IBEX"], "Equities", "Spain", "DM", "P", "EUR"),
+    ("ftse", "FTSE 100", ["^FTSE"], "Equities", "UK", "DM", "P", "GBP"),
+    ("ipc", "S&P/BMV IPC", ["^MXX"], "Equities", "Mexico", "EM", "P", "MXN"),
+    ("n225", "Nikkei 225", ["^N225"], "Equities", "Japan", "DM", "P", "JPY"),
+    ("ust", "US Treasuries (GOVT)", ["GOVT"], "Government bonds", "US", "DM", "TR", "USD"),
+    ("egb", "Euro govt bonds (IEGA)", ["EUNH.DE", "IEGA.AS"], "Government bonds", "Europe", "DM", "TR", "EUR"),
+    ("usig", "US IG corporates (LQD)", ["LQD"], "IG credit", "US", "DM", "TR", "USD"),
+    ("euig", "Euro IG corporates (IEAC)", ["EUN5.DE", "IEAC.AS"], "IG credit", "Europe", "DM", "TR", "EUR"),
+    ("ushy", "US high yield (HYG)", ["HYG"], "High yield", "US", "DM", "TR", "USD"),
+    ("euhy", "Euro high yield (IHYG)", ["EUNW.DE", "IHYG.AS"], "High yield", "Europe", "DM", "TR", "EUR"),
+    ("usre", "US REITs (VNQ)", ["VNQ"], "Real estate", "US", "DM", "TR", "USD"),
+    ("eure", "European property (IPRP)", ["IQQP.DE", "IPRP.AS"], "Real estate", "Europe", "DM", "TR", "EUR"),
+    ("mrl", "Merlin Properties (MRL)", ["MRL.MC"], "Real estate", "Spain", "DM", "TR", "EUR"),
+    ("funo", "Fibra Uno (FUNO11)", ["FUNO11.MX"], "Real estate", "Mexico", "EM", "TR", "MXN"),
+    ("bx", "Blackstone (BX)", ["BX"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("kkr", "KKR", ["KKR"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("apo", "Apollo (APO)", ["APO"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("eqt", "EQT", ["EQT.ST"], "Listed private markets", "Europe", "DM", "TR", "SEK"),
+    ("psp", "Global listed PE (PSP)", ["PSP"], "Listed private markets", "Global", "Global", "TR", "USD"),
+    ("igf", "Global listed infra (IGF)", ["IGF"], "Listed infrastructure", "Global", "Global", "TR", "USD"),
+    ("brent", "Brent", ["BZ=F"], "Commodities", "Global", "Global", "P", "USD"),
+    ("wti", "WTI", ["CL=F"], "Commodities", "US", "Global", "P", "USD"),
+    ("gold", "Gold", ["GC=F"], "Commodities", "Global", "Global", "P", "USD"),
+    ("btc", "Bitcoin", ["BTC-USD"], "Crypto", "Global", "Global", "P", "USD"),
+]
+# Currency returns vs USD for the page's USD view; "inv" = quoted as USD/XXX.
+XFX = [("EUR", "EURUSD=X", False), ("GBP", "GBPUSD=X", False), ("MXN", "MXN=X", True),
+       ("JPY", "JPY=X", True), ("SEK", "SEK=X", True)]
+XGAUGE = [("vix", "VIX", "^VIX", "pts"), ("move", "MOVE", "^MOVE", "pts"), ("dxy", "DXY", "DX-Y.NYB", "pct")]
+# ICE BofA option-adjusted spreads (FRED, % -> bp)
+XOAS = [("usig", "US IG OAS", "BAMLC0A0CM"), ("ushy", "US HY OAS", "BAMLH0A0HYM2"),
+        ("euhy", "Euro HY OAS", "BAMLHE00EHYIOAS")]
+RKEYS = ("d1", "m1", "m3", "m6", "y1", "ytd")
+
+
+def xasset_block():
+    syms = [c for r in XASSET for c in r[2]] + [x[1] for x in XFX] + [g[2] for g in XGAUGE]
+    df = yf_download(syms)
+    close, adj = df["Close"], df["Adj Close"] if "Adj Close" in df.columns.get_level_values(0) else df["Close"]
+    rows, errs = [], []
+    for rid, name, cands, ac, reg, mkt, basis, ccy in XASSET:
+        rec = {"id": rid, "n": name, "ac": ac, "reg": reg, "mkt": mkt, "basis": basis, "ccy": ccy}
+        for sym in cands:
+            wk = not sym.endswith("-USD")  # bitcoin trades every day
+            st = series_stats(clean_series(adj if basis == "TR" else close, sym, weekdays=wk))
+            if not st:
+                continue
+            rec.update({"sym": sym, "d": st["d"], "lvl": round(st["last"], 2)})
+            for k in RKEYS:
+                rec[k] = st[k]
+            if basis == "TR":  # price-only 1Y for a check that distributions are in the adjusted close
+                px = series_stats(clean_series(close, sym, weekdays=wk), st["d"])
+                rec["y1px"] = px["y1"] if px else None
+            break
+        else:
+            rec["error"] = "no data for " + ", ".join(cands)
+            errs.append(name)
+        rows.append(rec)
+    fx = {"USD": {k: 0.0 for k in RKEYS}}
+    for ccy, sym, inv in XFX:
+        st = series_stats(clean_series(close, sym))
+        if not st:
+            errs.append("FX " + ccy)
+            continue
+        fx[ccy] = {"d": st["d"]}
+        for k in RKEYS:
+            v = st[k]
+            fx[ccy][k] = None if v is None else (round((1 / (1 + v / 100) - 1) * 100, 2) if inv else v)
+    gauges = []
+    for gid, name, sym, unit in XGAUGE:
+        st = series_stats(clean_series(close, sym))
+        if not st:
+            errs.append(name)
+            gauges.append({"id": gid, "n": name, "sym": sym, "error": "no data"})
+            continue
+        g = {"id": gid, "n": name, "sym": sym, "unit": unit, "d": st["d"], "lvl": round(st["last"], 2)}
+        for k in RKEYS:
+            if unit == "pct":
+                g[k] = st[k]
+            else:
+                b = st["vals"].get(k)
+                g[k] = round(st["last"] - b, 2) if b is not None else None
+        gauges.append(g)
+    oas = []
+    start = dt.date.today() - dt.timedelta(days=420)
+    for oid, name, sid in XOAS:
+        try:
+            s = fred_series(sid, start=start, tries=3, timeout=60).dropna()
+            st = series_stats(s)
+            if not st:
+                raise ValueError("too few points")
+            o = {"id": oid, "n": name, "sid": sid, "d": st["d"], "bp": round(st["last"] * 100)}
+            for k in RKEYS:
+                b = st["vals"].get(k)
+                o[k] = round((st["last"] - b) * 100) if b is not None else None
+            oas.append(o)
+        except Exception as e:
+            errs.append(f"{name}: {repr(e)[:80]}")
+            oas.append({"id": oid, "n": name, "sid": sid, "error": repr(e)[:120]})
+    return {"rows": rows, "fx": fx, "gauges": gauges, "oas": oas, "errors": errs,
+            "method": "Yahoo Finance daily closes in local currency; TR rows use the adjusted close (distributions "
+                      "reinvested), P rows are price only (equity indices exclude dividends). 1M/3M/6M/1Y vs the last "
+                      "close on or before the same date 1, 3, 6 and 12 months earlier (null if none within 7 days); "
+                      "YTD vs the last close of the prior year. Spreads: ICE BofA OAS via FRED, changes in bp."}
+
+
 def main():
     os.makedirs(DATA, exist_ok=True)
     out = {"v": 1, "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "errors": [],
-           "method": "Yahoo Finance daily closes; 1M/6M/1Y vs last close on or before the same date 1/6/12 months "
+           "method": "Yahoo Finance daily closes; 1M/3M/6M/1Y vs last close on or before the same date 1/3/6/12 months "
                      "earlier (null if no close within 7 days); YTD vs last close of the prior year."}
     blocks = [("indices", lambda: quote_block(INDICES, {n: 2 for n, _ in INDICES})),
               ("fx", lambda: quote_block(FX, {"USD/MXN": 4, "EUR/USD": 5, "GBP/USD": 5, "DXY (context)": 3})),
@@ -517,7 +675,7 @@ def main():
               ("ust", treasury),
               ("ukBoE", lambda: boe_block(dt.date.fromisoformat(out["ust"]["asOf"]) if "ust" in out else None)),
               ("usCPI", cpi_block), ("usPCE", pce_block), ("ezECB", ecb_block), ("esEuribor", euribor_block),
-              ("usSOFR", sofr_block), ("mxTIIE", sie_tiie_block),
+              ("usSOFR", sofr_block), ("mxTIIE", sie_tiie_block), ("xasset", xasset_block),
               ("mxCetes", lambda: sie_cetes_block(dt.date.fromisoformat(out["ust"]["asOf"]) if "ust" in out else None))]
     for key, fn in blocks:
         try:
