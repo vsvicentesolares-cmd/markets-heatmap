@@ -206,9 +206,43 @@ def get_retry(url, tries=4, timeout=120):
     raise last
 
 
-def fred_series(sid, start=None, tries=2, timeout=45):
+# FRED: the official API (free key in the FRED_API_KEY secret) first, then the fredgraph.csv download with one
+# short attempt. fredgraph.csv often hangs from GitHub Actions, so after its first failure every later FRED call in
+# the same run fails at once instead of waiting through retries (3 Dec 2026: runs stalled for many minutes).
+FRED_STATE = {"csv_down": None}
+
+
+def fred_series(sid, start=None, **_):
+    errs = []
+    key = os.environ.get("FRED_API_KEY")
+    if key:
+        params = {"series_id": sid, "api_key": key, "file_type": "json"}
+        if start:
+            params["observation_start"] = start.isoformat()
+        for i in range(2):
+            try:
+                r = requests.get("https://api.stlouisfed.org/fred/series/observations", params=params,
+                                 headers=UA, timeout=30)
+                r.raise_for_status()
+                obs = r.json().get("observations", [])
+                s = pd.Series({pd.Timestamp(o["date"]): pd.to_numeric(o["value"], errors="coerce") for o in obs},
+                              dtype=float).sort_index()
+                if s.dropna().empty:
+                    raise ValueError("no observations")
+                return s
+            except Exception as e:
+                errs.append(f"API: {repr(e)[:100]}".replace(key, "***"))
+                time.sleep(5)
+    if FRED_STATE["csv_down"]:
+        raise RuntimeError("; ".join(errs + [f"fredgraph.csv skipped (failed earlier this run: {FRED_STATE['csv_down']})"]))
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}" + (f"&cosd={start.isoformat()}" if start else "")
-    r = get_retry(url, tries=tries, timeout=timeout)
+    try:
+        r = requests.get(url, headers=UA, timeout=(10, 25))
+        r.raise_for_status()
+    except Exception as e:
+        FRED_STATE["csv_down"] = repr(e)[:80]
+        msg = "; ".join(errs + [f"fredgraph.csv: {repr(e)[:100]}"])
+        raise RuntimeError(msg.replace(key, "***") if key else msg)
     df = pd.read_csv(io.StringIO(r.text))
     dcol = df.columns[0]
     s = pd.to_numeric(df[sid], errors="coerce")
@@ -261,7 +295,7 @@ def cpi_block():
 def pce_block():
     out = {}
     for key, sid in (("PCE", "PCEPI"), ("Core PCE", "PCEPILFE")):
-        s = fred_series(sid, start=dt.date.today() - dt.timedelta(days=900), tries=3, timeout=60)
+        s = fred_series(sid, start=dt.date.today() - dt.timedelta(days=900))
         out[key] = infl_from(s, s, {"source": "FRED", "yoySeries": sid, "momSeries": sid})
     return out
 
@@ -507,7 +541,7 @@ def sofr_block():
     except Exception as e:
         errs.append(f"NY Fed: {repr(e)[:120]}")
     try:
-        s = fred_series("SOFR")
+        s = fred_series("SOFR", start=dt.date.today() - dt.timedelta(days=90))
         pts = [(i.date().isoformat(), float(v)) for i, v in s.dropna().iloc[-40:].items()]
         out = rate_summary(pts)
         out.update({"src": "FRED (NY Fed data)", "url": "https://fred.stlouisfed.org/series/SOFR", "notes": errs})
@@ -645,7 +679,7 @@ def xasset_block():
     start = dt.date.today() - dt.timedelta(days=420)
     for oid, name, sid in XOAS:
         try:
-            s = fred_series(sid, start=start, tries=3, timeout=60).dropna()
+            s = fred_series(sid, start=start).dropna()
             st = series_stats(s)
             if not st:
                 raise ValueError("too few points")
