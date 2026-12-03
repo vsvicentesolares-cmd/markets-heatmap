@@ -1,491 +1,696 @@
 #!/usr/bin/env python3
-"""Helper for the Daily Markets Brief scheduled run (keeps the run from rewriting the whole edition).
+"""Daily market data for the Daily Markets Brief (written to data/markets.json).
 
-  prep : python3 brief_tools.py prep --prev PREV.json --date YYYY-MM-DD --out DIR
-                                     [--markets markets.json] [--heat latest.json]
-         Copies yesterday's edition into DIR/base.json for the new date, applies markets.json
-         (index/FX/commodity tables, US Treasury curve and look-backs, US inflation chart),
-         drops past calendar events, builds DIR/heat.json, and prints a compact summary.
-  merge: python3 brief_tools.py merge --base DIR/base.json --patch PATCH.json --index META.json --out DIR
-         Applies the run's patch (new text and any macro changes), runs every quality check and
-         writes DIR/edition.json, DIR/index.json (meta/index) and DIR/curves.json. Exit 1 on errors.
-
-Past editions are never modified: the output is always a new document for --date.
+- Indices, FX, commodities: Yahoo Finance daily closes (yfinance). Changes vs the last close
+  on or before the same calendar date 1, 3, 6 and 12 months earlier; YTD vs last close of prior year.
+- Cross-asset (xasset): equities, government bonds, IG and high-yield credit, real estate, listed private
+  markets, listed infrastructure, commodities and bitcoin on one basis (1D/1M/3M/6M/1Y/YTD, local currency),
+  with total return (Yahoo adjusted close) for ETFs and stocks; currency returns vs USD so the page can show
+  USD returns; VIX, MOVE and DXY levels; ICE BofA option-adjusted spreads from FRED.
+- US Treasury par yield curve (home.treasury.gov CSV): latest + 1M/3M/6M/1Y-ago curves.
+- US inflation: CPI and core CPI from the BLS public API (NSA for y/y, SA for m/m, as BLS reports them);
+  PCE and core PCE from FRED (SA, BEA basis). 13 months of y/y plus latest m/m.
+- UK 5Y and 10Y par yields (Bank of England IADB): latest + 1M/3M/6M/1Y ago.
+- Money markets, daily: SOFR (New York Fed API, FRED fallback), 12M Euribor (EMMI fixings via
+  euribor-rates.eu), TIIE 28 days and TIIE de Fondeo (Banxico SIE).
+Each block is independent: a failure is recorded in "errors" and the rest still builds.
 """
-import argparse
-import copy
 import datetime as dt
+import io
 import json
+import os
 import re
 import sys
+import time
 
-NAMES = {"SPX": "S&P 500", "IBEX": "IBEX 35", "UKX": "FTSE 100", "MEXBOL": "S&P/BMV IPC"}
-KEYS = ["lvl", "d1", "m1", "m6", "y1", "ytd"]
-MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-REQUIRED_PATCH = ["tape", "tapeShort", "top", "talk", "learn", "quiz", "factoid", "factoidShort", "notes"]
-TEMPLATE_KEYS = ["v", "date", "generatedAt", "dataAsOf", "tape", "top", "calendar", "macro", "indices", "marketsNote",
-                 "cmd", "fx", "fxNote", "officials", "spain", "mexico", "deals", "ipos", "talk", "learn", "quiz",
-                 "factoid", "notes", "sources"]
+import pandas as pd
+import requests
+import yfinance as yf
+from zoneinfo import ZoneInfo
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+UA = {"User-Agent": "Mozilla/5.0 (compatible; markets-brief/1.0; personal dashboard)"}
 
-def load(p):
-    with open(p) as f:
-        return json.load(f)
-
-
-def dump(obj, p, pretty=False):
-    with open(p, "w") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1 if pretty else None,
-                  separators=None if pretty else (",", ":"))
-
-
-def short(d):
-    y, m, dd = d.split("-")
-    return f"{int(dd)} {MON[int(m) - 1]}"
+INDICES = [("S&P 500", "^GSPC"), ("Nasdaq 100", "^NDX"), ("Dow Jones", "^DJI"), ("IBEX 35", "^IBEX"),
+           ("FTSE 100", "^FTSE"), ("S&P/BMV IPC", "^MXX"), ("Euro Stoxx 50", "^STOXX50E"), ("Nikkei 225", "^N225")]
+FX = [("USD/MXN", "MXN=X"), ("EUR/USD", "EURUSD=X"), ("GBP/USD", "GBPUSD=X"), ("DXY (context)", "DX-Y.NYB")]
+CMD = [("Brent", "BZ=F", "USD/bbl, front-month future"), ("WTI", "CL=F", "USD/bbl, front-month future"),
+("Gold", "GC=F", "USD/oz, front-month future"),
+       ("Copper", "HG=F", "USD/lb, front-month future")]
+UST_COLS = [("3M", "3 Mo"), ("6M", "6 Mo"), ("1Y", "1 Yr"), ("2Y", "2 Yr"), ("5Y", "5 Yr"), ("10Y", "10 Yr"), ("30Y", "30 Yr")]
+HORIZONS = [("1M", 1), ("3M", 3), ("6M", 6), ("1Y", 12)]
 
 
-def mlabel(m):
-    y, mm = m.split("-")
-    return f"{MON[int(mm) - 1]} {y}"
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
 
 
-# ---------------------------------------------------------------- prep
-def apply_tables(ed, mk, log):
-    us = next((r for r in mk.get("indices", []) if r.get("n") == "S&P 500" and r.get("d")), None)
-    D = us["d"] if us else None
-    for tbl in ("indices", "fx", "cmd"):
-        feed = {r["n"]: r for r in mk.get(tbl, []) if r.get("n")}
-        for row in ed.get(tbl, []):
-            f = feed.get(row["n"])
-            if not f or f.get("error") or not f.get("d"):
-                log.append(f"MARKET NOT IN FEED (fetch it, send in patch.markets): {row['n']}")
-                continue
-            for k in KEYS:
-                row[k] = f.get(k)
-            if row.get("note") and re.search(r"\d{1,2} [A-Z][a-z]{2}", row["note"]):
-                row["note"] = re.sub(r"\d{1,2} [A-Z][a-z]{2}", short(f["d"]), row["note"])
-            if D and tbl == "indices" and f["d"] != D:
-                log.append(f"CHECK DATE: {row['n']} last close {f['d']} vs US {D} (holiday or stale)")
-    return D
+def months_back(d, n):
+    y, m = d.year, d.month - n
+    while m <= 0:
+        m += 12
+        y -= 1
+    day = min(d.day, [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28,
+                      31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1])
+    return dt.date(y, m, day)
 
 
-def apply_us_curve(ed, mk, log):
-    ust = mk.get("ust")
-    us = next((c for c in ed.get("macro", []) if c.get("c") == "US"), None)
-    if not ust or not us:
-        log.append("US CURVE NOT IN FEED: fetch the Treasury TextView and send macro.US curve/curveHist in patch")
+def on_or_before(series, d):
+    """Last value of a date-indexed Series on or before date d -> (date, value) or (None, None)."""
+    s = series[series.index <= pd.Timestamp(d)]
+    if s.empty:
+        return None, None
+    return s.index[-1].date(), float(s.iloc[-1])
+
+
+# Exchange time zone and local close (plus a 20 min buffer) per Yahoo symbol. A bar dated today is only
+# kept once that session has closed; bars dated after today's local date (Yahoo labels overnight FX and
+# futures sessions with the next date) are always dropped. This keeps intraday snapshots out of "closes".
+SESSION = {"^GSPC": ("America/New_York", 16, 20), "^NDX": ("America/New_York", 16, 20),
+           "^DJI": ("America/New_York", 16, 20), "^MXX": ("America/Mexico_City", 15, 20),
+           "^IBEX": ("Europe/Madrid", 17, 55), "^FTSE": ("Europe/London", 16, 55),
+           "^STOXX50E": ("Europe/Berlin", 17, 50), "^N225": ("Asia/Tokyo", 15, 50)}
+DEFAULT_SESSION = ("America/New_York", 17, 20)  # FX day and CME/ICE futures settle by ~17:00 New York
+SUFFIX_SESSION = {".DE": ("Europe/Berlin", 17, 55), ".AS": ("Europe/Amsterdam", 17, 55),
+                  ".MC": ("Europe/Madrid", 17, 55), ".ST": ("Europe/Stockholm", 17, 50),
+                  ".L": ("Europe/London", 16, 55), ".MX": ("America/Mexico_City", 15, 20)}
+
+
+def complete_sessions(s, sym, now=None):
+    suf = "." + sym.rsplit(".", 1)[1] if "." in sym and not sym.startswith("^") else ""
+    tz, hh, mm = SESSION.get(sym) or SUFFIX_SESSION.get(suf, DEFAULT_SESSION)
+    now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ZoneInfo(tz))
+    today = now.date()
+    closed = (now.hour, now.minute) >= (hh, mm)
+    keep = [(d.date() < today) or (d.date() == today and closed) for d in s.index]
+    return s[keep]
+
+
+def pct(a, b):
+    return round((a / b - 1) * 100, 2) if (a is not None and b) else None
+
+
+RET_KEYS = (("m1", 1), ("m3", 3), ("m6", 6), ("y1", 12))
+
+
+def clean_series(col, sym, weekdays=True):
+    s = col[sym].dropna() if sym in col.columns else pd.Series(dtype=float)
+    s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
+    if weekdays:
+        s = s[s.index.dayofweek < 5]  # Yahoo sometimes adds a Sunday bar for FX
+    return complete_sessions(s, sym)
+
+
+def series_stats(s, last_d=None):
+    """Returns over 1D/1M/3M/6M/1Y/YTD from a date-indexed Series (anchors: last close on or before the
+    same calendar date; null if none within 7 days). last_d pins the end date (default: last bar)."""
+    if last_d is not None:
+        s = s[s.index <= pd.Timestamp(last_d)]
+    if len(s) < 2:
         return None
-    D = ust["asOf"]
-    tn = [p["t"] for p in us.get("curve", [])] or [p["t"] for p in ust["curve"]]
-    us["curve"] = [p for p in ust["curve"] if p["t"] in tn]
-    us["curveAsOf"] = f"{short(D)} · US Treasury par curve"
-    us["curveHist"] = [{"k": h["k"], "d": h["d"], "pts": [p for p in h["pts"] if p["t"] in tn]} for h in ust.get("hist", [])]
-    y = {p["t"]: p["y"] for p in us["curve"]}
-    for r in us.get("rows", []):
-        k = r.get("k", "")
-        if k.startswith("1Y Treasury") and y.get("1Y") is not None:
-            r["v"], r["p"] = f"{y['1Y']:.2f}%", f"{short(D)}, par curve"
-        elif k.startswith("2Y / 10Y") and y.get("2Y") is not None and y.get("10Y") is not None:
-            r["v"], r["p"] = f"{y['2Y']:.2f}% / {y['10Y']:.2f}%", f"{short(D)}, par curve"
-        elif k.startswith("10Y-2Y") and y.get("2Y") is not None and y.get("10Y") is not None:
-            bp = round((y["10Y"] - y["2Y"]) * 100)
-            r["v"] = f"{bp:+d}bp"
-            r["p"] = "positive slope" if bp > 0 else ("inverted" if bp < 0 else "flat")
-    return D
+    last_d, last = s.index[-1].date(), float(s.iloc[-1])
+    rec = {"d": last_d.isoformat(), "last": last, "d1": pct(last, float(s.iloc[-2])), "anchors": {}, "vals": {}}
+    for key, n in RET_KEYS:
+        tgt = months_back(last_d, n)
+        ad, av = on_or_before(s, tgt)
+        ok = ad and (tgt - ad).days <= 7
+        rec[key] = pct(last, av) if ok else None
+        rec["anchors"][key] = ad.isoformat() if ad else None
+        rec["vals"][key] = av if ok else None
+    ad, av = on_or_before(s, dt.date(last_d.year - 1, 12, 31))
+    ok = ad and ad.year == last_d.year - 1
+    rec["ytd"] = pct(last, av) if ok else None
+    rec["anchors"]["ytd"] = ad.isoformat() if ad else None
+    rec["vals"]["ytd"] = av if ok else None
+    rec["vals"]["d1"] = float(s.iloc[-2])
+    return rec
 
 
-def apply_ez(ed, mk, log):
-    """Euro area box from the ECB feed: inflation chart (HICP, core) and ECB rate check. Rows stay manual."""
-    f = mk.get("ezECB")
-    ez = next((c for c in ed.get("macro", []) if c.get("c") == "EZ"), None)
-    if not ez:
-        return
-    if not f or not f.get("HICP"):
-        log.append("EZ ECB FEED MISSING (check the GitHub run): keep EZ inflation chart, update rows by hand on release days")
-        return
-    months = [p["m"] for p in f["HICP"]["pts"]][-13:]
-    chart_last = ez["infl"]["series"][0]["pts"][-1]["m"]
-    if len(months) < 13 or months[-1] < chart_last:
-        log.append(f"EZ ECB FEED STALE (latest {months[-1]} vs chart {chart_last}): chart left as is; check the GitHub run")
-        return
-    old = {s["n"]: {p["m"]: p["y"] for p in s["pts"]} for s in ez["infl"]["series"]}
-    changed = []
-    for s in ez["infl"]["series"]:
-        fv = {p["m"]: p["y"] for p in (f.get(s["n"]) or {}).get("pts", [])}
-        new = [{"m": m, "y": fv.get(m, old[s["n"]].get(m))} for m in months]
-        changed += [f"{s['n']} {p['m']}: {old[s['n']].get(p['m'])} -> {p['y']}" for p in new if old[s["n"]].get(p["m"]) != p["y"]]
-        s["pts"] = new
-    ez["infl"]["asOf"] = f"{mlabel(months[0])} to {mlabel(months[-1])}"
-    if changed:
-        log.append("EZ INFLATION CHART UPDATED: " + "; ".join(changed[:8]))
-    rows = {r["k"]: r for r in ez.get("rows", [])}
-    log.append("EZ feed (latest month, y/y): " + json.dumps({k: (f[k]["latest"], f[k]["pts"][-1]["y"]) for k in ("HICP", "Core HICP") if f.get(k)}) +
-               " | rows p: " + json.dumps({k: rows[k].get("p") for k in ("HICP", "Core HICP") if k in rows}) +
-               " | ECB rates: " + json.dumps(f.get("rates")) + " | box: " + str((ez.get("cb") or {}).get("rate")))
+def yf_download(syms):
+    return yf.download(sorted(set(syms)), period="2y", interval="1d", auto_adjust=False, group_by="column",
+                       threads=True, progress=False)
 
 
-def apply_us_infl(ed, mk, log):
-    inf = mk.get("usInflation") or {}
-    us = next((c for c in ed.get("macro", []) if c.get("c") == "US"), None)
-    if not us or not us.get("infl") or not inf.get("CPI"):
-        log.append("US INFLATION NOT IN FEED: on a CPI/PCE release day use the FRED text pages")
-        return
-    series = us["infl"]["series"]
-    old_months = [p["m"] for p in series[0]["pts"]]
-    cpi_months = [p["m"] for p in inf["CPI"]["pts"]]
-    months = cpi_months if cpi_months[-1] > old_months[-1] else old_months
-    changed = []
-    for s in series:
-        fs = inf.get(s["n"])
-        old = {p["m"]: p["y"] for p in s["pts"]}
-        fv = {p["m"]: p["y"] for p in fs["pts"]} if fs else {}
-        new = []
-        for m in months:
-            v = fv[m] if (m in fv and fv[m] is not None) else old.get(m)
-            if m in fv and fv[m] is None and fs and m <= fs["latest"]:
-                v = None  # official gap (e.g. Oct 2025 CPI not collected)
-            if old.get(m) != v:
-                changed.append(f"{s['n']} {m}: {old.get(m)} -> {v}")
-            new.append({"m": m, "y": v})
-        s["pts"] = new
-    us["infl"]["asOf"] = f"{mlabel(months[0])} to {mlabel(months[-1])}"
-    if changed:
-        log.append("US INFLATION CHART UPDATED: " + "; ".join(changed[:8]))
-    feed_latest = {k: (v["latest"], v["pts"][-1]["y"], v.get("mom")) for k, v in inf.items()}
-    rows = {r["k"]: r for r in us.get("rows", [])}
-    log.append("US inflation feed (latest month, y/y, m/m): " + json.dumps(feed_latest) +
-               " | rows p: " + json.dumps({k: rows[k].get("p") for k in ("CPI", "Core CPI", "PCE", "Core PCE") if k in rows}))
-
-
-def build_heat(ed, heat, date, mk=None):
-    if not heat:
-        return None, "heat file not provided"
-    try:
-        gen = dt.datetime.strptime(heat["generatedAt"], "%Y-%m-%dT%H:%MZ")
-    except Exception:
-        return None, "heat file has no valid generatedAt"
-    if gen.date() != dt.datetime.now(dt.timezone.utc).date():
-        return None, f"heat file is stale (built {heat['generatedAt']}, not today UTC)"
-    idx = {r["n"]: r.get("d1") for r in ed.get("indices", [])}
-    check = [{"id": b["id"], "wd1": b.get("wd1"), "idx": idx.get(NAMES.get(b["id"], ""))} for b in heat.get("indices", [])]
-    doc = {"date": date, "asOf": heat.get("asOf"), "generatedAt": heat["generatedAt"],
-           "source": "Yahoo Finance closes via github.com/vsvicentesolares-cmd/markets-heatmap; constituents and "
-                     "sectors from Wikipedia (IPC: static list from the latest S&P/BMV review); size = shares x close",
-           "indices": heat.get("indices", []), "check": check, "errors": heat.get("errors", [])}
-    gaps = [f"{c['id']} {c['wd1']} vs {c['idx']}" for c in check
-            if c["wd1"] is not None and c["idx"] is not None and abs(c["wd1"] - c["idx"]) > 0.6]
-    # A map dated before its index's last close, or with a big unpriced share, is stale even when the weighted
-    # move happens to sit near the index move (19 Nov 2026: IBEX and FTSE maps showed 17 Nov, gaps under 0.6pp).
-    mkd = {r["n"]: r.get("d") for r in (mk or {}).get("indices", [])}
-    stale = []
-    for b in heat.get("indices", []):
-        want = mkd.get(NAMES.get(b["id"], "")) or b.get("idxAsOf")
-        if want and b.get("asOf", "") < want:
-            stale.append(f"{b['id']} map dated {b.get('asOf')} but index closed {want}")
-        unp = b.get("unpricedW")
-        if unp is None:
-            unp = sum((i.get("w") or 0) for i in b.get("items", []) if i.get("d1") is None)
-        if unp > 10:
-            stale.append(f"{b['id']} {round(unp, 1)}% of weight unpriced")
-    msgs = []
-    if stale:
-        msgs.append("HEAT STALE (tell Vicente; re-run the heatmap-data workflow): " + "; ".join(stale))
-    if gaps:
-        msgs.append("heat gaps >0.6pp: " + ", ".join(gaps))
-    return doc, " | ".join(msgs) if msgs else "heat ok"
-
-
-def apply_es_euribor(ed, mk, log):
-    """Spain box: the Euribor 12M row from the daily feed (EMMI fixing, one-day delay, plus the ECB monthly average)."""
-    f = mk.get("esEuribor")
-    es = next((c for c in ed.get("macro", []) if c.get("c") == "ES"), None)
-    if not es:
-        return
-    row = next((r for r in es.get("rows", []) if r.get("k", "").startswith("Euribor 12M")), None)
-    if not f or not row:
-        log.append("ES EURIBOR 12M FEED MISSING (check the GitHub run): update the Euribor 12M row by hand" if not f
-                   else "ES box has no 'Euribor 12M' row: feed not applied")
-        return
-    old = (row.get("v"), row.get("p"))
-    row["v"], row["p"] = f"{f['v']:.3f}%", f"fix {short(f['d'])}"
-    bits = []
-    if f.get("mAvg"):
-        bits.append(f"{MON[int(f['mAvg']['m'][5:7]) - 1]} avg {f['mAvg']['v']:.3f}%")
-    ref = f.get("wk") or f.get("prev")
-    if ref:
-        bits.append(f"{(f['v'] - ref['v']) * 100:+.1f}bp vs {short(ref['d'])}")
-    row["note"] = "; ".join(bits) if bits else row.get("note", "")
-    src = es.setdefault("src", [])
-    item = {"n": f"{f['src']}: 12M Euribor daily fixings (EMMI)", "u": f["url"]}
-    i = next((j for j, x in enumerate(src) if "euribor" in (x.get("n", "") + x.get("u", "")).lower()), None)
-    if i is None:
-        src.append(item)
-    else:
-        src[i] = item
-    log.append(f"ES EURIBOR 12M SET FROM FEED: {old[0]} [{old[1]}] -> {row['v']} [{row['p']}] ({row['note']}); leave this row out of the patch")
-
-
-def _set_src(box, name_key, item):
-    src = box.setdefault("src", [])
-    i = next((j for j, x in enumerate(src) if name_key in (x.get("n", "") + x.get("u", "")).lower()), None)
-    if i is None:
-        src.append(item)
-    else:
-        src[i] = item
-
-
-def _bp(a, b):
-    return f"{(a - b) * 100:+.0f}bp"
-
-
-def apply_us_sofr(ed, mk, log):
-    """US box: the SOFR row from the daily feed (NY Fed, previous business day)."""
-    f = mk.get("usSOFR")
-    us = next((c for c in ed.get("macro", []) if c.get("c") == "US"), None)
-    if not us:
-        return
-    row = next((r for r in us.get("rows", []) if r.get("k") == "SOFR"), None)
-    if not f:
-        log.append("US SOFR FEED MISSING (check the GitHub run): update the SOFR row by hand from the NY Fed")
-        return
-    if not row:
-        row = {"k": "SOFR"}
-        rows = us.setdefault("rows", [])
-        i = next((j for j, r in enumerate(rows) if r.get("k", "").startswith("1Y")), len(rows))
-        rows.insert(i, row)
-    old = (row.get("v"), row.get("p"))
-    row["v"], row["p"] = f"{f['v']:.2f}%", short(f["d"])
-    bits = [f"{_bp(f['v'], f[k]['v'])} vs {short(f[k]['d'])}" for k in ("wk", "m1") if f.get(k)]
-    if f.get("p1") is not None and f.get("p99") is not None:
-        bits.append(f"1st-99th pct {f['p1']:.2f}-{f['p99']:.2f}%")
-    row["note"] = "; ".join(bits)
-    _set_src(us, "sofr", {"n": f"{f['src']}: SOFR", "u": f["url"]})
-    log.append(f"US SOFR SET FROM FEED: {old[0]} [{old[1]}] -> {row['v']} [{row['p']}] ({row['note']}); leave this row out of the patch")
-
-
-def apply_mx_tiie(ed, mk, log):
-    """Mexico box: the TIIE 28d row from the daily feed (Banxico SIE), added after Cetes 28d if missing."""
-    f = mk.get("mxTIIE")
-    mx = next((c for c in ed.get("macro", []) if c.get("c") == "MX"), None)
-    if not mx:
-        return
-    rows = mx.setdefault("rows", [])
-    row = next((r for r in rows if r.get("k", "").startswith("TIIE 28")), None)
-    if not f:
-        log.append("MX TIIE 28D FEED MISSING (check the GitHub run): update the TIIE 28d row by hand (Banxico or DOF)")
-        return
-    if not row:
-        row = {"k": "TIIE 28d"}
-        i = next((j + 1 for j, r in enumerate(rows) if r.get("k", "").startswith("Cetes 28")), len(rows))
-        rows.insert(i, row)
-    old = (row.get("v"), row.get("p"))
-    row["v"], row["p"] = f"{f['v']:.4f}%", f"fix {short(f['d'])}"
-    bits = []
-    if f.get("fondeo"):
-        bits.append(f"TIIE de Fondeo {f['fondeo']['v']:.2f}% ({short(f['fondeo']['d'])})")
-    bits += [f"{_bp(f['v'], f[k]['v'])} vs {short(f[k]['d'])}" for k in ("wk", "m1") if f.get(k)]
-    row["note"] = "; ".join(bits)
-    _set_src(mx, "tiie", {"n": "Banxico SIE: TIIE 28 days and TIIE de Fondeo", "u": f["url"]})
-    log.append(f"MX TIIE 28D SET FROM FEED ({f.get('id')}): {old[0]} [{old[1]}] -> {row['v']} [{row['p']}] ({row['note']}); leave this row out of the patch")
-
-
-def prep(a):
-    prev = load(a.prev)
-    ed = copy.deepcopy(prev)
-    ed["date"] = a.date
-    log = []
-    mk = {}
-    if a.markets:
-        try:
-            mk = load(a.markets)
-            gen = dt.datetime.strptime(mk["generatedAt"], "%Y-%m-%dT%H:%MZ")
-            if gen.date() != dt.datetime.now(dt.timezone.utc).date():
-                log.append(f"MARKETS FILE STALE (built {mk['generatedAt']}, not today UTC): the scheduled run "
-                           "has not happened yet; run the heatmap-data workflow manually or use the fallback sources")
-                mk = {}
-            if mk.get("errors"):
-                log.append("markets.json errors: " + "; ".join(mk["errors"]))
-        except Exception as e:
-            log.append(f"MARKETS FILE UNREADABLE ({e}): use the fallback sources")
-            mk = {}
-    if mk and mk.get("mxCetes"):  # Banxico SIE feed: use instead of searching for the Cetes auction
-        mc = mk["mxCetes"]
-        log.append("MX Cetes (Banxico SIE) latest: " + json.dumps(mc.get("latest")) +
-                   " | look-backs: " + json.dumps(mc.get("hist")) + " | series: " + json.dumps(mc.get("titles")))
-    D = apply_tables(ed, mk, log) if mk else None
-    Dc = apply_us_curve(ed, mk, log) if mk else None
-    if mk:
-        apply_us_infl(ed, mk, log)
-        apply_ez(ed, mk, log)
-        apply_es_euribor(ed, mk, log)
-        apply_us_sofr(ed, mk, log)
-        apply_mx_tiie(ed, mk, log)
-        for key, name in (("usSOFR", "SOFR"), ("esEuribor", "Euribor 12M"), ("mxTIIE", "TIIE 28d")):
-            f = mk.get(key)
-            if f and (dt.date.fromisoformat(a.date) - dt.date.fromisoformat(f["d"])).days > 5:
-                log.append(f"{name} FEED STALE: latest {f['d']}; check the source and the GitHub run")
-    D = D or Dc
-    before = len(ed.get("calendar", []))
-    ed["calendar"] = sorted([c for c in ed.get("calendar", []) if c.get("d", "") >= a.date], key=lambda c: c["d"])
-    log.append(f"calendar: dropped {before - len(ed['calendar'])} past events, {len(ed['calendar'])} left")
-    heat = None
-    if a.heat:
-        try:
-            heat = load(a.heat)
-        except Exception as e:
-            log.append(f"heat file unreadable: {e}")
-    hdoc, hmsg = build_heat(ed, heat, a.date, mk)
-    log.append(hmsg)
-    dump(ed, f"{a.out}/base.json", pretty=True)
-    if hdoc:
-        dump(hdoc, f"{a.out}/heat.json")
-    # ---- compact summary for the run
-    out = [f"BASE for {a.date} written; latest market close D = {D}", ""]
-    out += ["LOG:"] + ["- " + x for x in log] + [""]
-    out.append("MARKETS: " + "; ".join(f"{r['n']} {r['lvl']} ({r['d1']}%)" for r in ed["indices"] + ed["fx"] + ed["cmd"]))
-    for c in ed["macro"]:
-        cb = c.get("cb") or {}
-        out.append(f"MACRO {c['c']}: cb {cb.get('rate')} next {cb.get('next')} | " +
-                   "; ".join(f"{r['k']}={r['v']} [{r.get('p', '')}]" for r in c["rows"]) +
-                   f" | curve {c.get('curveAsOf')} | infl {c['infl']['asOf'] if c.get('infl') else '-'}")
-    out.append("CALENDAR: " + "; ".join(f"{c['d']} {c['r']} {c['e']}" for c in ed["calendar"]))
-    out.append("YESTERDAY TOP: " + " | ".join(t["t"] for t in prev.get("top", [])))
-    out.append("YESTERDAY SPAIN: " + " | ".join(t["t"] for t in prev.get("spain", [])))
-    out.append("YESTERDAY MEXICO: " + " | ".join(t["t"] for t in prev.get("mexico", [])))
-    out.append("YESTERDAY DEALS: " + " | ".join(t["t"] for t in prev.get("deals", [])))
-    out.append("YESTERDAY IPOS: " + " | ".join(f"{t['n']} ({t.get('when', '')})" for t in prev.get("ipos", [])))
-    out.append("OFFICIALS: " + "; ".join(f"{o['c']}: " + ", ".join(f"{r['role']} {r['name']}" for r in o["rows"]) for o in prev.get("officials", [])))
-    print("\n".join(out))
-
-
-# ---------------------------------------------------------------- merge
-def merge(a):
-    ed = load(a.base)
-    patch = load(a.patch)
-    meta = load(a.index)
-    errs, warns = [], []
-    for k in REQUIRED_PATCH:
-        if k not in patch:
-            errs.append(f"patch missing '{k}'")
-    for k in ("tape", "dataAsOf", "generatedAt", "top", "calendar", "officials", "spain", "mexico", "deals", "ipos",
-              "talk", "learn", "quiz", "factoid", "notes", "sources", "marketsNote", "fxNote"):
-        if k in patch:
-            ed[k] = patch[k]
-    for name, vals in (patch.get("markets") or {}).items():
-        hit = [r for t in ("indices", "fx", "cmd") for r in ed[t] if r["n"] == name]
-        if not hit:
-            errs.append(f"patch.markets: unknown row {name}")
-        for r in hit:
-            r.update(vals)
-    for c, part in (patch.get("macro") or {}).items():
-        tgt = next((x for x in ed["macro"] if x["c"] == c), None)
-        if not tgt:
-            errs.append(f"patch.macro: unknown country {c}")
+def quote_block(rows, dec_map=None):
+    df = yf_download([r[1] for r in rows])
+    close = df["Close"]
+    out = []
+    for r in rows:
+        name, sym = r[0], r[1]
+        rec = {"n": name, "sym": sym}
+        if len(r) > 2:
+            rec["unit"] = r[2]
+        st = series_stats(clean_series(close, sym))
+        if not st:
+            rec["error"] = "no data"
+            out.append(rec)
             continue
-        tgt.update(part)
-    ed["calendar"] = sorted([c for c in ed["calendar"] if c.get("d", "") >= ed["date"]], key=lambda c: c["d"])
+        last = st["last"]
+        rec.update({"d": st["d"], "lvl": round(last, (dec_map or {}).get(name, 4 if last < 50 else 2)),
+                    "d1": st["d1"], "anchors": st["anchors"]})
+        for k in ("m1", "m3", "m6", "y1", "ytd"):
+            rec[k] = st[k]
+        out.append(rec)
+    return out
 
-    # ---- quality checks
-    if sorted(ed.keys()) != sorted(TEMPLATE_KEYS):
-        errs.append(f"top-level keys differ: {sorted(set(ed) ^ set(TEMPLATE_KEYS))}")
-    txt = json.dumps(ed, ensure_ascii=False)
-    for ch in ("—", "–"):
-        if ch in txt:
-            i = txt.index(ch)
-            errs.append(f"dash {ch!r} found near: {txt[max(0, i - 40):i + 20]}")
-    if len(txt.encode()) > 80 * 1024:
-        errs.append(f"edition is {len(txt.encode()) // 1024} KB (limit 80)")
-    if not 7 <= len(ed["top"]) <= 10:
-        errs.append(f"top has {len(ed['top'])} items (7-10)")
-    for i, t in enumerate(ed["top"]):
-        miss = [k for k in ("tag", "t", "s", "why", "src") if not t.get(k)]
-        if miss:
-            errs.append(f"top[{i}] missing {miss}")
-    if not 15 <= len(ed["calendar"]) <= 22:
-        warns.append(f"calendar has {len(ed['calendar'])} items (15-22)")
-    for c in ed["calendar"]:
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("d", "")) or c.get("k") not in ("data", "cb", "election", "ipo", "earnings", "policy"):
-            errs.append(f"calendar item invalid: {c}")
-    for tbl in ("indices", "fx", "cmd"):
-        for r in ed[tbl]:
-            for k in KEYS:
-                if r.get(k) is not None and not isinstance(r[k], (int, float)):
-                    errs.append(f"{tbl} {r['n']} {k} is not a number")
-    for c in ed["macro"]:
-        inf = c.get("infl")
-        if inf:
-            ms = [[p["m"] for p in s["pts"]] for s in inf["series"]]
-            if any(m != ms[0] for m in ms) or len(ms[0]) != 13:
-                errs.append(f"macro {c['c']} infl series months differ or not 13")
-        tn = [p["t"] for p in c.get("curve", [])]
-        for h in c.get("curveHist", []):
-            if [p["t"] for p in h["pts"]] != tn:
-                errs.append(f"macro {c['c']} curveHist {h['k']} tenors differ from curve")
-    q = ed["quiz"]
-    if len(q) != 3 or any(len(x.get("opts", [])) != 4 or x.get("a") not in (0, 1, 2, 3) for x in q):
-        errs.append("quiz must be 3 questions with 4 options and a in 0-3")
-    if len({x.get("a") for x in q}) == 1:
-        warns.append("all quiz answers in the same position")
-    L = ed["learn"]
-    for line in L.get("formula", []) + L.get("example", []):
-        if len(line) >= 45:
-            errs.append(f"learn line >= 45 chars: {line}")
-    topics = {x.get("topic", "").strip().lower() for x in meta.get("lessons", [])}
-    if L.get("topic", "").strip().lower() in topics:
-        errs.append(f"lesson topic already used: {L.get('topic')}")
-    facts = {x.get("t", "").strip().lower() for x in meta.get("factoids", [])}
-    if patch.get("factoidShort", "").strip().lower() in facts:
-        errs.append("factoid already used")
-    if len(patch.get("tapeShort", "")) >= 120:
-        errs.append("tapeShort must be under 120 characters")
 
-    # ---- outputs
-    date = ed["date"]
-    wd = dt.date.fromisoformat(date).strftime("%a")
-    meta = copy.deepcopy(meta)
-    meta["editions"] = [{"date": date, "weekday": wd, "tape": patch.get("tapeShort", "")}] + \
-                       [e for e in meta.get("editions", []) if e.get("date") != date]
-    meta["latest"] = date
-    meta["lessons"] = [x for x in meta.get("lessons", []) if x.get("date") != date] + \
-                      [{"date": date, "track": L.get("track"), "topic": L.get("topic")}]
-    meta["factoids"] = [x for x in meta.get("factoids", []) if x.get("date") != date] + \
-                       [{"date": date, "t": patch.get("factoidShort", "")}]
-    us = next((c for c in ed["macro"] if c["c"] == "US"), {})
-    m = re.search(r"(\d{1,2}) ([A-Z][a-z]{2})", us.get("curveAsOf", ""))
-    D = None
-    if m:
-        mon = MON.index(m.group(2)) + 1
-        yr = int(date[:4]) - (1 if mon > int(date[5:7]) else 0)
-        D = f"{yr}-{mon:02d}-{int(m.group(1)):02d}"
-    curves = {"date": D, "src": "US: Treasury par curve; EZ (Bund), ES, UK: Trading Economics; MX: Banxico Cetes auctions and TE 10Y"}
-    for c in ed["macro"]:
-        curves[c["c"]] = c.get("curve", [])
-    dump(ed, f"{a.out}/edition.json", pretty=True)
-    dump(meta, f"{a.out}/index.json", pretty=True)
-    dump(curves, f"{a.out}/curves.json", pretty=True)
-    print(f"edition {date}: {len(txt.encode()) // 1024} KB; curves date {D}")
-    for w in warns:
-        print("WARN", w)
-    for e in errs:
-        print("ERROR", e)
-    if errs:
+def treasury():
+    today = dt.date.today()
+    frames = []
+    missing = []
+    for y in (today.year - 1, today.year):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+               f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        try:  # a failed prior-year file (404 since Dec 2026) only costs the 1Y look-back
+            r = get_retry(url, tries=2 if y < today.year else 4)
+            frames.append(pd.read_csv(io.StringIO(r.text)))
+        except Exception as e:
+            if y == today.year:
+                raise
+            missing.append(f"{y}: {repr(e)[:120]}")
+            log("treasury: prior-year file failed, continuing without it", y)
+    df = pd.concat(frames)
+    df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
+    df = df.set_index("Date").sort_index()
+
+    def curve_at(d):
+        sub = df[df.index <= pd.Timestamp(d)]
+        if sub.empty:
+            return None, None
+        row = sub.iloc[-1]
+        pts = [{"t": t, "y": (round(float(row[c]), 2) if c in row and pd.notna(row[c]) else None)} for t, c in UST_COLS]
+        return sub.index[-1].date(), pts
+
+    last_d, pts = curve_at(df.index[-1])
+    hist = []
+    for k, n in HORIZONS:
+        d, p = curve_at(months_back(last_d, n))
+        if d:
+            hist.append({"k": k, "d": d.isoformat(), "pts": p})
+    return {"asOf": last_d.isoformat(), "curve": pts, "hist": hist, "missing": missing,
+            "src": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"}
+
+
+def get_retry(url, tries=4, timeout=120):
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers=UA, timeout=timeout)
+            r.raise_for_status()
+            return r
+        except Exception as e:
+            last = e
+            log("retry", i + 1, url[:80], repr(e)[:120])
+            time.sleep(10 * (i + 1))
+    raise last
+
+
+def fred_series(sid, start=None, tries=2, timeout=45):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}" + (f"&cosd={start.isoformat()}" if start else "")
+    r = get_retry(url, tries=tries, timeout=timeout)
+    df = pd.read_csv(io.StringIO(r.text))
+    dcol = df.columns[0]
+    s = pd.to_numeric(df[sid], errors="coerce")
+    s.index = pd.to_datetime(df[dcol])
+    return s
+
+
+def bls_series(sid):
+    """BLS public API v1 (no key): monthly index levels for the last ~3 years."""
+    r = get_retry(f"https://api.bls.gov/publicAPI/v1/timeseries/data/{sid}", tries=3, timeout=60)
+    js = r.json()
+    if js.get("status") != "REQUEST_SUCCEEDED":
+        raise ValueError(f"BLS {sid}: {js.get('status')} {js.get('message')}")
+    vals = {}
+    for row in js["Results"]["series"][0]["data"]:
+        if not row["period"].startswith("M") or row["period"] == "M13":
+            continue
+        try:
+            v = float(row["value"])
+        except ValueError:
+            continue  # "-" for months BLS did not publish
+        vals[pd.Timestamp(int(row["year"]), int(row["period"][1:]), 1)] = v
+    s = pd.Series(vals).sort_index()
+    full = pd.date_range(s.index.min(), s.index.max(), freq="MS")
+    return s.reindex(full)
+
+
+def infl_from(s, sm, labels):
+    valid = s.dropna()
+    last = valid.index[-1]
+    months = [last - pd.DateOffset(months=i) for i in range(12, -1, -1)]
+    pts = []
+    for m in months:
+        a, b = s.get(m), s.get(m - pd.DateOffset(months=12))
+        y = round((a / b - 1) * 100, 2) if (a is not None and b is not None and pd.notna(a) and pd.notna(b)) else None
+        pts.append({"m": m.strftime("%Y-%m"), "y": y})
+    a, b = sm.get(last), sm.get(last - pd.DateOffset(months=1))
+    mom = round((a / b - 1) * 100, 2) if (a is not None and b is not None and pd.notna(a) and pd.notna(b)) else None
+    return dict(labels, latest=last.strftime("%Y-%m"), pts=pts, mom=mom)
+
+
+def cpi_block():
+    out = {}
+    for key, nsa, sa in (("CPI", "CUUR0000SA0", "CUSR0000SA0"), ("Core CPI", "CUUR0000SA0L1E", "CUSR0000SA0L1E")):
+        out[key] = infl_from(bls_series(nsa), bls_series(sa),
+                             {"source": "BLS", "yoySeries": nsa, "momSeries": sa})
+    return out
+
+
+def pce_block():
+    out = {}
+    for key, sid in (("PCE", "PCEPI"), ("Core PCE", "PCEPILFE")):
+        s = fred_series(sid, start=dt.date.today() - dt.timedelta(days=900), tries=3, timeout=60)
+        out[key] = infl_from(s, s, {"source": "FRED", "yoySeries": sid, "momSeries": sid})
+    return out
+
+
+def fred_block():
+    out = {}
+    for key, yoy_id, mom_id in (("CPI", "CPIAUCNS", "CPIAUCSL"), ("Core CPI", "CPILFENS", "CPILFESL"),
+                                ("PCE", "PCEPI", "PCEPI"), ("Core PCE", "PCEPILFE", "PCEPILFE")):
+        s = fred_series(yoy_id)
+        valid = s.dropna()
+        last = valid.index[-1]
+        months = [last - pd.DateOffset(months=i) for i in range(12, -1, -1)]
+        pts = []
+        for m in months:
+            a = s.get(m)
+            b = s.get(m - pd.DateOffset(months=12))
+            y = round((a / b - 1) * 100, 2) if (a is not None and b is not None and pd.notna(a) and pd.notna(b)) else None
+            pts.append({"m": m.strftime("%Y-%m"), "y": y})
+        sm = fred_series(mom_id) if mom_id != yoy_id else s
+        a, b = sm.get(last), sm.get(last - pd.DateOffset(months=1))
+        mom = round((a / b - 1) * 100, 2) if (a is not None and b is not None and pd.notna(a) and pd.notna(b)) else None
+        out[key] = {"yoySeries": yoy_id, "momSeries": mom_id, "latest": last.strftime("%Y-%m"), "pts": pts, "mom": mom}
+    return out
+
+
+def boe_block(anchor=None):
+    end = dt.date.today()
+    start = end - dt.timedelta(days=400)
+    f = lambda d: d.strftime("%d/%b/%Y")
+    url = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes"
+           f"&Datefrom={f(start)}&Dateto={f(end)}&SeriesCodes=IUDSNPY,IUDMNPY&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N")
+    r = get_retry(url)
+    df = pd.read_csv(io.StringIO(r.text))
+    df["DATE"] = pd.to_datetime(df["DATE"], format="%d %b %Y")
+    df = df.set_index("DATE").sort_index()
+    last_d = df.index[-1].date()
+
+    def at(d):
+        sub = df[df.index <= pd.Timestamp(d)]
+        if sub.empty:
+            return None
+        row = sub.iloc[-1]
+        return {"d": sub.index[-1].date().isoformat(), "5Y": round(float(row["IUDSNPY"]), 2),
+                "10Y": round(float(row["IUDMNPY"]), 2)}
+
+    base = anchor or last_d
+    return {"latest": at(last_d), "hist": {k: at(months_back(base, n)) for k, n in HORIZONS},
+            "src": "Bank of England IADB, IUDSNPY (5Y) and IUDMNPY (10Y) nominal par yields"}
+
+
+# ECB Data Portal (no key): euro area HICP and core HICP y/y (ex energy, food, alcohol, tobacco) and policy rates.
+ECB_URL = "https://data-api.ecb.europa.eu/service/data/{flow}/{key}"
+# The old ICP dataflow stopped at Dec 2025 (ECB replaced it with the HICP dataflow on 4 Feb 2026).
+ECB_HICP = [("HICP", "M.U2.N.000000.4D0.ANR"), ("Core HICP", "M.U2.N.XEF000.4D0.ANR")]
+ECB_RATES = [("DFR", "D.U2.EUR.4F.KR.DFR.LEV"), ("MRO", "D.U2.EUR.4F.KR.MRR_FR.LEV")]
+
+
+def ecb_csv(flow, key, params):
+    last = None
+    for i in range(3):
+        try:
+            r = requests.get(ECB_URL.format(flow=flow, key=key), params={"format": "csvdata", **params},
+                             headers={"Accept": "text/csv", **UA}, timeout=60)
+            r.raise_for_status()
+            break
+        except Exception as e:
+            last = e
+            log("retry", i + 1, "ECB", flow, repr(e)[:120])
+            time.sleep(10 * (i + 1))
+    else:
+        raise last
+    df = pd.read_csv(io.StringIO(r.text))
+    need = {"KEY", "TIME_PERIOD", "OBS_VALUE"}
+    if not need <= set(df.columns):
+        raise RuntimeError(f"ECB {flow} CSV columns {list(df.columns)[:12]}")
+    return df
+
+
+def ecb_block():
+    out = {"src": "ECB Data Portal: HICP " + ", ".join(k for _, k in ECB_HICP) + "; FM " + ", ".join(k for _, k in ECB_RATES)}
+    start = (dt.date.today().replace(day=1) - dt.timedelta(days=500)).strftime("%Y-%m")
+    for name, key in ECB_HICP:
+        df = ecb_csv("HICP", key, {"startPeriod": start})
+        df = df[df["KEY"] == "HICP." + key].dropna(subset=["OBS_VALUE"]).sort_values("TIME_PERIOD")
+        pts = [{"m": str(m)[:7], "y": round(float(v), 2)} for m, v in zip(df["TIME_PERIOD"], df["OBS_VALUE"])]
+        if not pts:
+            raise RuntimeError(f"ECB {name}: no data")
+        if pts[-1]["m"] < (dt.date.today() - dt.timedelta(days=75)).strftime("%Y-%m"):
+            raise RuntimeError(f"ECB {name}: latest month {pts[-1]['m']} looks stale (series discontinued?)")
+        out[name] = {"latest": pts[-1]["m"], "pts": pts[-13:]}
+    rates = {}
+    for name, key in ECB_RATES:
+        df = ecb_csv("FM", key, {"lastNObservations": 1})
+        df = df.dropna(subset=["OBS_VALUE"]).sort_values("TIME_PERIOD")
+        if len(df):
+            rates[name] = {"d": str(df["TIME_PERIOD"].iloc[-1])[:10], "v": round(float(df["OBS_VALUE"].iloc[-1]), 2)}
+    out["rates"] = rates
+    return out
+
+
+# Euribor 12M daily fixing (EMMI, free with a one-day delay): euribor-rates.eu, with global-rates.com (same table)
+# as fallback; the previous full month's average comes from the ECB Data Portal (FM, monthly). Tested from Actions
+# on 23 Nov 2026: both pages list the last ~10 fixings as dd/mm/yyyy (mm-dd-yyyy on global-rates) and "3.372 %".
+EURIBOR_PAGES = [("euribor-rates.eu", "https://www.euribor-rates.eu/en/current-euribor-rates/4/euribor-rate-12-months/", "%d/%m/%Y"),
+                 ("global-rates.com", "https://www.global-rates.com/en/interest-rates/euribor/euribor-interest-12-months.aspx", "%m-%d-%Y")]
+ECB_EURIBOR12M = "M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA"
+
+
+def euribor_block():
+    pts, src, errs = None, None, []
+    today = dt.date.today().isoformat()
+    for name, url, fmt in EURIBOR_PAGES:
+        try:
+            r = get_retry(url, tries=2, timeout=45)
+            seen = {}
+            for d, v in re.findall(r"(\d{1,2}[/-]\d{1,2}[/-]\d{4})[^0-9]{1,200}?(-?\d\.\d{3})\s*%", r.text):
+                try:
+                    k = dt.datetime.strptime(d, fmt).date().isoformat()
+                except ValueError:
+                    continue
+                if k <= today:
+                    seen.setdefault(k, float(v))
+            if len(seen) >= 3:
+                pts, src = sorted(seen.items())[-15:], (name, url)
+                break
+            errs.append(f"{name}: only {len(seen)} fixings parsed")
+        except Exception as e:
+            errs.append(f"{name}: {repr(e)[:120]}")
+    if not pts:
+        raise RuntimeError("; ".join(errs))
+    d, v = pts[-1]
+    wk = next((p for p in reversed(pts) if p[0] <= (dt.date.fromisoformat(d) - dt.timedelta(days=7)).isoformat()), None)
+    out = {"d": d, "v": v, "prev": {"d": pts[-2][0], "v": pts[-2][1]},
+           "wk": {"d": wk[0], "v": wk[1]} if wk else None,
+           "pts": [{"d": a, "v": b} for a, b in pts], "src": src[0], "url": src[1], "notes": errs}
+    try:  # official monthly average for the note; optional
+        df = ecb_csv("FM", ECB_EURIBOR12M, {"lastNObservations": 2}).dropna(subset=["OBS_VALUE"]).sort_values("TIME_PERIOD")
+        out["mAvg"] = {"m": str(df["TIME_PERIOD"].iloc[-1])[:7], "v": round(float(df["OBS_VALUE"].iloc[-1]), 3)}
+    except Exception as e:
+        out["notes"].append(f"ECB monthly average: {repr(e)[:120]}")
+    return out
+
+
+# Banxico SIE: weekly Cetes primary auction yields (series IDs per the SIE catalogue; titles are logged so a
+# wrong ID shows up in the run). Needs a free SIE token in the BANXICO_TOKEN repository secret.
+SIE_CETES = [("28d", "SF43936"), ("91d", "SF43939"), ("182d", "SF43942"), ("1Y", "SF43945")]
+SIE_URL = "https://www.banxico.org.mx/SieAPIRest/service/v1/series/{ids}/datos/{start}/{end}"
+
+
+def sie_parse_date(x):
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(x, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def sie_series(ids, start, end, token):
+    url = SIE_URL.format(ids=",".join(ids), start=start.isoformat(), end=end.isoformat())
+    last = None
+    for i in range(3):
+        try:
+            r = requests.get(url, headers={"Bmx-Token": token, "Accept": "application/json", **UA}, timeout=60)
+            r.raise_for_status()
+            break
+        except Exception as e:
+            last = e
+            log("retry", i + 1, "Banxico SIE", repr(e)[:120])
+            time.sleep(10 * (i + 1))
+    else:
+        raise last
+    out = {}
+    for ser in r.json().get("bmx", {}).get("series", []):
+        pts = {}
+        for row in ser.get("datos") or []:
+            d = sie_parse_date(str(row.get("fecha", "")))
+            try:
+                v = float(str(row.get("dato", "")).replace(",", ""))
+            except ValueError:  # "N/E" = not available
+                continue
+            if d:
+                pts[pd.Timestamp(d)] = v
+        out[ser.get("idSerie")] = {"title": ser.get("titulo"), "s": pd.Series(pts, dtype=float).sort_index()}
+    return out
+
+
+def sie_cetes_block(anchor=None):
+    token = os.environ.get("BANXICO_TOKEN")
+    if not token:
+        raise RuntimeError("BANXICO_TOKEN secret not set; Cetes stay on the manual auction search")
+    end = dt.date.today()
+    data = sie_series([i for _, i in SIE_CETES], end - dt.timedelta(days=420), end, token)
+    base = anchor or end
+
+    def at(sid, d, max_days):
+        ser = data.get(sid, {}).get("s")
+        if ser is None or ser.empty:
+            return None
+        ad, av = on_or_before(ser, d)
+        if not ad or (d - ad).days > max_days:
+            return None
+        return {"d": ad.isoformat(), "y": round(av, 2)}
+
+    latest = {t: at(sid, end, 21) for t, sid in SIE_CETES}
+    hist = {k: {t: at(sid, months_back(base, n), 7) for t, sid in SIE_CETES} for k, n in HORIZONS}
+    return {"latest": latest, "hist": hist, "titles": {sid: data.get(sid, {}).get("title") for _, sid in SIE_CETES},
+            "src": "Banxico SIE, Cetes primary auction yields " + ", ".join(f"{t} {sid}" for t, sid in SIE_CETES),
+            "note": "Weekly auctions (Tuesdays); 182d and 364d alternate weeks, so each tenor carries its own date"}
+
+
+# SOFR (New York Fed reference rate, published ~08:00 ET for the previous business day): NY Fed Markets API,
+# no key needed; FRED's SOFR series as fallback.
+NYFED_SOFR = "https://markets.newyorkfed.org/api/rates/secured/sofr/last/40.json"
+
+
+def rate_summary(pts, nd=2):
+    """pts: sorted [(iso date, value)] -> latest, previous, ~1 week and ~1 month earlier."""
+    d, v = pts[-1]
+    dd = dt.date.fromisoformat(d)
+
+    def back(days):
+        p = next((p for p in reversed(pts) if p[0] <= (dd - dt.timedelta(days=days)).isoformat()), None)
+        return {"d": p[0], "v": round(p[1], nd)} if p else None
+    return {"d": d, "v": round(v, nd), "prev": {"d": pts[-2][0], "v": round(pts[-2][1], nd)} if len(pts) > 1 else None,
+            "wk": back(7), "m1": back(28)}
+
+
+def sofr_block():
+    errs = []
+    try:
+        r = get_retry(NYFED_SOFR, tries=3, timeout=45)
+        rows = [x for x in r.json().get("refRates", []) if x.get("percentRate") is not None]
+        pts = sorted((x["effectiveDate"], float(x["percentRate"])) for x in rows)
+        if len(pts) >= 2:
+            out = rate_summary(pts)
+            last = max(rows, key=lambda x: x["effectiveDate"])
+            out.update({"p1": last.get("percentPercentile1"), "p99": last.get("percentPercentile99"),
+                        "vol": last.get("volumeInBillions"), "src": "New York Fed",
+                        "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"})
+            return out
+        errs.append(f"NY Fed: {len(pts)} rows")
+    except Exception as e:
+        errs.append(f"NY Fed: {repr(e)[:120]}")
+    try:
+        s = fred_series("SOFR")
+        pts = [(i.date().isoformat(), float(v)) for i, v in s.dropna().iloc[-40:].items()]
+        out = rate_summary(pts)
+        out.update({"src": "FRED (NY Fed data)", "url": "https://fred.stlouisfed.org/series/SOFR", "notes": errs})
+        return out
+    except Exception as e:
+        errs.append(f"FRED: {repr(e)[:120]}")
+    raise RuntimeError("; ".join(errs))
+
+
+# TIIE 28 days (Banxico, determined daily on banking days and published in the DOF) plus the overnight TIIE de
+# Fondeo for context. Candidate SIE IDs are tried in order and the title must match, so a wrong or retired ID
+# shows up in the run instead of feeding the wrong rate.
+SIE_TIIE28 = ["SF43783", "SF60648"]
+SIE_FONDEO = ["SF331451"]
+
+
+def sie_tiie_block():
+    token = os.environ.get("BANXICO_TOKEN")
+    if not token:
+        raise RuntimeError("BANXICO_TOKEN secret not set")
+    end = dt.date.today()
+    data = sie_series(SIE_TIIE28 + SIE_FONDEO, end - dt.timedelta(days=60), end, token)
+    titles = {k: v.get("title") for k, v in data.items()}
+
+    def pick(ids, must):
+        for sid in ids:
+            x = data.get(sid)
+            if x and not x["s"].empty and must(str(x.get("title") or "").lower()):
+                return sid, [(i.date().isoformat(), float(v)) for i, v in x["s"].items()]
+        return None, None
+    sid, pts = pick(SIE_TIIE28, lambda t: "28" in t and "fondeo" not in t)
+    if not pts or len(pts) < 2:
+        raise RuntimeError(f"no TIIE 28 series matched; titles {titles}")
+    if (end - dt.date.fromisoformat(pts[-1][0])).days > 10:
+        raise RuntimeError(f"TIIE 28 {sid} latest {pts[-1][0]} looks stale; titles {titles}")
+    out = rate_summary(pts, nd=4)
+    out.update({"id": sid, "titles": titles, "src": "Banxico SIE",
+                "url": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadroAnalitico&idCuadro=CA51&locale=es"})
+    fid, fpts = pick(SIE_FONDEO, lambda t: "fondeo" in t)
+    if fpts:
+        out["fondeo"] = {"d": fpts[-1][0], "v": round(fpts[-1][1], 2), "id": fid}
+    return out
+
+
+# ---------------------------------------------------------------- cross-asset
+# id, name, Yahoo candidates (first with data wins; EUR lines for UCITS ETFs), asset class, region, market
+# (DM/EM/Global), basis (TR = adjusted close incl. distributions, P = price), currency.
+XASSET = [
+    ("spx", "S&P 500", ["^GSPC"], "Equities", "US", "DM", "P", "USD"),
+    ("sx5e", "Euro Stoxx 50", ["^STOXX50E"], "Equities", "Europe", "DM", "P", "EUR"),
+    ("ibex", "IBEX 35", ["^IBEX"], "Equities", "Spain", "DM", "P", "EUR"),
+    ("ftse", "FTSE 100", ["^FTSE"], "Equities", "UK", "DM", "P", "GBP"),
+    ("ipc", "S&P/BMV IPC", ["^MXX"], "Equities", "Mexico", "EM", "P", "MXN"),
+    ("n225", "Nikkei 225", ["^N225"], "Equities", "Japan", "DM", "P", "JPY"),
+    ("ust", "US Treasuries (GOVT)", ["GOVT"], "Government bonds", "US", "DM", "TR", "USD"),
+    ("egb", "Euro govt bonds (IEGA)", ["EUNH.DE", "IEGA.AS"], "Government bonds", "Europe", "DM", "TR", "EUR"),
+    ("usig", "US IG corporates (LQD)", ["LQD"], "IG credit", "US", "DM", "TR", "USD"),
+    ("euig", "Euro IG corporates (IEAC)", ["EUN5.DE", "IEAC.AS"], "IG credit", "Europe", "DM", "TR", "EUR"),
+    ("ushy", "US high yield (HYG)", ["HYG"], "High yield", "US", "DM", "TR", "USD"),
+    ("euhy", "Euro high yield (IHYG)", ["EUNW.DE", "IHYG.AS"], "High yield", "Europe", "DM", "TR", "EUR"),
+    ("usre", "US REITs (VNQ)", ["VNQ"], "Real estate", "US", "DM", "TR", "USD"),
+    ("eure", "European property (IPRP)", ["IQQP.DE", "IPRP.AS"], "Real estate", "Europe", "DM", "TR", "EUR"),
+    ("mrl", "Merlin Properties (MRL)", ["MRL.MC"], "Real estate", "Spain", "DM", "TR", "EUR"),
+    ("funo", "Fibra Uno (FUNO11)", ["FUNO11.MX"], "Real estate", "Mexico", "EM", "TR", "MXN"),
+    ("bx", "Blackstone (BX)", ["BX"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("kkr", "KKR", ["KKR"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("apo", "Apollo (APO)", ["APO"], "Listed private markets", "US", "DM", "TR", "USD"),
+    ("eqt", "EQT", ["EQT.ST"], "Listed private markets", "Europe", "DM", "TR", "SEK"),
+    ("psp", "Global listed PE (PSP)", ["PSP"], "Listed private markets", "Global", "Global", "TR", "USD"),
+    ("igf", "Global listed infra (IGF)", ["IGF"], "Listed infrastructure", "Global", "Global", "TR", "USD"),
+    ("brent", "Brent", ["BZ=F"], "Commodities", "Global", "Global", "P", "USD"),
+    ("wti", "WTI", ["CL=F"], "Commodities", "US", "Global", "P", "USD"),
+    ("gold", "Gold", ["GC=F"], "Commodities", "Global", "Global", "P", "USD"),
+    ("btc", "Bitcoin", ["BTC-USD"], "Crypto", "Global", "Global", "P", "USD"),
+]
+# Currency returns vs USD for the page's USD view; "inv" = quoted as USD/XXX.
+XFX = [("EUR", "EURUSD=X", False), ("GBP", "GBPUSD=X", False), ("MXN", "MXN=X", True),
+       ("JPY", "JPY=X", True), ("SEK", "SEK=X", True)]
+XGAUGE = [("vix", "VIX", "^VIX", "pts"), ("move", "MOVE", "^MOVE", "pts"), ("dxy", "DXY", "DX-Y.NYB", "pct")]
+# ICE BofA option-adjusted spreads (FRED, % -> bp)
+XOAS = [("usig", "US IG OAS", "BAMLC0A0CM"), ("ushy", "US HY OAS", "BAMLH0A0HYM2"),
+        ("euhy", "Euro HY OAS", "BAMLHE00EHYIOAS")]
+RKEYS = ("d1", "m1", "m3", "m6", "y1", "ytd")
+
+
+def xasset_block():
+    syms = [c for r in XASSET for c in r[2]] + [x[1] for x in XFX] + [g[2] for g in XGAUGE]
+    df = yf_download(syms)
+    close, adj = df["Close"], df["Adj Close"] if "Adj Close" in df.columns.get_level_values(0) else df["Close"]
+    rows, errs = [], []
+    for rid, name, cands, ac, reg, mkt, basis, ccy in XASSET:
+        rec = {"id": rid, "n": name, "ac": ac, "reg": reg, "mkt": mkt, "basis": basis, "ccy": ccy}
+        for sym in cands:
+            wk = not sym.endswith("-USD")  # bitcoin trades every day
+            st = series_stats(clean_series(adj if basis == "TR" else close, sym, weekdays=wk))
+            if not st:
+                continue
+            rec.update({"sym": sym, "d": st["d"], "lvl": round(st["last"], 2)})
+            for k in RKEYS:
+                rec[k] = st[k]
+            if basis == "TR":  # price-only 1Y for a check that distributions are in the adjusted close
+                px = series_stats(clean_series(close, sym, weekdays=wk), st["d"])
+                rec["y1px"] = px["y1"] if px else None
+            break
+        else:
+            rec["error"] = "no data for " + ", ".join(cands)
+            errs.append(name)
+        rows.append(rec)
+    fx = {"USD": {k: 0.0 for k in RKEYS}}
+    for ccy, sym, inv in XFX:
+        st = series_stats(clean_series(close, sym))
+        if not st:
+            errs.append("FX " + ccy)
+            continue
+        fx[ccy] = {"d": st["d"]}
+        for k in RKEYS:
+            v = st[k]
+            fx[ccy][k] = None if v is None else (round((1 / (1 + v / 100) - 1) * 100, 2) if inv else v)
+    gauges = []
+    for gid, name, sym, unit in XGAUGE:
+        st = series_stats(clean_series(close, sym))
+        if not st:
+            errs.append(name)
+            gauges.append({"id": gid, "n": name, "sym": sym, "error": "no data"})
+            continue
+        g = {"id": gid, "n": name, "sym": sym, "unit": unit, "d": st["d"], "lvl": round(st["last"], 2)}
+        for k in RKEYS:
+            if unit == "pct":
+                g[k] = st[k]
+            else:
+                b = st["vals"].get(k)
+                g[k] = round(st["last"] - b, 2) if b is not None else None
+        gauges.append(g)
+    oas = []
+    start = dt.date.today() - dt.timedelta(days=420)
+    for oid, name, sid in XOAS:
+        try:
+            s = fred_series(sid, start=start, tries=3, timeout=60).dropna()
+            st = series_stats(s)
+            if not st:
+                raise ValueError("too few points")
+            o = {"id": oid, "n": name, "sid": sid, "d": st["d"], "bp": round(st["last"] * 100)}
+            for k in RKEYS:
+                b = st["vals"].get(k)
+                o[k] = round((st["last"] - b) * 100) if b is not None else None
+            oas.append(o)
+        except Exception as e:
+            errs.append(f"{name}: {repr(e)[:80]}")
+            oas.append({"id": oid, "n": name, "sid": sid, "error": repr(e)[:120]})
+    return {"rows": rows, "fx": fx, "gauges": gauges, "oas": oas, "errors": errs,
+            "method": "Yahoo Finance daily closes in local currency; TR rows use the adjusted close (distributions "
+                      "reinvested), P rows are price only (equity indices exclude dividends). 1M/3M/6M/1Y vs the last "
+                      "close on or before the same date 1, 3, 6 and 12 months earlier (null if none within 7 days); "
+                      "YTD vs the last close of the prior year. Spreads: ICE BofA OAS via FRED, changes in bp."}
+
+
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    out = {"v": 1, "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "errors": [],
+           "method": "Yahoo Finance daily closes; 1M/3M/6M/1Y vs last close on or before the same date 1/3/6/12 months "
+                     "earlier (null if no close within 7 days); YTD vs last close of the prior year."}
+    blocks = [("indices", lambda: quote_block(INDICES, {n: 2 for n, _ in INDICES})),
+              ("fx", lambda: quote_block(FX, {"USD/MXN": 4, "EUR/USD": 5, "GBP/USD": 5, "DXY (context)": 3})),
+              ("cmd", lambda: quote_block(CMD, {"Copper": 3})),
+              ("ust", treasury),
+              ("ukBoE", lambda: boe_block(dt.date.fromisoformat(out["ust"]["asOf"]) if "ust" in out else None)),
+              ("usCPI", cpi_block), ("usPCE", pce_block), ("ezECB", ecb_block), ("esEuribor", euribor_block),
+              ("usSOFR", sofr_block), ("mxTIIE", sie_tiie_block), ("xasset", xasset_block),
+              ("mxCetes", lambda: sie_cetes_block(dt.date.fromisoformat(out["ust"]["asOf"]) if "ust" in out else None))]
+    for key, fn in blocks:
+        try:
+            out[key] = fn()
+            log(key, "ok")
+        except Exception as e:
+            log(key, "failed:", repr(e))
+            out["errors"].append(f"{key}: {repr(e)[:200]}")
+    if "usCPI" in out or "usPCE" in out:  # one combined block for the brief
+        out["usInflation"] = dict(out.get("usCPI", {}), **out.get("usPCE", {}))
+    with open(os.path.join(DATA, "markets.json"), "w") as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+    if len(out["errors"]) == len(blocks):
         sys.exit(1)
-    print("ALL CHECKS PASSED")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    p1 = sub.add_parser("prep")
-    p1.add_argument("--prev", required=True)
-    p1.add_argument("--date", required=True)
-    p1.add_argument("--out", required=True)
-    p1.add_argument("--markets")
-    p1.add_argument("--heat")
-    p2 = sub.add_parser("merge")
-    p2.add_argument("--base", required=True)
-    p2.add_argument("--patch", required=True)
-    p2.add_argument("--index", required=True)
-    p2.add_argument("--out", required=True)
-    a = ap.parse_args()
-    prep(a) if a.cmd == "prep" else merge(a)
+    main()
