@@ -56,14 +56,6 @@
 "shAt": "2026-12-06"
 },
 {
-"t": "AES",
-"y": "AES",
-"n": "AES Corporation",
-"s": "Utilities",
-"sh": 713564658.0,
-"shAt": "2026-12-06"
-},
-{
 "t": "AFL",
 "y": "AFL",
 "n": "Aflac",
@@ -157,7 +149,7 @@
 "n": "Alphabet Inc. (Class A)",
 "s": "Communication Services",
 "sh": 5888000000.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "GOOG",
@@ -165,7 +157,7 @@
 "n": "Alphabet Inc. (Class C)",
 "s": "Communication Services",
 "sh": 5579000000.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "MO",
@@ -493,14 +485,6 @@
 "n": "Best Buy",
 "s": "Consumer Discretionary",
 "sh": 208672334.0,
-"shAt": "2026-12-06"
-},
-{
-"t": "TECH",
-"y": "TECH",
-"n": "Bio-Techne",
-"s": "Health Care",
-"sh": 157090727.0,
 "shAt": "2026-12-06"
 },
 {
@@ -1629,7 +1613,7 @@
 "n": "Fox Corporation (Class A)",
 "s": "Communication Services",
 "sh": 201552650.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "FOX",
@@ -1637,7 +1621,7 @@
 "n": "Fox Corporation (Class B)",
 "s": "Communication Services",
 "sh": 220248764.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "BEN",
@@ -2637,7 +2621,7 @@
 "n": "News Corp (Class A)",
 "s": "Communication Services",
 "sh": 358254762.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "NWS",
@@ -2645,7 +2629,7 @@
 "n": "News Corp (Class B)",
 "s": "Communication Services",
 "sh": 178920372.0,
-"shAt": "2026-12-07"
+"shAt": "2026-12-08"
 },
 {
 "t": "NEE",
@@ -3152,6 +3136,14 @@
 "shAt": "2026-12-06"
 },
 {
+"t": "RKT",
+"y": "RKT",
+"n": "Rocket Companies",
+"s": "Financials",
+"sh": 2837896565.0,
+"shAt": "2026-12-08"
+},
+{
 "t": "ROK",
 "y": "ROK",
 "n": "Rockwell Automation",
@@ -3262,6 +3254,14 @@
 "s": "Information Technology",
 "sh": 1037917000.0,
 "shAt": "2026-12-06"
+},
+{
+"t": "SN",
+"y": "SN",
+"n": "SharkNinja",
+"s": "Consumer Discretionary",
+"sh": 140911501.0,
+"shAt": "2026-12-08"
 },
 {
 "t": "SHW",
