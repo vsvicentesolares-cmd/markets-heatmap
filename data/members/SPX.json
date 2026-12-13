@@ -5,7 +5,7 @@
 "n": "3M",
 "s": "Industrials",
 "sh": 516729574.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AOS",
@@ -13,7 +13,7 @@
 "n": "A. O. Smith",
 "s": "Industrials",
 "sh": 134328956.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ABT",
@@ -21,7 +21,7 @@
 "n": "Abbott Laboratories",
 "s": "Health Care",
 "sh": 1731941601.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ABBV",
@@ -29,7 +29,7 @@
 "n": "AbbVie",
 "s": "Health Care",
 "sh": 1767616306.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ACN",
@@ -37,7 +37,7 @@
 "n": "Accenture",
 "s": "Information Technology",
 "sh": 590737475.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ADBE",
@@ -45,7 +45,7 @@
 "n": "Adobe Inc.",
 "s": "Information Technology",
 "sh": 389200000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMD",
@@ -53,7 +53,7 @@
 "n": "Advanced Micro Devices",
 "s": "Information Technology",
 "sh": 1655065573.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AFL",
@@ -61,7 +61,7 @@
 "n": "Aflac",
 "s": "Financials",
 "sh": 494607060.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "A",
@@ -69,15 +69,15 @@
 "n": "Agilent Technologies",
 "s": "Health Care",
 "sh": 281849415.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APD",
 "y": "APD",
 "n": "Air Products",
 "s": "Materials",
-"sh": 222693409.0,
-"shAt": "2026-12-06"
+"sh": 222694194.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "ABNB",
@@ -85,7 +85,7 @@
 "n": "Airbnb",
 "s": "Consumer Discretionary",
 "sh": 587542197.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AKAM",
@@ -93,7 +93,7 @@
 "n": "Akamai Technologies",
 "s": "Information Technology",
 "sh": 144229175.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ALB",
@@ -101,7 +101,7 @@
 "n": "Albemarle Corporation",
 "s": "Materials",
 "sh": 118009849.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ARE",
@@ -109,7 +109,7 @@
 "n": "Alexandria Real Estate Equities",
 "s": "Real Estate",
 "sh": 174160645.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ALGN",
@@ -117,7 +117,7 @@
 "n": "Align Technology",
 "s": "Health Care",
 "sh": 70487053.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ALLE",
@@ -125,7 +125,7 @@
 "n": "Allegion",
 "s": "Industrials",
 "sh": 84321432.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LNT",
@@ -133,7 +133,7 @@
 "n": "Alliant Energy",
 "s": "Utilities",
 "sh": 259361652.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ALL",
@@ -141,7 +141,7 @@
 "n": "Allstate",
 "s": "Financials",
 "sh": 247449496.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GOOGL",
@@ -149,7 +149,7 @@
 "n": "Alphabet Inc. (Class A)",
 "s": "Communication Services",
 "sh": 5888000000.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "GOOG",
@@ -157,7 +157,7 @@
 "n": "Alphabet Inc. (Class C)",
 "s": "Communication Services",
 "sh": 5579000000.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "MO",
@@ -165,7 +165,7 @@
 "n": "Altria",
 "s": "Consumer Staples",
 "sh": 1663436915.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMZN",
@@ -173,7 +173,7 @@
 "n": "Amazon",
 "s": "Consumer Discretionary",
 "sh": 10813138306.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMCR",
@@ -181,7 +181,7 @@
 "n": "Amcor",
 "s": "Materials",
 "sh": 461845690.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AEE",
@@ -189,7 +189,7 @@
 "n": "Ameren",
 "s": "Utilities",
 "sh": 276937491.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AEP",
@@ -197,7 +197,7 @@
 "n": "American Electric Power",
 "s": "Utilities",
 "sh": 544526330.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AXP",
@@ -205,7 +205,7 @@
 "n": "American Express",
 "s": "Financials",
 "sh": 670552018.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AIG",
@@ -213,7 +213,7 @@
 "n": "American International Group",
 "s": "Financials",
 "sh": 518438878.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMT",
@@ -221,7 +221,7 @@
 "n": "American Tower",
 "s": "Real Estate",
 "sh": 463763555.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AWK",
@@ -229,7 +229,7 @@
 "n": "American Water Works",
 "s": "Utilities",
 "sh": 199104661.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMP",
@@ -237,7 +237,7 @@
 "n": "Ameriprise Financial",
 "s": "Financials",
 "sh": 86812469.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AME",
@@ -245,7 +245,7 @@
 "n": "Ametek",
 "s": "Industrials",
 "sh": 229317998.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMGN",
@@ -253,7 +253,7 @@
 "n": "Amgen",
 "s": "Health Care",
 "sh": 540911490.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APH",
@@ -261,7 +261,7 @@
 "n": "Amphenol",
 "s": "Information Technology",
 "sh": 2469261188.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ADI",
@@ -269,7 +269,7 @@
 "n": "Analog Devices",
 "s": "Information Technology",
 "sh": 482676413.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AON",
@@ -277,7 +277,7 @@
 "n": "Aon plc",
 "s": "Financials",
 "sh": 212157176.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APA",
@@ -285,7 +285,7 @@
 "n": "APA Corporation",
 "s": "Energy",
 "sh": 335756005.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APO",
@@ -293,7 +293,7 @@
 "n": "Apollo Global Management",
 "s": "Financials",
 "sh": 590432584.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AAPL",
@@ -301,7 +301,7 @@
 "n": "Apple Inc.",
 "s": "Information Technology",
 "sh": 14532182000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AMAT",
@@ -309,7 +309,7 @@
 "n": "Applied Materials",
 "s": "Information Technology",
 "sh": 793597443.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APP",
@@ -317,7 +317,7 @@
 "n": "AppLovin",
 "s": "Communication Services",
 "sh": 331322068.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "APTV",
@@ -325,7 +325,7 @@
 "n": "Aptiv",
 "s": "Consumer Discretionary",
 "sh": 202430074.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ACGL",
@@ -333,7 +333,7 @@
 "n": "Arch Capital Group",
 "s": "Financials",
 "sh": 325525336.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ADM",
@@ -341,7 +341,7 @@
 "n": "Archer Daniels Midland",
 "s": "Consumer Staples",
 "sh": 475919192.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ARES",
@@ -349,7 +349,7 @@
 "n": "Ares Management",
 "s": "Financials",
 "sh": 227627941.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ANET",
@@ -357,7 +357,7 @@
 "n": "Arista Networks",
 "s": "Information Technology",
 "sh": 1263402335.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AJG",
@@ -365,7 +365,7 @@
 "n": "Arthur J. Gallagher & Co.",
 "s": "Financials",
 "sh": 256415000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AIZ",
@@ -373,7 +373,7 @@
 "n": "Assurant",
 "s": "Financials",
 "sh": 49066851.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "T",
@@ -381,7 +381,7 @@
 "n": "AT&T",
 "s": "Communication Services",
 "sh": 6736473433.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ATO",
@@ -389,7 +389,7 @@
 "n": "Atmos Energy",
 "s": "Utilities",
 "sh": 170210681.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ADSK",
@@ -397,7 +397,7 @@
 "n": "Autodesk",
 "s": "Information Technology",
 "sh": 208000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ADP",
@@ -405,15 +405,15 @@
 "n": "Automatic Data Processing",
 "s": "Industrials",
 "sh": 394759432.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AZO",
 "y": "AZO",
 "n": "AutoZone",
 "s": "Consumer Discretionary",
-"sh": 16094341.0,
-"shAt": "2026-12-06"
+"sh": 15934000.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "AVY",
@@ -421,7 +421,7 @@
 "n": "Avery Dennison",
 "s": "Materials",
 "sh": 75511437.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AXON",
@@ -429,7 +429,7 @@
 "n": "Axon Enterprise",
 "s": "Industrials",
 "sh": 81432712.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BKR",
@@ -437,7 +437,7 @@
 "n": "Baker Hughes",
 "s": "Energy",
 "sh": 993078473.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BALL",
@@ -445,7 +445,7 @@
 "n": "Ball Corporation",
 "s": "Materials",
 "sh": 260291542.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BAC",
@@ -453,7 +453,7 @@
 "n": "Bank of America",
 "s": "Financials",
 "sh": 6900209006.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BAX",
@@ -461,7 +461,7 @@
 "n": "Baxter International",
 "s": "Health Care",
 "sh": 517348188.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BDX",
@@ -469,7 +469,7 @@
 "n": "Becton Dickinson",
 "s": "Health Care",
 "sh": 271102845.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BRK.B",
@@ -477,7 +477,7 @@
 "n": "Berkshire Hathaway",
 "s": "Financials",
 "sh": 2124519233.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BBY",
@@ -485,7 +485,7 @@
 "n": "Best Buy",
 "s": "Consumer Discretionary",
 "sh": 208672334.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BIIB",
@@ -493,7 +493,7 @@
 "n": "Biogen",
 "s": "Health Care",
 "sh": 147820223.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BLK",
@@ -501,7 +501,7 @@
 "n": "BlackRock",
 "s": "Financials",
 "sh": 154423421.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BX",
@@ -509,7 +509,7 @@
 "n": "Blackstone Inc.",
 "s": "Financials",
 "sh": 790691239.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "XYZ",
@@ -517,7 +517,7 @@
 "n": "Block, Inc.",
 "s": "Financials",
 "sh": 604522000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BE",
@@ -525,7 +525,7 @@
 "n": "Bloom Energy",
 "s": "Industrials",
 "sh": 295656689.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BNY",
@@ -533,7 +533,7 @@
 "n": "BNY Mellon",
 "s": "Financials",
 "sh": 672898490.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BA",
@@ -541,7 +541,7 @@
 "n": "Boeing",
 "s": "Industrials",
 "sh": 792449940.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BKNG",
@@ -549,7 +549,7 @@
 "n": "Booking Holdings",
 "s": "Consumer Discretionary",
 "sh": 743701257.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BSX",
@@ -557,7 +557,7 @@
 "n": "Boston Scientific",
 "s": "Health Care",
 "sh": 1449473222.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BMY",
@@ -565,7 +565,7 @@
 "n": "Bristol Myers Squibb",
 "s": "Health Care",
 "sh": 2044085831.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "AVGO",
@@ -573,7 +573,7 @@
 "n": "Broadcom",
 "s": "Information Technology",
 "sh": 4773629865.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BR",
@@ -581,7 +581,7 @@
 "n": "Broadridge Financial Solutions",
 "s": "Industrials",
 "sh": 113106236.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BRO",
@@ -589,7 +589,7 @@
 "n": "Brown & Brown",
 "s": "Financials",
 "sh": 331691829.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BF.B",
@@ -597,7 +597,7 @@
 "n": "Brown–Forman",
 "s": "Consumer Staples",
 "sh": 458864265.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BG",
@@ -605,7 +605,7 @@
 "n": "Bunge Global",
 "s": "Consumer Staples",
 "sh": 192142343.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "BXP",
@@ -613,15 +613,15 @@
 "n": "BXP, Inc.",
 "s": "Real Estate",
 "sh": 159713264.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CHRW",
 "y": "CHRW",
 "n": "C.H. Robinson",
 "s": "Industrials",
-"sh": 115941629.0,
-"shAt": "2026-12-06"
+"sh": 115989468.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "CDNS",
@@ -629,7 +629,7 @@
 "n": "Cadence Design Systems",
 "s": "Information Technology",
 "sh": 274379000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CPT",
@@ -637,7 +637,7 @@
 "n": "Camden Property Trust",
 "s": "Real Estate",
 "sh": 100069681.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COF",
@@ -645,7 +645,7 @@
 "n": "Capital One",
 "s": "Financials",
 "sh": 601533153.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CAH",
@@ -653,7 +653,7 @@
 "n": "Cardinal Health",
 "s": "Health Care",
 "sh": 231136655.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CCL",
@@ -661,7 +661,7 @@
 "n": "Carnival Corporation",
 "s": "Consumer Discretionary",
 "sh": 1344610129.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CARR",
@@ -669,7 +669,7 @@
 "n": "Carrier Global",
 "s": "Industrials",
 "sh": 818160206.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CVNA",
@@ -677,15 +677,15 @@
 "n": "Carvana",
 "s": "Consumer Discretionary",
 "sh": 722713745.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CASY",
 "y": "CASY",
 "n": "Casey's",
 "s": "Consumer Staples",
-"sh": 36960167.0,
-"shAt": "2026-12-06"
+"sh": 36889050.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "CAT",
@@ -693,7 +693,7 @@
 "n": "Caterpillar Inc.",
 "s": "Industrials",
 "sh": 457594174.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CBOE",
@@ -701,7 +701,7 @@
 "n": "Cboe Global Markets",
 "s": "Financials",
 "sh": 104330235.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CBRE",
@@ -709,7 +709,7 @@
 "n": "CBRE Group",
 "s": "Real Estate",
 "sh": 288196254.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CDW",
@@ -717,7 +717,7 @@
 "n": "CDW Corporation",
 "s": "Information Technology",
 "sh": 124809323.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COR",
@@ -725,7 +725,7 @@
 "n": "Cencora",
 "s": "Health Care",
 "sh": 190379777.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CNC",
@@ -733,7 +733,7 @@
 "n": "Centene Corporation",
 "s": "Health Care",
 "sh": 495068000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CNP",
@@ -741,7 +741,7 @@
 "n": "CenterPoint Energy",
 "s": "Utilities",
 "sh": 662879606.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CF",
@@ -749,7 +749,7 @@
 "n": "CF Industries",
 "s": "Materials",
 "sh": 146284911.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CRL",
@@ -757,7 +757,7 @@
 "n": "Charles River Laboratories",
 "s": "Health Care",
 "sh": 47917467.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SCHW",
@@ -765,7 +765,7 @@
 "n": "Charles Schwab Corporation",
 "s": "Financials",
 "sh": 1726007705.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CHTR",
@@ -773,7 +773,7 @@
 "n": "Charter Communications",
 "s": "Communication Services",
 "sh": 114454221.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CVX",
@@ -781,7 +781,7 @@
 "n": "Chevron Corporation",
 "s": "Energy",
 "sh": 1951253686.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CMG",
@@ -789,7 +789,7 @@
 "n": "Chipotle Mexican Grill",
 "s": "Consumer Discretionary",
 "sh": 1264975000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CB",
@@ -797,7 +797,7 @@
 "n": "Chubb Limited",
 "s": "Financials",
 "sh": 382079222.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CHD",
@@ -805,15 +805,15 @@
 "n": "Church & Dwight",
 "s": "Consumer Staples",
 "sh": 236032052.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CIEN",
 "y": "CIEN",
 "n": "Ciena",
 "s": "Information Technology",
-"sh": 141808525.0,
-"shAt": "2026-12-06"
+"sh": 141751120.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "CI",
@@ -821,7 +821,7 @@
 "n": "Cigna",
 "s": "Health Care",
 "sh": 263502561.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CINF",
@@ -829,7 +829,7 @@
 "n": "Cincinnati Financial",
 "s": "Financials",
 "sh": 153510324.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CTAS",
@@ -837,7 +837,7 @@
 "n": "Cintas",
 "s": "Industrials",
 "sh": 397075093.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CSCO",
@@ -845,7 +845,7 @@
 "n": "Cisco",
 "s": "Information Technology",
 "sh": 3942448184.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "C",
@@ -853,7 +853,7 @@
 "n": "Citigroup",
 "s": "Financials",
 "sh": 1655204519.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CFG",
@@ -861,7 +861,7 @@
 "n": "Citizens Financial Group",
 "s": "Financials",
 "sh": 419195029.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CLX",
@@ -869,7 +869,7 @@
 "n": "Clorox",
 "s": "Consumer Staples",
 "sh": 121147396.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CME",
@@ -877,7 +877,7 @@
 "n": "CME Group",
 "s": "Financials",
 "sh": 357933884.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CMS",
@@ -885,7 +885,7 @@
 "n": "CMS Energy",
 "s": "Utilities",
 "sh": 313625618.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KO",
@@ -893,7 +893,7 @@
 "n": "Coca-Cola Company (The)",
 "s": "Consumer Staples",
 "sh": 4301902335.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CTSH",
@@ -901,7 +901,7 @@
 "n": "Cognizant",
 "s": "Information Technology",
 "sh": 447030425.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COHR",
@@ -909,7 +909,7 @@
 "n": "Coherent Corp.",
 "s": "Information Technology",
 "sh": 196958669.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COIN",
@@ -917,7 +917,7 @@
 "n": "Coinbase",
 "s": "Financials",
 "sh": 264763418.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CL",
@@ -925,7 +925,7 @@
 "n": "Colgate-Palmolive",
 "s": "Consumer Staples",
 "sh": 794920513.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CMCSA",
@@ -933,7 +933,7 @@
 "n": "Comcast",
 "s": "Communication Services",
 "sh": 3551006335.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FIX",
@@ -941,7 +941,7 @@
 "n": "Comfort Systems USA",
 "s": "Industrials",
 "sh": 34985904.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COP",
@@ -949,7 +949,7 @@
 "n": "ConocoPhillips",
 "s": "Energy",
 "sh": 1182335057.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ED",
@@ -957,7 +957,7 @@
 "n": "Consolidated Edison",
 "s": "Utilities",
 "sh": 371184015.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "STZ",
@@ -965,7 +965,7 @@
 "n": "Constellation Brands",
 "s": "Consumer Staples",
 "sh": 169224220.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CEG",
@@ -973,23 +973,23 @@
 "n": "Constellation Energy",
 "s": "Utilities",
 "sh": 351608504.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COO",
 "y": "COO",
 "n": "Cooper Companies (The)",
 "s": "Health Care",
-"sh": 190155294.0,
-"shAt": "2026-12-06"
+"sh": 187228995.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "CPRT",
 "y": "CPRT",
 "n": "Copart",
 "s": "Industrials",
-"sh": 926378016.0,
-"shAt": "2026-12-06"
+"sh": 872262440.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "GLW",
@@ -997,7 +997,7 @@
 "n": "Corning Inc.",
 "s": "Information Technology",
 "sh": 861401106.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CPAY",
@@ -1005,7 +1005,7 @@
 "n": "Corpay",
 "s": "Financials",
 "sh": 63971827.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CSGP",
@@ -1013,15 +1013,15 @@
 "n": "CoStar Group",
 "s": "Real Estate",
 "sh": 402337328.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "COST",
 "y": "COST",
 "n": "Costco",
 "s": "Consumer Staples",
-"sh": 443129349.0,
-"shAt": "2026-12-06"
+"sh": 443801000.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "CRH",
@@ -1029,7 +1029,7 @@
 "n": "CRH plc",
 "s": "Materials",
 "sh": 665230751.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CRWD",
@@ -1037,7 +1037,7 @@
 "n": "CrowdStrike",
 "s": "Information Technology",
 "sh": 1030596521.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CCI",
@@ -1045,7 +1045,7 @@
 "n": "Crown Castle",
 "s": "Real Estate",
 "sh": 425481189.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CSX",
@@ -1053,7 +1053,7 @@
 "n": "CSX Corporation",
 "s": "Industrials",
 "sh": 1843398210.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CMI",
@@ -1061,7 +1061,7 @@
 "n": "Cummins",
 "s": "Industrials",
 "sh": 137000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CVS",
@@ -1069,7 +1069,7 @@
 "n": "CVS Health",
 "s": "Health Care",
 "sh": 1279474188.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DHR",
@@ -1077,7 +1077,7 @@
 "n": "Danaher Corporation",
 "s": "Health Care",
 "sh": 703530815.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DRI",
@@ -1085,7 +1085,7 @@
 "n": "Darden Restaurants",
 "s": "Consumer Discretionary",
 "sh": 113143224.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DDOG",
@@ -1093,7 +1093,7 @@
 "n": "Datadog",
 "s": "Information Technology",
 "sh": 361042545.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DVA",
@@ -1101,7 +1101,7 @@
 "n": "DaVita",
 "s": "Health Care",
 "sh": 62900000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DECK",
@@ -1109,7 +1109,7 @@
 "n": "Deckers Brands",
 "s": "Consumer Discretionary",
 "sh": 133479987.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DE",
@@ -1117,15 +1117,15 @@
 "n": "Deere & Company",
 "s": "Industrials",
 "sh": 269625412.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DELL",
 "y": "DELL",
 "n": "Dell Technologies",
 "s": "Information Technology",
-"sh": 635812750.0,
-"shAt": "2026-12-06"
+"sh": 623532152.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "DAL",
@@ -1133,7 +1133,7 @@
 "n": "Delta Air Lines",
 "s": "Industrials",
 "sh": 657912380.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DVN",
@@ -1141,7 +1141,7 @@
 "n": "Devon Energy",
 "s": "Energy",
 "sh": 1139714310.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DXCM",
@@ -1149,7 +1149,7 @@
 "n": "Dexcom",
 "s": "Health Care",
 "sh": 372950922.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FANG",
@@ -1157,7 +1157,7 @@
 "n": "Diamondback Energy",
 "s": "Energy",
 "sh": 279167841.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DLR",
@@ -1165,7 +1165,7 @@
 "n": "Digital Realty",
 "s": "Real Estate",
 "sh": 378325884.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DG",
@@ -1173,7 +1173,7 @@
 "n": "Dollar General",
 "s": "Consumer Staples",
 "sh": 218388799.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DLTR",
@@ -1181,7 +1181,7 @@
 "n": "Dollar Tree",
 "s": "Consumer Staples",
 "sh": 185919516.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "D",
@@ -1189,7 +1189,7 @@
 "n": "Dominion Energy",
 "s": "Utilities",
 "sh": 879566078.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DPZ",
@@ -1197,7 +1197,7 @@
 "n": "Domino's",
 "s": "Consumer Discretionary",
 "sh": 32896056.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DASH",
@@ -1205,7 +1205,7 @@
 "n": "DoorDash",
 "s": "Consumer Discretionary",
 "sh": 435976331.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DOV",
@@ -1213,7 +1213,7 @@
 "n": "Dover Corporation",
 "s": "Industrials",
 "sh": 133007687.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DOW",
@@ -1221,7 +1221,7 @@
 "n": "Dow Inc.",
 "s": "Materials",
 "sh": 723881907.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DHI",
@@ -1229,7 +1229,7 @@
 "n": "D. R. Horton",
 "s": "Consumer Discretionary",
 "sh": 267595589.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DTE",
@@ -1237,7 +1237,7 @@
 "n": "DTE Energy",
 "s": "Utilities",
 "sh": 208163081.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DUK",
@@ -1245,7 +1245,7 @@
 "n": "Duke Energy",
 "s": "Utilities",
 "sh": 779708297.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DD",
@@ -1253,7 +1253,7 @@
 "n": "DuPont",
 "s": "Industrials",
 "sh": 132532338.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ETN",
@@ -1261,7 +1261,7 @@
 "n": "Eaton Corporation",
 "s": "Industrials",
 "sh": 388500000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EBAY",
@@ -1269,7 +1269,7 @@
 "n": "eBay Inc.",
 "s": "Consumer Discretionary",
 "sh": 439000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ECHO",
@@ -1277,7 +1277,7 @@
 "n": "EchoStar",
 "s": "Communication Services",
 "sh": 290978155.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ECL",
@@ -1285,7 +1285,7 @@
 "n": "Ecolab",
 "s": "Materials",
 "sh": 280467785.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EIX",
@@ -1293,7 +1293,7 @@
 "n": "Edison International",
 "s": "Utilities",
 "sh": 384787221.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EW",
@@ -1301,7 +1301,7 @@
 "n": "Edwards Lifesciences",
 "s": "Health Care",
 "sh": 575000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ELV",
@@ -1309,7 +1309,7 @@
 "n": "Elevance Health",
 "s": "Health Care",
 "sh": 216055891.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EME",
@@ -1317,7 +1317,7 @@
 "n": "Emcor",
 "s": "Industrials",
 "sh": 43782004.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EMR",
@@ -1325,7 +1325,7 @@
 "n": "Emerson Electric",
 "s": "Industrials",
 "sh": 548600000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ETR",
@@ -1333,7 +1333,7 @@
 "n": "Entergy",
 "s": "Utilities",
 "sh": 477827121.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EOG",
@@ -1341,7 +1341,7 @@
 "n": "EOG Resources",
 "s": "Energy",
 "sh": 518484224.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EQT",
@@ -1349,7 +1349,7 @@
 "n": "EQT Corporation",
 "s": "Energy",
 "sh": 625549428.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EFX",
@@ -1357,7 +1357,7 @@
 "n": "Equifax",
 "s": "Industrials",
 "sh": 117017174.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EQIX",
@@ -1365,7 +1365,7 @@
 "n": "Equinix",
 "s": "Real Estate",
 "sh": 98988318.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ERIE",
@@ -1373,7 +1373,7 @@
 "n": "Erie Indemnity",
 "s": "Financials",
 "sh": 52289868.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ESS",
@@ -1381,7 +1381,7 @@
 "n": "Essex Property Trust",
 "s": "Real Estate",
 "sh": 64337514.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EL",
@@ -1389,7 +1389,7 @@
 "n": "Estée Lauder Companies (The)",
 "s": "Consumer Staples",
 "sh": 362330460.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EG",
@@ -1397,7 +1397,7 @@
 "n": "Everest Group",
 "s": "Financials",
 "sh": 37042996.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EVRG",
@@ -1405,15 +1405,15 @@
 "n": "Evergy",
 "s": "Utilities",
 "sh": 234496657.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "P",
 "y": "P",
 "n": "Everpure",
 "s": "Information Technology",
-"sh": 333227251.0,
-"shAt": "2026-12-06"
+"sh": 334615174.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "ES",
@@ -1421,7 +1421,7 @@
 "n": "Eversource Energy",
 "s": "Utilities",
 "sh": 376674754.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EXC",
@@ -1429,7 +1429,7 @@
 "n": "Exelon",
 "s": "Utilities",
 "sh": 1034896686.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EXE",
@@ -1437,7 +1437,7 @@
 "n": "Expand Energy",
 "s": "Energy",
 "sh": 230957348.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EXPE",
@@ -1445,7 +1445,7 @@
 "n": "Expedia Group",
 "s": "Consumer Discretionary",
 "sh": 118574304.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EXPD",
@@ -1453,7 +1453,7 @@
 "n": "Expeditors International",
 "s": "Industrials",
 "sh": 129110669.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "EXR",
@@ -1461,7 +1461,7 @@
 "n": "Extra Space Storage",
 "s": "Real Estate",
 "sh": 208719831.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "XOM",
@@ -1469,7 +1469,7 @@
 "n": "ExxonMobil",
 "s": "Energy",
 "sh": 4079222444.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FFIV",
@@ -1477,7 +1477,7 @@
 "n": "F5, Inc.",
 "s": "Information Technology",
 "sh": 56811000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FDS",
@@ -1485,7 +1485,7 @@
 "n": "FactSet",
 "s": "Financials",
 "sh": 35255660.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FICO",
@@ -1493,7 +1493,7 @@
 "n": "Fair Isaac",
 "s": "Information Technology",
 "sh": 21380929.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FAST",
@@ -1501,7 +1501,7 @@
 "n": "Fastenal",
 "s": "Industrials",
 "sh": 1147301488.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FRT",
@@ -1509,7 +1509,7 @@
 "n": "Federal Realty Investment Trust",
 "s": "Real Estate",
 "sh": 86021559.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FDX",
@@ -1517,7 +1517,7 @@
 "n": "FedEx",
 "s": "Industrials",
 "sh": 234199353.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FDXF",
@@ -1525,7 +1525,7 @@
 "n": "FedEx Freight",
 "s": "Industrials",
 "sh": 149521266.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FERG",
@@ -1533,7 +1533,7 @@
 "n": "Ferguson Enterprises",
 "s": "Industrials",
 "sh": 193648602.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FIS",
@@ -1541,7 +1541,7 @@
 "n": "Fidelity National Information Services",
 "s": "Financials",
 "sh": 515470244.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FITB",
@@ -1549,7 +1549,7 @@
 "n": "Fifth Third Bancorp",
 "s": "Financials",
 "sh": 903645765.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FSLR",
@@ -1557,7 +1557,7 @@
 "n": "First Solar",
 "s": "Information Technology",
 "sh": 107481151.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FE",
@@ -1565,7 +1565,7 @@
 "n": "FirstEnergy",
 "s": "Utilities",
 "sh": 585227789.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FISV",
@@ -1573,7 +1573,7 @@
 "n": "Fiserv",
 "s": "Financials",
 "sh": 532047720.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FLEX",
@@ -1581,7 +1581,7 @@
 "n": "Flex Ltd.",
 "s": "Information Technology",
 "sh": 369460804.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "F",
@@ -1589,7 +1589,7 @@
 "n": "Ford Motor Company",
 "s": "Consumer Discretionary",
 "sh": 3993217466.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FTNT",
@@ -1597,7 +1597,7 @@
 "n": "Fortinet",
 "s": "Information Technology",
 "sh": 734709741.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FTV",
@@ -1605,7 +1605,7 @@
 "n": "Fortive",
 "s": "Industrials",
 "sh": 297644456.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FOXA",
@@ -1613,7 +1613,7 @@
 "n": "Fox Corporation (Class A)",
 "s": "Communication Services",
 "sh": 201552650.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "FOX",
@@ -1621,7 +1621,7 @@
 "n": "Fox Corporation (Class B)",
 "s": "Communication Services",
 "sh": 220248764.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "BEN",
@@ -1629,7 +1629,7 @@
 "n": "Franklin Resources",
 "s": "Financials",
 "sh": 512500000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "FCX",
@@ -1637,7 +1637,7 @@
 "n": "Freeport-McMoRan",
 "s": "Materials",
 "sh": 1434936034.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GRMN",
@@ -1645,7 +1645,7 @@
 "n": "Garmin",
 "s": "Consumer Discretionary",
 "sh": 192695298.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IT",
@@ -1653,7 +1653,7 @@
 "n": "Gartner",
 "s": "Information Technology",
 "sh": 63081351.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GE",
@@ -1661,7 +1661,7 @@
 "n": "GE Aerospace",
 "s": "Industrials",
 "sh": 1033351921.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GEHC",
@@ -1669,7 +1669,7 @@
 "n": "GE HealthCare",
 "s": "Health Care",
 "sh": 452137831.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GEV",
@@ -1677,7 +1677,7 @@
 "n": "GE Vernova",
 "s": "Industrials",
 "sh": 264677066.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GEN",
@@ -1685,7 +1685,7 @@
 "n": "Gen Digital",
 "s": "Information Technology",
 "sh": 593276080.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GNRC",
@@ -1693,7 +1693,7 @@
 "n": "Generac",
 "s": "Industrials",
 "sh": 58988982.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GD",
@@ -1701,7 +1701,7 @@
 "n": "General Dynamics",
 "s": "Industrials",
 "sh": 270223709.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GIS",
@@ -1709,7 +1709,7 @@
 "n": "General Mills",
 "s": "Consumer Staples",
 "sh": 534687144.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GM",
@@ -1717,7 +1717,7 @@
 "n": "General Motors",
 "s": "Consumer Discretionary",
 "sh": 843549423.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GPC",
@@ -1725,7 +1725,7 @@
 "n": "Genuine Parts Company",
 "s": "Consumer Discretionary",
 "sh": 137864682.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GILD",
@@ -1733,7 +1733,7 @@
 "n": "Gilead Sciences",
 "s": "Health Care",
 "sh": 1240338614.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GPN",
@@ -1741,7 +1741,7 @@
 "n": "Global Payments",
 "s": "Financials",
 "sh": 264635810.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GL",
@@ -1749,15 +1749,15 @@
 "n": "Globe Life",
 "s": "Financials",
 "sh": 75439736.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GDDY",
 "y": "GDDY",
 "n": "GoDaddy",
 "s": "Information Technology",
-"sh": 121274701.0,
-"shAt": "2026-12-06"
+"sh": 113809861.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "GS",
@@ -1765,7 +1765,7 @@
 "n": "Goldman Sachs",
 "s": "Financials",
 "sh": 288434583.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HAL",
@@ -1773,7 +1773,7 @@
 "n": "Halliburton",
 "s": "Energy",
 "sh": 827126342.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HIG",
@@ -1781,7 +1781,7 @@
 "n": "Hartford (The)",
 "s": "Financials",
 "sh": 267413397.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HAS",
@@ -1789,7 +1789,7 @@
 "n": "Hasbro",
 "s": "Consumer Discretionary",
 "sh": 139862589.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HCA",
@@ -1797,7 +1797,7 @@
 "n": "HCA Healthcare",
 "s": "Health Care",
 "sh": 208892500.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DOC",
@@ -1805,7 +1805,7 @@
 "n": "Healthpeak Properties",
 "s": "Real Estate",
 "sh": 689543752.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HSIC",
@@ -1813,7 +1813,7 @@
 "n": "Henry Schein",
 "s": "Health Care",
 "sh": 110538542.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HSY",
@@ -1821,7 +1821,7 @@
 "n": "Hershey Company (The)",
 "s": "Consumer Staples",
 "sh": 200980389.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HPE",
@@ -1829,7 +1829,7 @@
 "n": "Hewlett Packard Enterprise",
 "s": "Information Technology",
 "sh": 1316000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HLT",
@@ -1837,7 +1837,7 @@
 "n": "Hilton Worldwide",
 "s": "Consumer Discretionary",
 "sh": 222504355.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HD",
@@ -1845,7 +1845,7 @@
 "n": "Home Depot (The)",
 "s": "Consumer Discretionary",
 "sh": 997852247.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HONA",
@@ -1853,7 +1853,7 @@
 "n": "Honeywell Aerospace",
 "s": "Industrials",
 "sh": 317031836.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HON",
@@ -1861,7 +1861,7 @@
 "n": "Honeywell Technologies",
 "s": "Industrials",
 "sh": 317358518.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HRL",
@@ -1869,7 +1869,7 @@
 "n": "Hormel Foods",
 "s": "Consumer Staples",
 "sh": 550380112.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HST",
@@ -1877,7 +1877,7 @@
 "n": "Host Hotels & Resorts",
 "s": "Real Estate",
 "sh": 685156063.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HWM",
@@ -1885,15 +1885,15 @@
 "n": "Howmet Aerospace",
 "s": "Industrials",
 "sh": 397660490.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HPQ",
 "y": "HPQ",
 "n": "HP Inc.",
 "s": "Information Technology",
-"sh": 901790969.0,
-"shAt": "2026-12-06"
+"sh": 885813597.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "HUBB",
@@ -1901,7 +1901,7 @@
 "n": "Hubbell Incorporated",
 "s": "Industrials",
 "sh": 52835035.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HUM",
@@ -1909,7 +1909,7 @@
 "n": "Humana",
 "s": "Health Care",
 "sh": 120103250.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HBAN",
@@ -1917,7 +1917,7 @@
 "n": "Huntington Bancshares",
 "s": "Financials",
 "sh": 2015387251.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HII",
@@ -1925,7 +1925,7 @@
 "n": "Huntington Ingalls Industries",
 "s": "Industrials",
 "sh": 39406060.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IBM",
@@ -1933,7 +1933,7 @@
 "n": "IBM",
 "s": "Information Technology",
 "sh": 945120805.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IEX",
@@ -1941,7 +1941,7 @@
 "n": "IDEX Corporation",
 "s": "Industrials",
 "sh": 73452801.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IDXX",
@@ -1949,7 +1949,7 @@
 "n": "Idexx Laboratories",
 "s": "Health Care",
 "sh": 78786265.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ITW",
@@ -1957,7 +1957,7 @@
 "n": "Illinois Tool Works",
 "s": "Industrials",
 "sh": 284200000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ILMN",
@@ -1965,7 +1965,7 @@
 "n": "Illumina, Inc.",
 "s": "Health Care",
 "sh": 151200000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "INCY",
@@ -1973,7 +1973,7 @@
 "n": "Incyte",
 "s": "Health Care",
 "sh": 203832492.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IR",
@@ -1981,7 +1981,7 @@
 "n": "Ingersoll Rand",
 "s": "Industrials",
 "sh": 384019778.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PODD",
@@ -1989,7 +1989,7 @@
 "n": "Insulet Corporation",
 "s": "Health Care",
 "sh": 69371043.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "INTC",
@@ -1997,7 +1997,7 @@
 "n": "Intel",
 "s": "Information Technology",
 "sh": 5315000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IBKR",
@@ -2005,7 +2005,7 @@
 "n": "Interactive Brokers",
 "s": "Financials",
 "sh": 453103799.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ICE",
@@ -2013,7 +2013,7 @@
 "n": "Intercontinental Exchange",
 "s": "Financials",
 "sh": 558858412.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IFF",
@@ -2021,7 +2021,7 @@
 "n": "International Flavors & Fragrances",
 "s": "Materials",
 "sh": 250391293.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IP",
@@ -2029,7 +2029,7 @@
 "n": "International Paper",
 "s": "Materials",
 "sh": 529602540.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "INTU",
@@ -2037,7 +2037,7 @@
 "n": "Intuit",
 "s": "Information Technology",
 "sh": 263469358.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ISRG",
@@ -2045,7 +2045,7 @@
 "n": "Intuitive Surgical",
 "s": "Health Care",
 "sh": 346643718.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IVZ",
@@ -2053,7 +2053,7 @@
 "n": "Invesco",
 "s": "Financials",
 "sh": 439528938.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "INVH",
@@ -2061,7 +2061,7 @@
 "n": "Invitation Homes",
 "s": "Real Estate",
 "sh": 576154556.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IQV",
@@ -2069,7 +2069,7 @@
 "n": "IQVIA",
 "s": "Health Care",
 "sh": 164800000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "IRM",
@@ -2077,7 +2077,7 @@
 "n": "Iron Mountain",
 "s": "Real Estate",
 "sh": 297833786.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "JBHT",
@@ -2085,15 +2085,15 @@
 "n": "J.B. Hunt",
 "s": "Industrials",
 "sh": 93218722.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "JBL",
 "y": "JBL",
 "n": "Jabil",
 "s": "Information Technology",
-"sh": 102974470.0,
-"shAt": "2026-12-06"
+"sh": 102641755.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "JKHY",
@@ -2101,7 +2101,7 @@
 "n": "Jack Henry & Associates",
 "s": "Financials",
 "sh": 69618713.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "J",
@@ -2109,7 +2109,7 @@
 "n": "Jacobs Solutions",
 "s": "Industrials",
 "sh": 116151741.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "JNJ",
@@ -2117,7 +2117,7 @@
 "n": "Johnson & Johnson",
 "s": "Health Care",
 "sh": 2407310266.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "JCI",
@@ -2125,7 +2125,7 @@
 "n": "Johnson Controls",
 "s": "Industrials",
 "sh": 600199736.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "JPM",
@@ -2133,7 +2133,7 @@
 "n": "JPMorgan Chase",
 "s": "Financials",
 "sh": 2655609509.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KDP",
@@ -2141,7 +2141,7 @@
 "n": "Keurig Dr Pepper",
 "s": "Consumer Staples",
 "sh": 1427615017.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KEY",
@@ -2149,7 +2149,7 @@
 "n": "KeyCorp",
 "s": "Financials",
 "sh": 1055979769.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KEYS",
@@ -2157,7 +2157,7 @@
 "n": "Keysight Technologies",
 "s": "Information Technology",
 "sh": 169900000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KMB",
@@ -2165,7 +2165,7 @@
 "n": "Kimberly-Clark",
 "s": "Consumer Staples",
 "sh": 613675314.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KIM",
@@ -2173,7 +2173,7 @@
 "n": "Kimco Realty",
 "s": "Real Estate",
 "sh": 664488625.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KMI",
@@ -2181,7 +2181,7 @@
 "n": "Kinder Morgan",
 "s": "Energy",
 "sh": 2227715229.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KKR",
@@ -2189,7 +2189,7 @@
 "n": "KKR & Co.",
 "s": "Financials",
 "sh": 892139534.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KLAC",
@@ -2197,7 +2197,7 @@
 "n": "KLA Corporation",
 "s": "Information Technology",
 "sh": 1302962435.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KHC",
@@ -2205,7 +2205,7 @@
 "n": "Kraft Heinz",
 "s": "Consumer Staples",
 "sh": 1183828946.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "KR",
@@ -2213,7 +2213,7 @@
 "n": "Kroger",
 "s": "Consumer Staples",
 "sh": 583000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LHX",
@@ -2221,7 +2221,7 @@
 "n": "L3Harris",
 "s": "Industrials",
 "sh": 186200733.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LH",
@@ -2229,7 +2229,7 @@
 "n": "Labcorp",
 "s": "Health Care",
 "sh": 81200000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LRCX",
@@ -2237,7 +2237,7 @@
 "n": "Lam Research",
 "s": "Information Technology",
 "sh": 1249171000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LVS",
@@ -2245,7 +2245,7 @@
 "n": "Las Vegas Sands",
 "s": "Consumer Discretionary",
 "sh": 626990133.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LDOS",
@@ -2253,7 +2253,7 @@
 "n": "Leidos",
 "s": "Industrials",
 "sh": 121994697.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LEN",
@@ -2261,7 +2261,7 @@
 "n": "Lennar",
 "s": "Consumer Discretionary",
 "sh": 237900239.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LII",
@@ -2269,7 +2269,7 @@
 "n": "Lennox International",
 "s": "Industrials",
 "sh": 34208431.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LLY",
@@ -2277,7 +2277,7 @@
 "n": "Lilly (Eli)",
 "s": "Health Care",
 "sh": 890745031.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LIN",
@@ -2285,7 +2285,7 @@
 "n": "Linde plc",
 "s": "Materials",
 "sh": 459083779.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LYV",
@@ -2293,7 +2293,7 @@
 "n": "Live Nation Entertainment",
 "s": "Communication Services",
 "sh": 235696543.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LMT",
@@ -2301,7 +2301,7 @@
 "n": "Lockheed Martin",
 "s": "Industrials",
 "sh": 231004640.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "L",
@@ -2309,7 +2309,7 @@
 "n": "Loews Corporation",
 "s": "Financials",
 "sh": 202225230.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LOW",
@@ -2317,15 +2317,15 @@
 "n": "Lowe's",
 "s": "Consumer Discretionary",
 "sh": 561047916.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LULU",
 "y": "LULU",
 "n": "Lululemon Athletica",
 "s": "Consumer Discretionary",
-"sh": 115825986.0,
-"shAt": "2026-12-06"
+"sh": 107917576.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "LITE",
@@ -2333,7 +2333,7 @@
 "n": "Lumentum",
 "s": "Information Technology",
 "sh": 90684914.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LYB",
@@ -2341,7 +2341,7 @@
 "n": "LyondellBasell",
 "s": "Materials",
 "sh": 323242496.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MTB",
@@ -2349,7 +2349,7 @@
 "n": "M&T Bank",
 "s": "Financials",
 "sh": 143434433.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MPC",
@@ -2357,7 +2357,7 @@
 "n": "Marathon Petroleum",
 "s": "Energy",
 "sh": 272282280.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MAR",
@@ -2365,7 +2365,7 @@
 "n": "Marriott International",
 "s": "Consumer Discretionary",
 "sh": 257504397.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MRSH",
@@ -2373,7 +2373,7 @@
 "n": "Marsh McLennan",
 "s": "Financials",
 "sh": 475514327.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MLM",
@@ -2381,7 +2381,7 @@
 "n": "Martin Marietta Materials",
 "s": "Materials",
 "sh": 71118485.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MRVL",
@@ -2389,7 +2389,7 @@
 "n": "Marvell Technology",
 "s": "Information Technology",
 "sh": 899978000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MAS",
@@ -2397,7 +2397,7 @@
 "n": "Masco",
 "s": "Industrials",
 "sh": 192769103.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MA",
@@ -2405,7 +2405,7 @@
 "n": "Mastercard",
 "s": "Financials",
 "sh": 871176114.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MKC",
@@ -2413,7 +2413,7 @@
 "n": "McCormick & Company",
 "s": "Consumer Staples",
 "sh": 269064479.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MCD",
@@ -2421,7 +2421,7 @@
 "n": "McDonald's",
 "s": "Consumer Discretionary",
 "sh": 705784744.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MCK",
@@ -2429,7 +2429,7 @@
 "n": "McKesson",
 "s": "Health Care",
 "sh": 115456664.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MDT",
@@ -2437,7 +2437,7 @@
 "n": "Medtronic",
 "s": "Health Care",
 "sh": 1226395350.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MRK",
@@ -2445,7 +2445,7 @@
 "n": "Merck & Co.",
 "s": "Health Care",
 "sh": 2465245688.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "META",
@@ -2453,7 +2453,7 @@
 "n": "Meta Platforms",
 "s": "Communication Services",
 "sh": 2556241253.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MET",
@@ -2461,7 +2461,7 @@
 "n": "MetLife",
 "s": "Financials",
 "sh": 628442143.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MTD",
@@ -2469,7 +2469,7 @@
 "n": "Mettler Toledo",
 "s": "Health Care",
 "sh": 19890405.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MGM",
@@ -2477,7 +2477,7 @@
 "n": "MGM Resorts",
 "s": "Consumer Discretionary",
 "sh": 253010547.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MCHP",
@@ -2485,7 +2485,7 @@
 "n": "Microchip Technology",
 "s": "Information Technology",
 "sh": 544223627.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MU",
@@ -2493,7 +2493,7 @@
 "n": "Micron Technology",
 "s": "Information Technology",
 "sh": 1134934313.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MSFT",
@@ -2501,7 +2501,7 @@
 "n": "Microsoft",
 "s": "Information Technology",
 "sh": 7426194552.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MAA",
@@ -2509,7 +2509,7 @@
 "n": "Mid-America Apartment Communities",
 "s": "Real Estate",
 "sh": 115993211.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MRNA",
@@ -2517,7 +2517,7 @@
 "n": "Moderna",
 "s": "Health Care",
 "sh": 404620975.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MDLZ",
@@ -2525,7 +2525,7 @@
 "n": "Mondelez International",
 "s": "Consumer Staples",
 "sh": 1265838379.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MPWR",
@@ -2533,7 +2533,7 @@
 "n": "Monolithic Power Systems",
 "s": "Information Technology",
 "sh": 48768000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MNST",
@@ -2541,7 +2541,7 @@
 "n": "Monster Beverage",
 "s": "Consumer Staples",
 "sh": 1957511922.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MCO",
@@ -2549,7 +2549,7 @@
 "n": "Moody's Corporation",
 "s": "Financials",
 "sh": 172424082.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MS",
@@ -2557,7 +2557,7 @@
 "n": "Morgan Stanley",
 "s": "Financials",
 "sh": 1563043865.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MOS",
@@ -2565,7 +2565,7 @@
 "n": "Mosaic Company (The)",
 "s": "Materials",
 "sh": 317903655.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MSI",
@@ -2573,7 +2573,7 @@
 "n": "Motorola Solutions",
 "s": "Information Technology",
 "sh": 165333940.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "MSCI",
@@ -2581,7 +2581,7 @@
 "n": "MSCI",
 "s": "Financials",
 "sh": 71500000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NDAQ",
@@ -2589,7 +2589,7 @@
 "n": "Nasdaq, Inc.",
 "s": "Financials",
 "sh": 554962751.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NTAP",
@@ -2597,7 +2597,7 @@
 "n": "NetApp",
 "s": "Information Technology",
 "sh": 195447354.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NFLX",
@@ -2605,7 +2605,7 @@
 "n": "Netflix",
 "s": "Communication Services",
 "sh": 4106325903.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NEM",
@@ -2613,7 +2613,7 @@
 "n": "Newmont",
 "s": "Materials",
 "sh": 1039193185.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NWSA",
@@ -2621,7 +2621,7 @@
 "n": "News Corp (Class A)",
 "s": "Communication Services",
 "sh": 358254762.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "NWS",
@@ -2629,7 +2629,7 @@
 "n": "News Corp (Class B)",
 "s": "Communication Services",
 "sh": 178920372.0,
-"shAt": "2026-12-12"
+"shAt": "2026-12-13"
 },
 {
 "t": "NEE",
@@ -2637,7 +2637,7 @@
 "n": "NextEra Energy",
 "s": "Utilities",
 "sh": 2097306049.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NKE",
@@ -2645,7 +2645,7 @@
 "n": "Nike, Inc.",
 "s": "Consumer Discretionary",
 "sh": 1485308829.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NI",
@@ -2653,15 +2653,15 @@
 "n": "NiSource",
 "s": "Utilities",
 "sh": 479668642.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NDSN",
 "y": "NDSN",
 "n": "Nordson Corporation",
 "s": "Industrials",
-"sh": 55699366.0,
-"shAt": "2026-12-06"
+"sh": 55717948.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "NSC",
@@ -2669,7 +2669,7 @@
 "n": "Norfolk Southern",
 "s": "Industrials",
 "sh": 224616686.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NTRS",
@@ -2677,7 +2677,7 @@
 "n": "Northern Trust",
 "s": "Financials",
 "sh": 181117806.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NOC",
@@ -2685,7 +2685,7 @@
 "n": "Northrop Grumman",
 "s": "Industrials",
 "sh": 142064489.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NCLH",
@@ -2693,7 +2693,7 @@
 "n": "Norwegian Cruise Line Holdings",
 "s": "Consumer Discretionary",
 "sh": 459275445.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NRG",
@@ -2701,7 +2701,7 @@
 "n": "NRG Energy",
 "s": "Utilities",
 "sh": 210021280.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NUE",
@@ -2709,15 +2709,15 @@
 "n": "Nucor",
 "s": "Materials",
 "sh": 224944177.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NVDA",
 "y": "NVDA",
 "n": "Nvidia",
 "s": "Information Technology",
-"sh": 24147000000.0,
-"shAt": "2026-12-06"
+"sh": 24000000000.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "NVR",
@@ -2725,7 +2725,7 @@
 "n": "NVR, Inc.",
 "s": "Consumer Discretionary",
 "sh": 2645788.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NXPI",
@@ -2733,7 +2733,7 @@
 "n": "NXP Semiconductors",
 "s": "Information Technology",
 "sh": 252052988.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ORLY",
@@ -2741,7 +2741,7 @@
 "n": "O'Reilly Automotive",
 "s": "Consumer Discretionary",
 "sh": 802048733.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "OXY",
@@ -2749,7 +2749,7 @@
 "n": "Occidental Petroleum",
 "s": "Energy",
 "sh": 999894745.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "OKTA",
@@ -2757,7 +2757,7 @@
 "n": "Okta, Inc.",
 "s": "Information Technology",
 "sh": 174964734.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ODFL",
@@ -2765,7 +2765,7 @@
 "n": "Old Dominion",
 "s": "Industrials",
 "sh": 206039886.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "OMC",
@@ -2773,7 +2773,7 @@
 "n": "Omnicom Group",
 "s": "Communication Services",
 "sh": 272847468.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ON",
@@ -2781,7 +2781,7 @@
 "n": "ON Semiconductor",
 "s": "Information Technology",
 "sh": 389284489.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "OKE",
@@ -2789,7 +2789,7 @@
 "n": "Oneok",
 "s": "Energy",
 "sh": 630450437.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ORCL",
@@ -2797,7 +2797,7 @@
 "n": "Oracle Corporation",
 "s": "Information Technology",
 "sh": 3117708046.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "OTIS",
@@ -2805,7 +2805,7 @@
 "n": "Otis Worldwide",
 "s": "Industrials",
 "sh": 380710513.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PCAR",
@@ -2813,7 +2813,7 @@
 "n": "Paccar",
 "s": "Industrials",
 "sh": 526505329.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PKG",
@@ -2821,7 +2821,7 @@
 "n": "Packaging Corporation of America",
 "s": "Materials",
 "sh": 89094661.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PLTR",
@@ -2829,7 +2829,7 @@
 "n": "Palantir Technologies",
 "s": "Information Technology",
 "sh": 2409497474.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PANW",
@@ -2837,7 +2837,7 @@
 "n": "Palo Alto Networks",
 "s": "Information Technology",
 "sh": 821000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PH",
@@ -2845,7 +2845,7 @@
 "n": "Parker Hannifin",
 "s": "Industrials",
 "sh": 126096795.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PAYX",
@@ -2853,7 +2853,7 @@
 "n": "Paychex",
 "s": "Industrials",
 "sh": 355980473.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PYPL",
@@ -2861,7 +2861,7 @@
 "n": "PayPal",
 "s": "Financials",
 "sh": 830658298.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PNR",
@@ -2869,7 +2869,7 @@
 "n": "Pentair",
 "s": "Industrials",
 "sh": 159654682.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PEP",
@@ -2877,7 +2877,7 @@
 "n": "PepsiCo",
 "s": "Consumer Staples",
 "sh": 1362741092.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PFE",
@@ -2885,7 +2885,7 @@
 "n": "Pfizer",
 "s": "Health Care",
 "sh": 5699853733.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PCG",
@@ -2893,7 +2893,7 @@
 "n": "PG&E Corporation",
 "s": "Utilities",
 "sh": 2202429703.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PM",
@@ -2901,7 +2901,7 @@
 "n": "Philip Morris International",
 "s": "Consumer Staples",
 "sh": 1558655629.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PSX",
@@ -2909,7 +2909,7 @@
 "n": "Phillips 66",
 "s": "Energy",
 "sh": 390072362.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PNW",
@@ -2917,7 +2917,7 @@
 "n": "Pinnacle West Capital",
 "s": "Utilities",
 "sh": 121201207.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PNC",
@@ -2925,7 +2925,7 @@
 "n": "PNC Financial Services",
 "s": "Financials",
 "sh": 396778009.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PPG",
@@ -2933,7 +2933,7 @@
 "n": "PPG Industries",
 "s": "Materials",
 "sh": 220900000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PPL",
@@ -2941,7 +2941,7 @@
 "n": "PPL Corporation",
 "s": "Utilities",
 "sh": 752747825.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PFG",
@@ -2949,7 +2949,7 @@
 "n": "Principal Financial Group",
 "s": "Financials",
 "sh": 212376467.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PG",
@@ -2957,7 +2957,7 @@
 "n": "Procter & Gamble",
 "s": "Consumer Staples",
 "sh": 2317783143.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PGR",
@@ -2965,7 +2965,7 @@
 "n": "Progressive Corporation",
 "s": "Financials",
 "sh": 577700000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PLD",
@@ -2973,7 +2973,7 @@
 "n": "Prologis",
 "s": "Real Estate",
 "sh": 950513000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PRU",
@@ -2981,7 +2981,7 @@
 "n": "Prudential Financial",
 "s": "Financials",
 "sh": 343000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PTC",
@@ -2989,7 +2989,7 @@
 "n": "PTC Inc.",
 "s": "Information Technology",
 "sh": 109025686.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PEG",
@@ -2997,7 +2997,7 @@
 "n": "Public Service Enterprise Group",
 "s": "Utilities",
 "sh": 498515417.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PSA",
@@ -3005,7 +3005,7 @@
 "n": "Public Storage",
 "s": "Real Estate",
 "sh": 186843449.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PHM",
@@ -3013,7 +3013,7 @@
 "n": "PulteGroup",
 "s": "Consumer Discretionary",
 "sh": 184086754.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "Q",
@@ -3021,7 +3021,7 @@
 "n": "Qnity Electronics",
 "s": "Information Technology",
 "sh": 209043355.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "QCOM",
@@ -3029,7 +3029,7 @@
 "n": "Qualcomm",
 "s": "Information Technology",
 "sh": 1070000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "PWR",
@@ -3037,7 +3037,7 @@
 "n": "Quanta Services",
 "s": "Industrials",
 "sh": 150677145.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DGX",
@@ -3045,7 +3045,7 @@
 "n": "Quest Diagnostics",
 "s": "Health Care",
 "sh": 110019073.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RL",
@@ -3053,7 +3053,7 @@
 "n": "Ralph Lauren Corporation",
 "s": "Consumer Discretionary",
 "sh": 59101709.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RJF",
@@ -3061,7 +3061,7 @@
 "n": "Raymond James Financial",
 "s": "Financials",
 "sh": 191128182.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RDDT",
@@ -3069,7 +3069,7 @@
 "n": "Reddit",
 "s": "Communication Services",
 "sh": 193093731.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "O",
@@ -3077,7 +3077,7 @@
 "n": "Realty Income",
 "s": "Real Estate",
 "sh": 950997048.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "REG",
@@ -3085,7 +3085,7 @@
 "n": "Regency Centers",
 "s": "Real Estate",
 "sh": 183125078.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "REGN",
@@ -3093,7 +3093,7 @@
 "n": "Regeneron Pharmaceuticals",
 "s": "Health Care",
 "sh": 103447859.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RF",
@@ -3101,7 +3101,7 @@
 "n": "Regions Financial Corporation",
 "s": "Financials",
 "sh": 848847340.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RSG",
@@ -3109,7 +3109,7 @@
 "n": "Republic Services",
 "s": "Industrials",
 "sh": 304639653.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RMD",
@@ -3117,7 +3117,7 @@
 "n": "ResMed",
 "s": "Health Care",
 "sh": 140657071.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RVTY",
@@ -3125,7 +3125,7 @@
 "n": "Revvity",
 "s": "Health Care",
 "sh": 111638757.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "HOOD",
@@ -3133,7 +3133,7 @@
 "n": "Robinhood Markets",
 "s": "Financials",
 "sh": 900491277.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RKT",
@@ -3149,7 +3149,7 @@
 "n": "Rockwell Automation",
 "s": "Industrials",
 "sh": 109758673.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ROL",
@@ -3157,7 +3157,7 @@
 "n": "Rollins, Inc.",
 "s": "Industrials",
 "sh": 478045280.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ROP",
@@ -3165,15 +3165,15 @@
 "n": "Roper Technologies",
 "s": "Information Technology",
 "sh": 99036429.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ROST",
 "y": "ROST",
 "n": "Ross Stores",
 "s": "Consumer Discretionary",
-"sh": 319453110.0,
-"shAt": "2026-12-06"
+"sh": 318041833.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "RCL",
@@ -3181,7 +3181,7 @@
 "n": "Royal Caribbean Group",
 "s": "Consumer Discretionary",
 "sh": 267470925.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "RTX",
@@ -3189,7 +3189,7 @@
 "n": "RTX Corporation",
 "s": "Industrials",
 "sh": 1349440548.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SPGI",
@@ -3197,7 +3197,7 @@
 "n": "S&P Global",
 "s": "Financials",
 "sh": 289900000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "CRM",
@@ -3205,7 +3205,7 @@
 "n": "Salesforce",
 "s": "Information Technology",
 "sh": 796000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SNDK",
@@ -3213,7 +3213,7 @@
 "n": "Sandisk",
 "s": "Information Technology",
 "sh": 1138314920.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SBAC",
@@ -3221,7 +3221,7 @@
 "n": "SBA Communications",
 "s": "Real Estate",
 "sh": 104427989.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SLB",
@@ -3229,7 +3229,7 @@
 "n": "Schlumberger",
 "s": "Energy",
 "sh": 1476029613.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "STX",
@@ -3237,7 +3237,7 @@
 "n": "Seagate Technology",
 "s": "Information Technology",
 "sh": 229561109.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SRE",
@@ -3245,7 +3245,7 @@
 "n": "Sempra",
 "s": "Utilities",
 "sh": 654119591.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "NOW",
@@ -3253,7 +3253,7 @@
 "n": "ServiceNow",
 "s": "Information Technology",
 "sh": 1037917000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SN",
@@ -3269,7 +3269,7 @@
 "n": "Sherwin-Williams",
 "s": "Materials",
 "sh": 241588072.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SPG",
@@ -3277,7 +3277,7 @@
 "n": "Simon Property Group",
 "s": "Real Estate",
 "sh": 322470211.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SKYD",
@@ -3285,7 +3285,7 @@
 "n": "Skydance",
 "s": "Communication Services",
 "sh": 5044222368.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SWKS",
@@ -3293,7 +3293,7 @@
 "n": "Skyworks Solutions",
 "s": "Information Technology",
 "sh": 234854620.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SJM",
@@ -3301,7 +3301,7 @@
 "n": "J.M. Smucker Company (The)",
 "s": "Consumer Staples",
 "sh": 106951351.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SW",
@@ -3309,7 +3309,7 @@
 "n": "Smurfit Westrock",
 "s": "Materials",
 "sh": 524526976.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SNA",
@@ -3317,7 +3317,7 @@
 "n": "Snap-on",
 "s": "Industrials",
 "sh": 51581233.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SOLV",
@@ -3325,7 +3325,7 @@
 "n": "Solventum",
 "s": "Health Care",
 "sh": 169956897.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SO",
@@ -3333,7 +3333,7 @@
 "n": "Southern Company",
 "s": "Utilities",
 "sh": 1164261029.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "LUV",
@@ -3341,7 +3341,7 @@
 "n": "Southwest Airlines",
 "s": "Industrials",
 "sh": 489602380.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SWK",
@@ -3349,7 +3349,7 @@
 "n": "Stanley Black & Decker",
 "s": "Industrials",
 "sh": 148696226.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SBUX",
@@ -3357,7 +3357,7 @@
 "n": "Starbucks",
 "s": "Consumer Discretionary",
 "sh": 1140100000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "STT",
@@ -3365,7 +3365,7 @@
 "n": "State Street Corporation",
 "s": "Financials",
 "sh": 272078043.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "STLD",
@@ -3373,7 +3373,7 @@
 "n": "Steel Dynamics",
 "s": "Materials",
 "sh": 142217487.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "STE",
@@ -3381,7 +3381,7 @@
 "n": "Steris",
 "s": "Health Care",
 "sh": 97107020.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SYK",
@@ -3389,7 +3389,7 @@
 "n": "Stryker Corporation",
 "s": "Health Care",
 "sh": 380691004.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SMCI",
@@ -3397,7 +3397,7 @@
 "n": "Supermicro",
 "s": "Information Technology",
 "sh": 659227367.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SYF",
@@ -3405,15 +3405,15 @@
 "n": "Synchrony Financial",
 "s": "Financials",
 "sh": 311404854.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "SNPS",
 "y": "SNPS",
 "n": "Synopsys",
 "s": "Information Technology",
-"sh": 191636646.0,
-"shAt": "2026-12-06"
+"sh": 190525000.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "SYY",
@@ -3421,7 +3421,7 @@
 "n": "Sysco",
 "s": "Consumer Staples",
 "sh": 492270756.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TMUS",
@@ -3429,7 +3429,7 @@
 "n": "T-Mobile US",
 "s": "Communication Services",
 "sh": 1059272571.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TROW",
@@ -3437,7 +3437,7 @@
 "n": "T. Rowe Price",
 "s": "Financials",
 "sh": 213325929.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TTWO",
@@ -3445,7 +3445,7 @@
 "n": "Take-Two Interactive",
 "s": "Communication Services",
 "sh": 187213488.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TPR",
@@ -3453,7 +3453,7 @@
 "n": "Tapestry, Inc.",
 "s": "Consumer Discretionary",
 "sh": 196516496.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TRGP",
@@ -3461,7 +3461,7 @@
 "n": "Targa Resources",
 "s": "Energy",
 "sh": 214464414.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TGT",
@@ -3469,7 +3469,7 @@
 "n": "Target Corporation",
 "s": "Consumer Staples",
 "sh": 452742139.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TEL",
@@ -3477,7 +3477,7 @@
 "n": "TE Connectivity",
 "s": "Information Technology",
 "sh": 286695097.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TDY",
@@ -3485,7 +3485,7 @@
 "n": "Teledyne Technologies",
 "s": "Information Technology",
 "sh": 46036417.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TER",
@@ -3493,7 +3493,7 @@
 "n": "Teradyne",
 "s": "Information Technology",
 "sh": 156124751.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TSLA",
@@ -3501,7 +3501,7 @@
 "n": "Tesla, Inc.",
 "s": "Consumer Discretionary",
 "sh": 3952757946.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TXN",
@@ -3509,7 +3509,7 @@
 "n": "Texas Instruments",
 "s": "Information Technology",
 "sh": 913770316.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TPL",
@@ -3517,7 +3517,7 @@
 "n": "Texas Pacific Land Corporation",
 "s": "Energy",
 "sh": 68974683.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TXT",
@@ -3525,7 +3525,7 @@
 "n": "Textron",
 "s": "Industrials",
 "sh": 169399979.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TMO",
@@ -3533,7 +3533,7 @@
 "n": "Thermo Fisher Scientific",
 "s": "Health Care",
 "sh": 370515868.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TJX",
@@ -3541,7 +3541,7 @@
 "n": "TJX Companies",
 "s": "Consumer Discretionary",
 "sh": 1094143141.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TKO",
@@ -3549,7 +3549,7 @@
 "n": "TKO Group Holdings",
 "s": "Communication Services",
 "sh": 72440231.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TSCO",
@@ -3557,7 +3557,7 @@
 "n": "Tractor Supply",
 "s": "Consumer Discretionary",
 "sh": 518573690.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TT",
@@ -3565,7 +3565,7 @@
 "n": "Trane Technologies",
 "s": "Industrials",
 "sh": 218895337.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TDG",
@@ -3573,7 +3573,7 @@
 "n": "TransDigm Group",
 "s": "Industrials",
 "sh": 54589836.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TRV",
@@ -3581,7 +3581,7 @@
 "n": "Travelers Companies (The)",
 "s": "Financials",
 "sh": 204946347.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TRMB",
@@ -3589,7 +3589,7 @@
 "n": "Trimble Inc.",
 "s": "Information Technology",
 "sh": 229243001.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TFC",
@@ -3597,7 +3597,7 @@
 "n": "Truist Financial",
 "s": "Financials",
 "sh": 1198488412.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TWLO",
@@ -3605,7 +3605,7 @@
 "n": "Twilio",
 "s": "Information Technology",
 "sh": 154734032.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TYL",
@@ -3613,7 +3613,7 @@
 "n": "Tyler Technologies",
 "s": "Information Technology",
 "sh": 39759524.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "TSN",
@@ -3621,7 +3621,7 @@
 "n": "Tyson Foods",
 "s": "Consumer Staples",
 "sh": 344530166.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "USB",
@@ -3629,7 +3629,7 @@
 "n": "U.S. Bancorp",
 "s": "Financials",
 "sh": 1558208825.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UBER",
@@ -3637,7 +3637,7 @@
 "n": "Uber",
 "s": "Industrials",
 "sh": 2041898070.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UDR",
@@ -3645,7 +3645,7 @@
 "n": "UDR, Inc.",
 "s": "Real Estate",
 "sh": 316888770.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ULTA",
@@ -3653,7 +3653,7 @@
 "n": "Ulta Beauty",
 "s": "Consumer Discretionary",
 "sh": 41986162.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UNP",
@@ -3661,7 +3661,7 @@
 "n": "Union Pacific Corporation",
 "s": "Industrials",
 "sh": 594250416.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UAL",
@@ -3669,7 +3669,7 @@
 "n": "United Airlines Holdings",
 "s": "Industrials",
 "sh": 324894375.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UPS",
@@ -3677,7 +3677,7 @@
 "n": "United Parcel Service",
 "s": "Industrials",
 "sh": 851469372.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "URI",
@@ -3685,7 +3685,7 @@
 "n": "United Rentals",
 "s": "Industrials",
 "sh": 61916588.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UNH",
@@ -3693,7 +3693,7 @@
 "n": "UnitedHealth Group",
 "s": "Health Care",
 "sh": 896022611.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "UHS",
@@ -3701,7 +3701,7 @@
 "n": "Universal Health Services",
 "s": "Health Care",
 "sh": 57652117.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VLO",
@@ -3709,15 +3709,15 @@
 "n": "Valero Energy",
 "s": "Energy",
 "sh": 278884400.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VEEV",
 "y": "VEEV",
 "n": "Veeva Systems",
 "s": "Health Care",
-"sh": 161908850.0,
-"shAt": "2026-12-06"
+"sh": 163769007.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "VTR",
@@ -3725,7 +3725,7 @@
 "n": "Ventas",
 "s": "Real Estate",
 "sh": 528820000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VLTO",
@@ -3733,7 +3733,7 @@
 "n": "Veralto",
 "s": "Industrials",
 "sh": 243141824.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VRSN",
@@ -3741,7 +3741,7 @@
 "n": "Verisign",
 "s": "Information Technology",
 "sh": 89700000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VRSK",
@@ -3749,7 +3749,7 @@
 "n": "Verisk Analytics",
 "s": "Industrials",
 "sh": 128286417.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VZ",
@@ -3757,7 +3757,7 @@
 "n": "Verizon",
 "s": "Communication Services",
 "sh": 4144598336.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VRTX",
@@ -3765,7 +3765,7 @@
 "n": "Vertex Pharmaceuticals",
 "s": "Health Care",
 "sh": 253537674.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VRT",
@@ -3773,7 +3773,7 @@
 "n": "Vertiv",
 "s": "Industrials",
 "sh": 385060421.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VTRS",
@@ -3781,7 +3781,7 @@
 "n": "Viatris",
 "s": "Health Care",
 "sh": 1146454729.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VICI",
@@ -3789,15 +3789,15 @@
 "n": "Vici Properties",
 "s": "Real Estate",
 "sh": 1101085584.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "V",
 "y": "V",
 "n": "Visa Inc.",
 "s": "Financials",
-"sh": 1865800052.0,
-"shAt": "2026-12-06"
+"sh": 1864299192.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "VST",
@@ -3805,7 +3805,7 @@
 "n": "Vistra Corp.",
 "s": "Utilities",
 "sh": 339394683.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VMRK",
@@ -3813,7 +3813,7 @@
 "n": "Vivmark Residential",
 "s": "Real Estate",
 "sh": 774798545.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VMC",
@@ -3821,7 +3821,7 @@
 "n": "Vulcan Materials Company",
 "s": "Materials",
 "sh": 128344422.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "VYLR",
@@ -3829,7 +3829,7 @@
 "n": "Vylor",
 "s": "Consumer Staples",
 "sh": 667303030.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WRB",
@@ -3837,7 +3837,7 @@
 "n": "W. R. Berkley Corporation",
 "s": "Financials",
 "sh": 371515776.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "GWW",
@@ -3845,7 +3845,7 @@
 "n": "W. W. Grainger",
 "s": "Industrials",
 "sh": 46814148.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WAB",
@@ -3853,7 +3853,7 @@
 "n": "Wabtec",
 "s": "Industrials",
 "sh": 167802384.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WMT",
@@ -3861,7 +3861,7 @@
 "n": "Walmart",
 "s": "Consumer Staples",
 "sh": 7918469898.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "DIS",
@@ -3869,7 +3869,7 @@
 "n": "Walt Disney Company (The)",
 "s": "Communication Services",
 "sh": 1708029668.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WM",
@@ -3877,15 +3877,15 @@
 "n": "Waste Management",
 "s": "Industrials",
 "sh": 397634916.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WAT",
 "y": "WAT",
 "n": "Waters Corporation",
 "s": "Health Care",
-"sh": 196533745.0,
-"shAt": "2026-12-06"
+"sh": 98285634.0,
+"shAt": "2026-12-13"
 },
 {
 "t": "WEC",
@@ -3893,7 +3893,7 @@
 "n": "WEC Energy Group",
 "s": "Utilities",
 "sh": 328992329.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WFC",
@@ -3901,7 +3901,7 @@
 "n": "Wells Fargo",
 "s": "Financials",
 "sh": 3001850317.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WELL",
@@ -3909,7 +3909,7 @@
 "n": "Welltower",
 "s": "Real Estate",
 "sh": 733609863.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WST",
@@ -3917,7 +3917,7 @@
 "n": "West Pharmaceutical Services",
 "s": "Health Care",
 "sh": 69661036.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WDC",
@@ -3925,7 +3925,7 @@
 "n": "Western Digital",
 "s": "Information Technology",
 "sh": 374323269.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WY",
@@ -3933,7 +3933,7 @@
 "n": "Weyerhaeuser",
 "s": "Real Estate",
 "sh": 720344000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WSM",
@@ -3941,7 +3941,7 @@
 "n": "Williams-Sonoma, Inc.",
 "s": "Consumer Discretionary",
 "sh": 117067205.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WMB",
@@ -3949,7 +3949,7 @@
 "n": "Williams Companies",
 "s": "Energy",
 "sh": 1250202516.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WTW",
@@ -3957,7 +3957,7 @@
 "n": "Willis Towers Watson",
 "s": "Financials",
 "sh": 92216232.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WDAY",
@@ -3965,7 +3965,7 @@
 "n": "Workday, Inc.",
 "s": "Information Technology",
 "sh": 238000000.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "WYNN",
@@ -3973,7 +3973,7 @@
 "n": "Wynn Resorts",
 "s": "Consumer Discretionary",
 "sh": 102551611.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "XEL",
@@ -3981,7 +3981,7 @@
 "n": "Xcel Energy",
 "s": "Utilities",
 "sh": 641874448.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "XYL",
@@ -3989,7 +3989,7 @@
 "n": "Xylem Inc.",
 "s": "Industrials",
 "sh": 229334592.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "YUM",
@@ -3997,7 +3997,7 @@
 "n": "Yum! Brands",
 "s": "Consumer Discretionary",
 "sh": 268258657.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ZBRA",
@@ -4005,7 +4005,7 @@
 "n": "Zebra Technologies",
 "s": "Information Technology",
 "sh": 47087454.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ZBH",
@@ -4013,7 +4013,7 @@
 "n": "Zimmer Biomet",
 "s": "Health Care",
 "sh": 189253888.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 },
 {
 "t": "ZTS",
@@ -4021,6 +4021,6 @@
 "n": "Zoetis",
 "s": "Health Care",
 "sh": 406316147.0,
-"shAt": "2026-12-06"
+"shAt": "2026-12-13"
 }
 ]
