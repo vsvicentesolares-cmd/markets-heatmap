@@ -1,0 +1,125 @@
+{
+ "economy": "UK",
+ "truth": "GDP gap to a two-sided HP trend",
+ "recessions": "two or more quarters of falling real GDP",
+ "layer1": {
+  "prototype": {
+   "n": 372,
+   "exact": 24,
+   "level": 46,
+   "direction": 56
+  },
+  "prototype 2019+": {
+   "n": 86,
+   "exact": 10,
+   "level": 19,
+   "direction": 58
+  },
+  "compass 2019+": {
+   "n": 83,
+   "exact": 58,
+   "level": 82,
+   "direction": 69
+  },
+  "OECD CLI quadrant": {
+   "n": 374,
+   "exact": 30,
+   "level": 57,
+   "direction": 52
+  },
+  "OECD CLI quadrant 2019+": {
+   "n": 86,
+   "exact": 19,
+   "level": 37,
+   "direction": 42
+  },
+  "always the most common phase": {
+   "exact": 29,
+   "phase": "II"
+  }
+ },
+ "layer2": {
+  "slow6 base rate": 47,
+  "slow6 all leading": {
+   "n": 311,
+   "events": 47,
+   "auc": 0.52,
+   "brier": 0.294,
+   "hit": 45
+  },
+  "slow6 CLI only": {
+   "n": 311,
+   "events": 47,
+   "auc": 0.55,
+   "brier": 0.272,
+   "hit": 50
+  },
+  "rec12 all leading": {
+   "n": 279,
+   "events": 13,
+   "auc": 0.51,
+   "brier": 0.111,
+   "hit": 87
+  },
+  "rec12 curve only": {
+   "n": 279,
+   "events": 13,
+   "auc": 0.79,
+   "brier": 0.117,
+   "hit": 87
+  },
+  "rec12 CLI only": {
+   "n": 279,
+   "events": 13,
+   "auc": 0.37,
+   "brier": 0.124,
+   "hit": 86
+  },
+  "recession months in sample": [
+   "2008-04",
+   "2020-01",
+   "2023-07"
+  ],
+  "slow6 coefficients": {
+   "curve": -0.44,
+   "bconf": -0.34,
+   "cli": -0.32,
+   "unemp_rise": -0.23,
+   "cconf_ch6": -0.14,
+   "curve_ch6": -0.11
+  },
+  "rec12 coefficients": {
+   "curve": -1.51,
+   "cli": -1.06,
+   "cconf_ch6": 0.47,
+   "bconf": 0.35,
+   "shares_6m": -0.31,
+   "cli_ch3": -0.26
+  }
+ },
+ "latest": {
+  "month": "2026-09",
+  "prototype phase": "III",
+  "compass phase": "II",
+  "slow6_all": [
+   0.3,
+   "2026-09"
+  ],
+  "slow6_cli": [
+   0.4,
+   "2026-11"
+  ],
+  "rec12_all": [
+   0.01,
+   "2026-09"
+  ],
+  "rec12_curve": [
+   0.04,
+   "2026-10"
+  ],
+  "rec12_cli": [
+   0.06,
+   "2026-11"
+  ]
+ }
+}

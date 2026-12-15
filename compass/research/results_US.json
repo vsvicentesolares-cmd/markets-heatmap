@@ -1,0 +1,137 @@
+{
+ "economy": "US",
+ "truth": "GDP gap to a two-sided HP trend (also CBO gap)",
+ "recessions": "NBER",
+ "layer1": {
+  "prototype": {
+   "n": 375,
+   "exact": 37,
+   "level": 57,
+   "direction": 67
+  },
+  "prototype 2019+": {
+   "n": 89,
+   "exact": 48,
+   "level": 70,
+   "direction": 66
+  },
+  "compass 2019+": {
+   "n": 86,
+   "exact": 49,
+   "level": 81,
+   "direction": 55
+  },
+  "OECD CLI quadrant": {
+   "n": 377,
+   "exact": 44,
+   "level": 63,
+   "direction": 66
+  },
+  "OECD CLI quadrant 2019+": {
+   "n": 89,
+   "exact": 22,
+   "level": 37,
+   "direction": 45
+  },
+  "always the most common phase": {
+   "exact": 31,
+   "phase": "II"
+  },
+  "prototype vs CBO truth": {
+   "n": 375,
+   "exact": 38,
+   "level": 59,
+   "direction": 65
+  },
+  "compass 2019+ vs CBO truth": {
+   "n": 86,
+   "exact": 56,
+   "level": 95,
+   "direction": 56
+  }
+ },
+ "layer2": {
+  "slow6 base rate": 46,
+  "slow6 all leading": {
+   "n": 314,
+   "events": 46,
+   "auc": 0.69,
+   "brier": 0.231,
+   "hit": 63
+  },
+  "slow6 CLI only": {
+   "n": 314,
+   "events": 46,
+   "auc": 0.64,
+   "brier": 0.246,
+   "hit": 60
+  },
+  "rec12 all leading": {
+   "n": 283,
+   "events": 13,
+   "auc": 0.79,
+   "brier": 0.158,
+   "hit": 77
+  },
+  "rec12 curve only": {
+   "n": 283,
+   "events": 13,
+   "auc": 0.83,
+   "brier": 0.14,
+   "hit": 80
+  },
+  "rec12 CLI only": {
+   "n": 283,
+   "events": 13,
+   "auc": 0.46,
+   "brier": 0.126,
+   "hit": 86
+  },
+  "recession months in sample": [
+   "2001-04",
+   "2008-01",
+   "2020-03"
+  ],
+  "slow6 coefficients": {
+   "credit_ch6": 0.89,
+   "claims_ch6": -0.73,
+   "cli_ch3": -0.72,
+   "curve_ch6": 0.64,
+   "unemp_rise": -0.51,
+   "cli": -0.39
+  },
+  "rec12 coefficients": {
+   "curve": -1.64,
+   "unemp_rise": -1.0,
+   "cli_ch3": -0.81,
+   "curve_ch6": 0.76,
+   "cli": 0.55,
+   "claims_ch6": 0.42
+  }
+ },
+ "latest": {
+  "month": "2026-09",
+  "prototype phase": "I",
+  "compass phase": "II",
+  "slow6_all": [
+   0.31,
+   "2026-09"
+  ],
+  "slow6_cli": [
+   0.4,
+   "2026-10"
+  ],
+  "rec12_all": [
+   0.09,
+   "2026-09"
+  ],
+  "rec12_curve": [
+   0.13,
+   "2026-11"
+  ],
+  "rec12_cli": [
+   0.12,
+   "2026-10"
+  ]
+ }
+}
