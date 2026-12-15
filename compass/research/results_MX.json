@@ -1,0 +1,126 @@
+{
+ "economy": "MX",
+ "truth": "GDP gap to a two-sided HP trend",
+ "recessions": "two or more quarters of falling real GDP",
+ "layer1": {
+  "prototype": {
+   "n": 315,
+   "exact": 37,
+   "level": 56,
+   "direction": 66
+  },
+  "prototype 2019+": {
+   "n": 89,
+   "exact": 36,
+   "level": 48,
+   "direction": 78
+  },
+  "compass 2019+": {
+   "n": 86,
+   "exact": 56,
+   "level": 83,
+   "direction": 72
+  },
+  "OECD CLI quadrant": {
+   "n": 317,
+   "exact": 46,
+   "level": 68,
+   "direction": 71
+  },
+  "OECD CLI quadrant 2019+": {
+   "n": 89,
+   "exact": 35,
+   "level": 54,
+   "direction": 64
+  },
+  "always the most common phase": {
+   "exact": 28,
+   "phase": "II"
+  }
+ },
+ "layer2": {
+  "slow6 base rate": 43,
+  "slow6 all leading": {
+   "n": 219,
+   "events": 46,
+   "auc": 0.61,
+   "brier": 0.262,
+   "hit": 54
+  },
+  "slow6 CLI only": {
+   "n": 254,
+   "events": 43,
+   "auc": 0.61,
+   "brier": 0.242,
+   "hit": 60
+  },
+  "rec12 all leading": {
+   "n": 174,
+   "events": 21,
+   "auc": 0.67,
+   "brier": 0.147,
+   "hit": 82
+  },
+  "rec12 curve only": {
+   "n": 214,
+   "events": 22,
+   "auc": 0.32,
+   "brier": 0.188,
+   "hit": 78
+  },
+  "rec12 CLI only": {
+   "n": 214,
+   "events": 22,
+   "auc": 0.73,
+   "brier": 0.145,
+   "hit": 79
+  },
+  "recession months in sample": [
+   "2008-10",
+   "2015-10",
+   "2019-10",
+   "2025-04"
+  ],
+  "slow6 coefficients": {
+   "shares_6m": -0.59,
+   "cli": 0.55,
+   "us_cli": -0.49,
+   "us_curve": -0.46,
+   "cli_ch3": -0.19,
+   "unemp_rise": -0.15
+  },
+  "rec12 coefficients": {
+   "cli_ch3": -1.52,
+   "shares_6m": -0.93,
+   "rate3m_ch6": -0.77,
+   "us_curve": -0.6,
+   "unemp_rise": 0.4,
+   "us_cli": 0.24
+  }
+ },
+ "latest": {
+  "month": "2026-09",
+  "prototype phase": "IV",
+  "compass phase": "II",
+  "slow6_all": [
+   0.58,
+   "2026-10"
+  ],
+  "slow6_cli": [
+   0.46,
+   "2026-11"
+  ],
+  "rec12_all": [
+   0.34,
+   "2026-10"
+  ],
+  "rec12_curve": [
+   0.24,
+   "2026-11"
+  ],
+  "rec12_cli": [
+   0.19,
+   "2026-11"
+  ]
+ }
+}
