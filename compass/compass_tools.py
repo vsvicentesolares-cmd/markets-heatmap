@@ -2,6 +2,7 @@
 
   python3 compass_tools.py prep  --manual manual.json [--end YYYY-MM]
   python3 compass_tools.py build --manual manual.json [--end YYYY-MM] --out OUTDIR
+    (writes compass_monthly.json, compass_cds.json and compass_outlook.json)
 
 Layers, applied in this order:
   1. raw/            frozen inputs as built by hand (2019 to Oct 2026)
@@ -253,8 +254,8 @@ def cmd_build(a):
     w = workdir_copy(); st = Store(w)
     feed = read_json(a.feed, {}); man = read_json(a.manual, {})
     load_layers(st, feed, man); st.write_csvs()
-    os.chdir(w); os.environ['COMPASS_END'] = end
-    for b in ['build_us.py', 'build_es.py', 'build_mx.py', 'build_uk.py', 'build_ez.py', 'build_cds.py']:
+    os.chdir(w); os.environ['COMPASS_END'] = end; os.environ['COMPASS_FEED'] = os.path.abspath(a.feed) if a.feed else 'feed.json'
+    for b in ['build_us.py', 'build_es.py', 'build_mx.py', 'build_uk.py', 'build_ez.py', 'build_cds.py', 'build_outlook.py']:
         print(f'--- {b}'); runpy.run_path(b, run_name='__main__')
     D = json.load(open('compass_monthly.json')); C = json.load(open('compass_cds.json'))
     snap = json.load(open(os.path.join(HERE, 'snapshot', 'compass_monthly.json')))
@@ -286,6 +287,9 @@ def cmd_build(a):
     os.makedirs(a.out, exist_ok=True)
     shutil.copy('compass_monthly.json', os.path.join(a.out, 'compass_monthly.json'))
     shutil.copy('compass_cds.json', os.path.join(a.out, 'compass_cds.json'))
+    O = json.load(open('compass_outlook.json'))
+    if O['rows']: shutil.copy('compass_outlook.json', os.path.join(a.out, 'compass_outlook.json'))
+    else: warns.append('outlook: the feed has no extra block, compass_outlook.json not written (keep the published one)')
     print('WARNINGS:'); [print('  ' + l) for l in warns] or print('  (none)')
     print('PHASES:')
     prevf = a.previous or os.path.join(HERE, 'snapshot', 'compass_monthly.json')
@@ -296,7 +300,7 @@ def cmd_build(a):
         print('  engine not run:', e)
     if errs:
         print('ERRORS:'); [print('  ' + l) for l in errs]; sys.exit(1)
-    print(f'ALL CHECKS PASSED  ({len(D["rows"])} rows, {len(C["rows"])} cds rows, end {end}) -> {a.out}')
+    print(f'ALL CHECKS PASSED  ({len(D["rows"])} rows, {len(C["rows"])} cds rows, {len(O["rows"])} outlook rows, end {end}) -> {a.out}')
 
 
 if __name__ == '__main__':
