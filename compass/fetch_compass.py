@@ -286,9 +286,19 @@ def eurostat_many(ds, params, dim):
     return out
 
 
-def oecd_csv(flow, start):
-    r = get(f'https://sdmx.oecd.org/public/rest/data/{flow}/all', params={'startPeriod': start, 'format': 'csvfilewithlabels'})
-    return pd.read_csv(io.StringIO(r.text), low_memory=False)
+def oecd_csv(flow, start, key='all', areas=None):
+    """OECD SDMX as CSV. `key` narrows the query (much faster than 'all'); if the narrowed query fails, falls back
+    to 'all' and filters on REF_AREA."""
+    try:
+        r = get(f'https://sdmx.oecd.org/public/rest/data/{flow}/{key}', params={'startPeriod': start, 'format': 'csvfilewithlabels'}, tries=2)
+        df = pd.read_csv(io.StringIO(r.text), low_memory=False)
+        if len(df): return df
+        raise ValueError('no rows')
+    except Exception as e:
+        if key == 'all': raise
+        log(f'OECD {flow} key {key}: {e!r}'[:160] + ' -> retrying with all')
+        df = oecd_csv(flow, start)
+        return df[df['REF_AREA'].isin(areas)] if areas else df
 
 
 def sie_series(ids, start='2017-01-01'):
@@ -329,7 +339,8 @@ def mx_banxico():
 @safe('x_cli')
 def x_cli():
     """OECD composite leading indicator (amplitude adjusted) + business and consumer confidence (OECD standardised)."""
-    df = oecd_csv('OECD.SDD.STES,DSD_STES@DF_CLI,', '2018-01')
+    df = oecd_csv('OECD.SDD.STES,DSD_STES@DF_CLI,', '2018-01', 'USA+GBR+ESP+MEX+G4E+EA20.M.LI+BCICP+CCICP......',
+                  ['USA', 'GBR', 'ESP', 'MEX', 'G4E', 'EA20'])
     df = df[(df['FREQ'] == 'M') & (df['ADJUSTMENT'] == 'AA') & (df['TRANSFORMATION'] == 'IX')]
     areas = {'US': 'USA', 'UK': 'GBR', 'ES': 'ESP', 'MX': 'MEX', 'EZ': 'G4E'}
     for c, a in areas.items():
@@ -390,8 +401,8 @@ def x_fiscal():
     got = {}
     for ind, k, lab, unit in (('GGXWDG_NGDP', 'debt', 'General government gross debt', '% GDP'),
                               ('GGXCNL_NGDP', 'balance', 'General government net lending/borrowing (deficit < 0)', '% GDP'),
-                              ('GGXONLB_NGDP', 'primary', 'General government primary balance', '% GDP'),
-                              ('GGR_NGDP', 'revenue', 'General government revenue', '% GDP'),
+                              ('GGXONLB_G01_GDP_PT', 'primary', 'General government primary balance', '% GDP'),
+                              ('GGR_G01_GDP_PT', 'revenue', 'General government revenue', '% GDP'),
                               ('BCA_NGDPD', 'current_account', 'Current account balance', '% GDP')):
         vals = get(f'https://www.imf.org/external/datamapper/api/v1/{ind}').json().get('values', {}).get(ind, {})
         for c, a in area.items():
@@ -429,7 +440,7 @@ def x_demand():
     tr = {('S1M', 'P3'): ('consumption', 'Households'), ('S13', 'P3'): ('government', 'Government'), ('S1', 'P51G'): ('investment', 'Fixed investment'),
           ('S1', 'P5M'): ('inventories', 'Inventories'), ('S1', 'B11'): ('net_exports', 'Net exports'), ('S1', 'P6'): ('exports', 'Exports'), ('S1', 'P7'): ('imports', 'Imports')}
     try:
-        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB,', '2018-Q1')
+        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB,', '2018-Q1', 'Q..GBR..........', ['GBR'])
         g = df[(df['REF_AREA'] == 'GBR') & (df['TRANSFORMATION'] == 'GO1')]
         for (sec, trn), (k, lab) in tr.items():
             h = g[(g['SECTOR'] == sec) & (g['TRANSACTION'] == trn)]
@@ -437,7 +448,7 @@ def x_demand():
                              f'Contribution to GDP growth: {lab} (pp, q/q)', 'pp', 'Q', f'OECD QNA contributions GBR {sec} {trn}', 2)
     except Exception as e: log(f'OECD QNA contributions: {e!r}'[:200])
     try:
-        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,', '2018-Q1')
+        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,', '2018-Q1', 'Q..MEX..........', ['MEX'])
         g = df[(df['REF_AREA'] == 'MEX') & (df['TRANSFORMATION'] == 'G1')]
         for (sec, trn), (k, lab) in list(tr.items()) + [(('S1', 'B1GQ'), ('gdp', 'GDP'))]:
             h = g[(g['SECTOR'] == sec) & (g['TRANSACTION'] == trn)]
@@ -470,9 +481,12 @@ def x_sectors():
                    'outlook', c, 'Industrial production, y/y', '%', 'M', f'Eurostat sts_inpr_m {geo} B-D, 12-month change')
         except Exception as e: log(f'Eurostat sts_inpr_m {geo}: {e!r}'[:200])
     try:   # Mexico output by activity: OECD quarterly national accounts, volume, SA, y/y from levels
-        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_BY_ACTIVITY_OUTPUT,', '2017-Q1')
-        g = df[(df['REF_AREA'] == 'MEX') & (df['TRANSACTION'] == 'B1G') & (df['PRICE_BASE'] == 'L') & (df['ADJUSTMENT'] == 'Y')]
-        if 'UNIT_MEASURE' in g: g = g[g['UNIT_MEASURE'] == 'XDC']
+        df = oecd_csv('OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_BY_ACTIVITY_OUTPUT,', '2017-Q1', 'Q..MEX..........', ['MEX'])
+        g = df[(df['REF_AREA'] == 'MEX') & (df['TRANSACTION'] == 'B1G')]
+        combos = g.groupby(['ADJUSTMENT', 'PRICE_BASE', 'UNIT_MEASURE', 'TRANSFORMATION']).size().to_dict() if len(g) else {}
+        pick = next((k for k in [('Y', 'L', 'XDC', 'N'), ('Y', 'LR', 'XDC', 'N'), ('Y', 'Q', 'XDC', 'N')] if k in combos), None)
+        if not pick: log(f'OECD QNA output MEX: no volume SA series; combos {list(combos)[:12]}'[:300]); return
+        g = g[(g['ADJUSTMENT'] == pick[0]) & (g['PRICE_BASE'] == pick[1]) & (g['UNIT_MEASURE'] == pick[2]) & (g['TRANSFORMATION'] == pick[3])]
         acts = {'A': 'Agriculture', 'BTE': 'Industry incl. energy', 'C': 'Manufacturing', 'F': 'Construction', 'GTI': 'Trade, transport, hospitality',
                 'GTU': 'Services', '_T': 'Total GVA'}
         for a, lab in acts.items():
@@ -491,7 +505,11 @@ def x_valuation():
 
 
 if __name__ == '__main__':
-    for fn in (us, us_market, es, mx, uk, ez, pe, amc, mx_banxico, x_cli, x_spreads, x_credit, x_fiscal, x_demand, x_sectors, x_valuation): fn()
+    OUT['timing'] = {}
+    steps = dict(us=us, us_market=us_market, es=es, mx=mx, uk=uk, ez=ez, pe=pe, ameco=amc, mx_banxico=mx_banxico, x_cli=x_cli,
+                 x_spreads=x_spreads, x_credit=x_credit, x_fiscal=x_fiscal, x_demand=x_demand, x_sectors=x_sectors, x_valuation=x_valuation)
+    for name, fn in steps.items():
+        t0 = time.time(); fn(); OUT['timing'][name] = round(time.time() - t0)   # seconds per block, to spot slow sources
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'feed.json')
     with open(path, 'w') as f: json.dump(OUT, f, separators=(',', ':'))
     print(f"feed: {len(OUT['series'])} series, {len(OUT['extra'])} extra, {len(OUT['log'])} log lines -> {path}")
