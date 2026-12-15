@@ -40,8 +40,20 @@ for e in extra:
         continue
     emit(e)
 
+# forward gauges (gauges.py, run by the GitHub job): probabilities in %, recession months, track record
+GA = os.path.join(os.path.dirname(os.path.abspath(FEED)), 'gauges.json')
+gauges = json.load(open(GA)) if os.path.exists(GA) else {}
+for cc, g in gauges.get('economies', {}).items():
+    for k in ('slow6', 'rec12'):
+        series[(cc, 'gauge_' + k)] = (g[k]['target'] + ' - model: ' + g[k]['model'], '%', 'M', 'compass/gauges.py, walk-forward logistic regression')
+        for p, v in g[k]['series'].items():
+            if p >= '2000-01': rows.append({'country': cc, 'key': 'gauge_' + k, 'freq': 'M', 'period': p, 'value': round(v * 100, 1)})
+        for sk, sv in (g[k].get('stats') or {}).items():
+            if isinstance(sv, (int, float)): rows.append({'country': cc, 'key': f'gauge_{k}_{sk}', 'freq': 'S', 'period': 'all', 'value': sv})
+    for p in g.get('recession_months', []):
+        if p >= '2000-01': rows.append({'country': cc, 'key': 'recession', 'freq': 'M', 'period': p, 'value': 1})
 json.dump({'rows': rows, 'meta': [{'label': 'build_outlook.py', 'value': open(__file__).read(), 'type': 'code', 'lang': 'python'},
-                                  {'label': 'Input', 'value': f"compass/feed.json extra block, generated {feed.get('generated', '?')}"},
+                                  {'label': 'Input', 'value': f"compass/feed.json extra block, generated {feed.get('generated', '?')}; compass/gauges.json, generated {gauges.get('generated', 'not available')}"},
                                   {'label': 'Series', 'value': '\n'.join(f'{c}.{k}: {l} [{u}, {f}] source: {s}' for (c, k), (l, u, f, s) in sorted(series.items()))},
                                   {'label': 'Built', 'value': datetime.date.today().isoformat()}]},
           open('compass_outlook.json', 'w'), separators=(',', ':'))

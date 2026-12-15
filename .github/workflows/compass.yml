@@ -22,11 +22,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install --quiet requests pandas lxml yfinance numpy
+        run: pip install --quiet requests pandas lxml yfinance numpy scipy scikit-learn
       - name: Fetch compass feed
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}   # Mexico CPI, core and policy rate (Banxico SIE)
         run: python compass/fetch_compass.py
+      - name: Forward gauges (slowdown and recession probabilities)
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python compass/gauges.py
       - name: Dry run (feed applied to the frozen inputs, no manual entries)
         continue-on-error: true
         run: |
@@ -38,6 +43,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add compass/feed.json
+          [ -f compass/gauges.json ] && git add compass/gauges.json
           git diff --cached --quiet || git commit -m "compass feed $(date -u +%F)"
           git pull --rebase --quiet
           git push
