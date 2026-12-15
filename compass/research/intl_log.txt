@@ -1,0 +1,46 @@
+ez.cli: 1985-01-01..2026-11-01 n=503
+ez.bconf: 1985-01-01..2026-11-01 n=503
+ez.cconf: 1985-01-01..2026-11-01 n=503
+uk.cli: 1985-01-01..2026-11-01 n=503
+uk.bconf: 1985-01-01..2026-11-01 n=503
+uk.cconf: 1985-01-01..2026-11-01 n=503
+mx.cli: 1985-01-01..2026-11-01 n=503
+mx.bconf: 1998-01-01..2026-11-01 n=347
+mx.cconf: 2001-04-01..2026-10-01 n=307
+OECD FINMARK: FAIL TypeError('keys must be str, int, float, bool or None, not tuple')
+INDSERV combos: {"('EA20', 'NODW', 'F41', 'Y', 'IX')": 392, "('EA20', 'PRVM', 'BTE', 'N', 'IX')": 501, "('EA20', 'PRVM', 'BTE', 'Y', 'IX')": 501, "('EA20', 'PRVM', 'C', 'N', 'IX')": 501, "('EA20', 'PRVM', 'C', 'Y', 'IX')": 501, "('EA20', 'PRVM', 'F', 'N', 'IX')": 501, "('EA20', 'PRVM', 'F', 'Y', 'IX')": 501, "('EA20', 'TOCAPA', 'G45', 'N', 'IX')": 456, "('EA20', 'TOCAPA', 'G45', 'Y', 'IX')": 408, "('EA20', 'TOVM', 'G47', 'N', 'IX')": 382, "('EA20', 'TOVM', 'G47', 'Y', 'IX')": 382, "('GBR', 'PRVM', 'BTE', 'N', 'IX')": 357, "('GBR', 'PRVM', 'BTE', 'Y', 'IX')": 501, "('GBR', 'PRVM', 'C', 'N', 'IX')": 357, "('GBR', 'PRVM', 'C', 'Y', 'IX')": 501, "('GBR', 'PRVM', 'D', 'N', 'IX')": 357, "('GBR', 'PRVM', 'D', 'Y', 'IX')": 501, "('GBR', 'PRVM', 'F', 'Y', 'IX')": 201, "('GBR', 'TOCAPA', 'G45', 'N', 'IX')": 503, "('GBR', 'TOCAPA', 'G45', 'N', 'VEH')": 503, "('GBR', 'TOCAPA', 'G45', 'Y', 'IX')": 503, "('GBR', 'TOVM', 'G47', 'Y', 'IX')": 502, "('MEX', 'PRVM', 'BTE', 'Y', 'IX')": 501, "('MEX', 'PRVM', 'C', 'N', 'IX')": 405, "('MEX', 'PRVM', 'C', 'Y', 'IX')": 405, "('MEX', 'PRVM', 'F', 'N', 'IX')": 501, "('MEX', 'PRVM', 'F', 'Y', 'IX')": 501, "('MEX', 'TOVM', 'G47', 'N', 'IX')": 447, "('MEX', 'TOVM', 'G47', 'Y', 'IX')": 489}
+ez.ip: 1985-01-01..2026-09-01 n=501
+ez.retail: 1995-01-01..2026-10-01 n=382
+uk.ip: 1985-01-01..2026-09-01 n=501
+uk.retail: 1985-01-01..2026-10-01 n=502
+mx.ip: 1985-01-01..2026-09-01 n=501
+mx.retail: 1986-01-01..2026-09-01 n=489
+UNE combos: {"('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'F', 'Y15T24')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'F', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'F', 'Y_GE25')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'M', 'Y15T24')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'M', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'M', 'Y_GE25')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', '_T', 'Y15T24')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', '_T', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'N', '_T', 'Y_GE25')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'F', 'Y15T24')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'F', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'F', 'Y_GE25')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'M', 'Y15T24')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'M', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', 'M', 'Y_GE25')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', '_T', 'Y15T24')": 708, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', '_T', 'Y_GE15')": 707, "('GBR', 'UNE_LF_M', 'PT_LF_SUB', 'Y', '_T', 'Y_GE25')": 708, "('MEX', 'UNE_LF_M', 'PT_LF_SUB', 'N', 'F', 'Y15T24')": 370, "('MEX', 'UNE_LF_M', 'PT_LF_SUB', 
+ez.unemp: FAIL AttributeError: 'float' object has no attribute 'date'
+uk.unemp: 1985-01-01..2026-08-01 n=500
+mx.unemp: 1987-01-01..2026-10-01 n=478
+ez.gdp: FAIL AttributeError: 'float' object has no attribute 'date'
+uk.gdp: 1990-01-01..2026-07-01 n=147
+mx.gdp: FAIL AttributeError: 'float' object has no attribute 'date'
+ez.gdp_es: 1995-01-01..2026-07-01 n=127
+uk.gdp_ons: 1955-01-01..2026-04-01 n=286
+mx.gdp_fred: 1993-01-01..2026-07-01 n=135
+ez.ip_es: 1991-01-01..2026-10-01 n=430
+ez.retail_es: 2000-01-01..2026-10-01 n=322
+ez.unemp_es: FAIL ValueError: une_rt_m: several series {'freq': 1, 's_adj': 1, 'age': 1, 'unit': 1, 'sex': 1, 'geo': 0, 'time': 502}
+ez.esi: 1985-01-01..2025-12-01 n=492
+ez.rate10y_fred: 1985-01-01..2026-01-01 n=493
+ez.rate3m_fred: 1994-01-01..2026-01-01 n=385
+ez.shares_y: 2007-03-01..2026-12-01 n=238
+uk.gva_m: 1997-01-01..2026-10-01 n=358
+uk.prod_m: 1997-01-01..2026-10-01 n=358
+uk.unemp_ons: 1971-02-01..2026-09-01 n=668
+uk.emprate: 1971-02-01..2026-09-01 n=668
+uk.retail_ons: 1996-01-01..2026-10-01 n=370
+uk.rate10y_fred: 1985-01-01..2026-10-01 n=502
+uk.rate3m_fred: 1985-01-01..2026-01-01 n=493
+uk.shares_y: 1985-01-01..2026-12-01 n=504
+mx.rate10y_fred: 2001-07-01..2026-10-01 n=238
+mx.rate3m_fred: 1997-01-01..2026-10-01 n=358
+mx.shares_y: 1991-11-01..2026-12-01 n=422
+mx.usd_mxn: 2003-12-01..2026-12-01 n=277
