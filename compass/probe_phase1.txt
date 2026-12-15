@@ -1,304 +1,78 @@
-probe run 2026-12-15 19:33 UTC  FRED key: True  SIE token: True
-== FRED: spreads
-  OK BAMLH0A0HYM2 [ICE BofA US High Yield Index Option-Adjusted Spread | D]: 37 obs 2023-12..2026-12 last=3.85
-  OK BAMLC0A0CM [ICE BofA US Corporate Index Option-Adjusted Spread | D]: 37 obs 2023-12..2026-12 last=1.01
-  OK BAMLHE00EHYIOAS [ICE BofA Euro High Yield Index Option-Adjusted Spread | D]: 37 obs 2023-12..2026-12 last=3.66
-  OK BAMLEMCBPIOAS [ICE BofA Emerging Markets Corporate Plus Index Option-Adjusted Spread | D]: 37 obs 2023-12..2026-12 last=2.0
-  OK BAMLEMRLCRPILAOAS [ICE BofA Latin America Emerging Markets Corporate Plus Index Option-Adjusted Spread | D]: 37 obs 2023-12..2026-12 last=2.98
-  OK NFCI [Chicago Fed National Financial Conditions Index | W]: 144 obs 2015-01..2026-12 last=-0.422
-== FRED: us credit
-  OK TOTLL [Loans and Leases in Bank Credit, All Commercial Banks | W]: 144 obs 2015-01..2026-12 last=14311.7429
-  OK BUSLOANS [Commercial and Industrial Loans, All Commercial Banks | M]: 143 obs 2015-01..2026-11 last=3014.2486
-  OK CONSUMER [Consumer Loans, All Commercial Banks | M]: 143 obs 2015-01..2026-11 last=1934.6535
-  OK REALLN [Real Estate Loans, All Commercial Banks | M]: 143 obs 2015-01..2026-11 last=5868.1938
-== FRED: BIS credit to private non-fin (FRED)
-  OK QUSPAM770A [Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for United States | Q]: 46 obs 2015-01..2026-04 last=142.5
-  OK QGBPAM770A [Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for United Kingdom | Q]: 46 obs 2015-01..2026-04 last=130.0
-  OK QESPAM770A [Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Spain | Q]: 46 obs 2015-01..2026-04 last=118.6
-  OK QMXPAM770A [Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Mexico | Q]: 46 obs 2015-01..2026-04 last=38.3
-  OK QXMPAM770A [Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Euro Area | Q]: 46 obs 2015-01..2026-04 last=153.6
-  FAIL QUSPAMXDCA: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=QUSPAMXDCA&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-  FAIL QGBPAMXDCA: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=QGBPAMXDCA&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-  FAIL QESPAMXDCA: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=QESPAMXDCA&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-  FAIL QMXPAMXDCA: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=QMXPAMXDCA&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-  FAIL QXMPAMXDCA: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=QXMPAMXDCA&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-== FRED: OECD CLI on FRED
-  OK USALOLITOAASTSAM [Leading Indicators OECD: Leading Indicators: Composite Leading Indicator: Amplitude Adjusted for United States | M]: 142 obs 2015-01..2026-10 last=100.9565473777
-  OK GBRLOLITOAASTSAM [Leading Indicators OECD: Leading Indicators: Composite Leading Indicator: Amplitude Adjusted for United Kingdom | M]: 142 obs 2015-01..2026-10 last=101.426274359
-  OK ESPLOLITOAASTSAM [Leading Indicators OECD: Leading Indicators: Composite Leading Indicator: Amplitude Adjusted for Spain | M]: 142 obs 2015-01..2026-10 last=99.3528469534
-  OK MEXLOLITOAASTSAM [Leading Indicators OECD: Leading Indicators: Composite Leading Indicator: Amplitude Adjusted for Mexico | M]: 142 obs 2015-01..2026-10 last=102.1288639943
-  OK EA19LOLITOAASTSAM [Leading Indicators OECD: Leading Indicators: CLI: Amplitude Adjusted for the Euro Area (19 Countries) | M]: 95 obs 2015-01..2022-11 last=97.9911638927003
-== FRED: US GDP contributions + IP
-  OK DPCERY2Q224SBEA [Contributions to percent change in real gross domestic product: Personal consumption expenditures | Q]: 47 obs 2015-01..2026-07 last=2.78
-  OK A006RY2Q224SBEA [Contributions to percent change in real gross domestic product: Gross private domestic investment | Q]: 47 obs 2015-01..2026-07 last=3.74
-  OK A019RY2Q224SBEA [Contributions to percent change in real gross domestic product: Net exports of goods and services | Q]: 47 obs 2015-01..2026-07 last=-3.21
-  OK A822RY2Q224SBEA [Contributions to percent change in real gross domestic product: Government consumption expenditures and gross investment | Q]: 47 obs 2015-01..2026-07 last=0.97
-  OK A014RY2Q224SBEA [Contributions to percent change in real gross domestic product: Gross private domestic investment: Change in private inventories | Q]: 47 obs 2015-01..2026-07 last=1.64
-  OK INDPRO [Industrial Production: Total Index | M]: 142 obs 2015-01..2026-10 last=102.2421
-== FRED: Mexico activity on FRED
-  FAIL MEXPROINDMISMEI: HTTPError: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=MEXPROINDMISMEI&api_key=08c7bc3d184ef1145a6060dd197cb52b&file_type=json&observation_start=2015-01-01
-  OK MEXRECDM [OECD based Recession Indicators for Mexico from the Peak through the Trough (DISCONTINUED) | D]: 92 obs 2015-01..2022-08 last=0.0
-== OECD CLI
-  OK OECD DF_CLI: 6369 rows, columns ['STRUCTURE', 'STRUCTURE_ID', 'STRUCTURE_NAME', 'ACTION', 'REF_AREA', 'Reference area', 'FREQ', 'Frequency of observation', 'MEASURE', 'Measure', 'UNIT_MEASURE', 'Unit of measure', 'ACTIVITY', 'Economic activity', 'ADJUSTMENT', 'Adjustment', 'TRANSFORMATION', 'Transformation', 'TIME_HORIZ', 'Time horizon', 'METHODOLOGY', 'Calculation methodology', 'TIME_PERIOD', 'Time period']
-    ('EA19', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-01 = 99.58786
-    ('EA19', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-01 = 99.22488
-    ('EA20', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.0706
-    ('EA20', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 97.98713
-    ('ESP', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 101.2746
-    ('ESP', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.63729
-    ('ESP', 'LI', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.37286
-    ('ESP', 'LI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.68504
-    ('ESP', 'LI', 'IX', 'TR', 'GY', 'H', '_Z', '_Z') -> 2026-08 = 1.396591
-    ('ESP', 'LI', 'IX', 'TR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 123.7817
-    ('ESP', 'LOCOBE', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.08908
-    ('ESP', 'LOCOBU', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.4834
-    ('ESP', 'LOCOCI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.0977
-    ('ESP', 'LOCOPC', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 102.5855
-    ('ESP', 'LOCOSP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.6024
-    ('ESP', 'LOCOVR', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 100.5286
-    ('ESP', 'RS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.7351
-    ('ESP', 'RS', 'IX', 'RT', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.6438
-    ('ESP', 'RS', 'IX', 'T', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 124.416
-    ('ESP', 'RS', 'IX', 'Y', 'GY', 'N', '_Z', '_Z') -> 2026-Q3 = 2.663178
-    ('ESP', 'RS', 'IX', 'Y', 'IX', 'N', '_Z', '_Z') -> 2026-Q3 = 125.217
-    ('G4E', 'LI', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.7909
-    ('G4E', 'LI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.6324
-    ('G4E', 'LI', 'IX', 'TR', 'GY', 'H', '_Z', '_Z') -> 2026-08 = 1.134283
-    ('G4E', 'LI', 'IX', 'TR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 113.7154
-    ('G4E', 'RS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.1381
-    ('G4E', 'RS', 'IX', 'RT', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.0953
-    ('G4E', 'RS', 'IX', 'T', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 112.936
-    ('G4E', 'RS', 'IX', 'Y', 'GY', 'N', '_Z', '_Z') -> 2026-08 = 0.9970251
-    ('G4E', 'RS', 'IX', 'Y', 'IX', 'N', '_Z', '_Z') -> 2026-08 = 113.0436
-    ('GBR', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 102.3642
-    ('GBR', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 98.34786
-    ('GBR', 'LI', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 101.1859
-    ('GBR', 'LI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.7975
-    ('GBR', 'LI', 'IX', 'TR', 'GY', 'H', '_Z', '_Z') -> 2026-08 = 1.472431
-    ('GBR', 'LI', 'IX', 'TR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 117.5022
-    ('GBR', 'LOCOBP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 101.2666
-    ('GBR', 'LOCOCI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.0029
-    ('GBR', 'LOCOPC', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 98.69944
-    ('GBR', 'LOCOSP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.6005
-    ('GBR', 'LOCOST', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 98.32971
-    ('GBR', 'LOCOVR', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.3747
-    ('GBR', 'RS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.704
-    ('GBR', 'RS', 'IX', 'RT', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.6659
-    ('GBR', 'RS', 'IX', 'T', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 116.1587
-    ('GBR', 'RS', 'IX', 'Y', 'GY', 'N', '_Z', '_Z') -> 2026-Q3 = 1.942205
-    ('GBR', 'RS', 'IX', 'Y', 'IX', 'N', '_Z', '_Z') -> 2026-Q3 = 117.0173
-    ('MEX', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 98.56293
-    ('MEX', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 102.9705
-    ('MEX', 'LI', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 102.2274
-    ('MEX', 'LI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 101.2799
-    ('MEX', 'LI', 'IX', 'TR', 'GY', 'H', '_Z', '_Z') -> 2026-08 = 4.46767
-    ('MEX', 'LI', 'IX', 'TR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 117.0561
-    ('MEX', 'LOCOBE', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 100.5477
-    ('MEX', 'LOCOBP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 100.5613
-    ('MEX', 'LOCOCI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 100.1281
-    ('MEX', 'LOCOEM', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-09 = 100.5373
-    ('MEX', 'LOCOEX', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.36895
-    ('MEX', 'LOCOPC', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 98.64835
-    ('MEX', 'LOCOPP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 99.73465
-    ('MEX', 'LOCOSP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 101.7214
-    ('MEX', 'LOCOTM', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 101.5367
-    ('MEX', 'RS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.5067
-    ('MEX', 'RS', 'IX', 'RT', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.7296
-    ('MEX', 'RS', 'IX', 'T', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 114.5843
-    ('MEX', 'RS', 'IX', 'Y', 'GY', 'N', '_Z', '_Z') -> 2026-Q3 = 3.272474
-    ('MEX', 'RS', 'IX', 'Y', 'IX', 'N', '_Z', '_Z') -> 2026-Q3 = 115.4459
-    ('USA', 'BCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.5173
-    ('USA', 'CCICP', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 96.28041
-    ('USA', 'LI', 'IX', 'AA', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.9379
-    ('USA', 'LI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.8546
-    ('USA', 'LI', 'IX', 'TR', 'GY', 'H', '_Z', '_Z') -> 2026-08 = 3.982044
-    ('USA', 'LI', 'IX', 'TR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 132.1472
-    ('USA', 'LOCOBS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.8767
-    ('USA', 'LOCOCI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 99.99126
-    ('USA', 'LOCODW', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 99.61359
-    ('USA', 'LOCOHS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-09 = 102.1304
-    ('USA', 'LOCOOD', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-10 = 100.6074
-    ('USA', 'LOCOSI', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.8926
-    ('USA', 'LOCOSP', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-11 = 100.288
-    ('USA', 'RS', 'IX', 'NOR', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.0651
-    ('USA', 'RS', 'IX', 'RT', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 100.0322
-    ('USA', 'RS', 'IX', 'T', 'IX', 'H', '_Z', '_Z') -> 2026-08 = 131.0147
-    ('USA', 'RS', 'IX', 'Y', 'GY', 'N', '_Z', '_Z') -> 2026-Q3 = 2.290199
-    ('USA', 'RS', 'IX', 'Y', 'IX', 'N', '_Z', '_Z') -> 2026-Q3 = 131.2005
-    areas in file: ['A5M', 'AUS', 'AUT', 'BEL', 'BGR', 'BRA', 'CAN', 'CHE', 'CHL', 'CHN', 'COL', 'CRI', 'CZE', 'DEU', 'DNK', 'EA19', 'EA20', 'ESP', 'EST', 'EU', 'FIN', 'FRA', 'G20', 'G4E', 'G7', 'GBR', 'GRC', 'HRV', 'HUN', 'IDN', 'IND', 'IRL', 'ISR', 'ITA', 'JPN', 'KOR', 'LTU', 'LUX', 'LVA', 'MEX', 'NAFTA', 'NLD', 'NOR', 'NZL', 'OECD', 'OECDE', 'OECDXEA', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'SWE', 'TUR', 'USA', 'ZAF']
-== IMF DataMapper
-  OK IMF GGXWDG_NGDP DEU: 2024=61.4 2025=62.7 2026=64.6 2027=66.9 last=2031
-  OK IMF GGXWDG_NGDP MEX: 2024=59 2025=61.7 2026=62.1 2027=62.9 last=2031
-  OK IMF GGXWDG_NGDP ESP: 2024=101.4 2025=100.5 2026=97.6 2027=95.2 last=2031
-  OK IMF GGXWDG_NGDP GBR: 2024=99.4 2025=102.1 2026=102 2027=102.5 last=2031
-  OK IMF GGXWDG_NGDP USA: 2024=122.3 2025=124.4 2026=126.8 2027=128.7 last=2031
-  OK IMF GGXWDG_NGDP EAQ: 2024=104 2025=108.8 2026=109.6 2027=111.8 last=2031
-  OK IMF GGXWDG_NGDP EURO: 2024=86.3 2025=87.3 2026=88 2027=88.5 last=2031
-  OK IMF GGXWDG_NGDP EUQ: 2024=76.3 2025=77.2 2026=77.5 2027=78.9 last=2031
-  OK IMF GGXWDG_NGDP EU: 2024=81.6 2025=82.6 2026=83.6 2027=84.2 last=2031
-  OK IMF GGXCNL_NGDP DEU: 2024=-2.7 2025=-2.9 2026=-4.3 2027=-4.6 last=2031
-  OK IMF GGXCNL_NGDP MEX: 2024=-5.8 2025=-4.9 2026=-4.2 2027=-3.9 last=2031
-  OK IMF GGXCNL_NGDP ESP: 2024=-3.2 2025=-2.4 2026=-2.4 2027=-2.3 last=2031
-  OK IMF GGXCNL_NGDP GBR: 2024=-6 2025=-5.3 2026=-3.8 2027=-3 last=2031
-  OK IMF GGXCNL_NGDP USA: 2024=-7.8 2025=-7.1 2026=-8.5 2027=-7.8 last=2031
-  OK IMF GGXCNL_NGDP EAQ: 2024=-5.8 2025=-6 2026=-6.2 2027=-6.3 last=2031
-  OK IMF GGXCNL_NGDP EURO: 2024=-3 2025=-3 2026=-3.6 2027=-3.6 last=2031
-  OK IMF GGXCNL_NGDP EUQ: 2024=-3 2025=-3.2 2026=-3.2 2027=-3.1 last=2031
-  OK IMF GGXCNL_NGDP EU: 2024=-3.1 2025=-3.1 2026=-3.7 2027=-3.7 last=2031
-  OK IMF BCA_NGDPD DEU: 2024=5.8 2025=4.5 2026=4.5 2027=4.2 last=2031
-  OK IMF BCA_NGDPD MEX: 2024=-0.9 2025=-0.5 2026=-0.3 2027=-0.5 last=2031
-  OK IMF BCA_NGDPD ESP: 2024=3.3 2025=3.2 2026=2.6 2027=2 last=2031
-  OK IMF BCA_NGDPD GBR: 2024=-2.9 2025=-3 2026=-3.3 2027=-3.2 last=2031
-  OK IMF BCA_NGDPD USA: 2024=-4.1 2025=-3.8 2026=-3.9 2027=-3.8 last=2031
-  OK IMF BCA_NGDPD EAQ: 2024=3.5 2025=4.8 2026=6 2027=5.7 last=2031
-  OK IMF BCA_NGDPD EURO: 2024=2.6 2025=1.7 2026=1.2 2027=1.3 last=2031
-  OK IMF BCA_NGDPD EUQ: 2024=2.6 2025=1.7 2026=1.8 2027=1.8 last=2031
-  OK IMF BCA_NGDPD EU: 2024=3.1 2025=2.4 2026=2 2027=2 last=2031
-== Eurostat
-  OK namq_10_gdp CON_PPCH_PRE EA20: dims {'freq': 1, 'unit': 1, 's_adj': 1, 'na_item': 39, 'geo': 1, 'time': 7}, 161 values, last time 2026-Q3
-    ('B1G',) 2026-Q3 = 0.41
-    ('B1GQ',) 2026-Q3 = 0.39
-    ('D21X31',) 2026-Q3 = -0.02
-    ('P3',) 2026-Q3 = 0.21
-    ('P31_S13',) 2026-Q3 = 0.08
-    ('P31_S14',) 2026-Q3 = 0.14
-    ('P31_S14_S15',) 2026-Q3 = 0.14
-    ('P31_S15',) 2026-Q3 = 0.0
-    ('P32_S13',) 2026-Q3 = 0.0
-    ('P3_S13',) 2026-Q3 = 0.07
-    ('P41',) 2026-Q3 = 0.22
-    ('P51G',) 2026-Q3 = -0.03
-    ('P52_P53',) 2026-Q3 = 0.41
-    ('P5G',) 2026-Q3 = 0.37
-    ('P6',) 2026-Q3 = -0.09
-    ('P61',) 2026-Q3 = -0.29
-    ('P61X71',) 2026-Q3 = -0.31
-    ('P62',) 2026-Q3 = 0.2
-    ('P62X72',) 2026-Q3 = 0.11
-    ('P6X7',) 2026-Q3 = -0.2
-    ('P7',) 2026-Q3 = -0.1
-    ('P71',) 2026-Q3 = -0.02
-    ('P72',) 2026-Q3 = -0.09
-  OK namq_10_a10 CLV_PCH_PRE EA20: dims {'freq': 1, 'unit': 1, 's_adj': 1, 'nace_r2': 12, 'na_item': 1, 'geo': 1, 'time': 7}, 84 values, last time 2026-Q3
-    ('A',) 2026-Q3 = 0.1
-    ('B-E',) 2026-Q3 = 0.7
-    ('C',) 2026-Q3 = 0.5
-    ('F',) 2026-Q3 = -0.5
-    ('G-I',) 2026-Q3 = 0.0
-    ('J',) 2026-Q3 = 3.1
-    ('K',) 2026-Q3 = 0.7
-    ('L',) 2026-Q3 = 0.2
-    ('M_N',) 2026-Q3 = 0.3
-    ('O-Q',) 2026-Q3 = 0.3
-    ('R-U',) 2026-Q3 = 0.3
-    ('TOTAL',) 2026-Q3 = 0.5
-  OK sts_inpr_m I21 B-D EA20: dims {'freq': 1, 'indic_bt': 1, 'nace_r2': 1, 's_adj': 1, 'unit': 1, 'geo': 1, 'time': 17}, 17 values, last time 2026-10
-    () 2026-10 = 98.0
-  OK ei_bssi_m_r2 (ESI) EA20: dims {'freq': 1, 'indic': 6, 's_adj': 1, 'geo': 1, 'time': 18}, 42 values, last time 2026-11
-    ('BS-CCI-BAL',) 2025-12 = -1.3
-    ('BS-CSMCI-BAL',) 2025-12 = -13.1
-    ('BS-ESI-I',) 2025-12 = 96.7
-    ('BS-ICI-BAL',) 2025-12 = -9.0
-    ('BS-RCI-BAL',) 2025-12 = -6.9
-    ('BS-SCI-BAL',) 2025-12 = 5.6
-  OK namq_10_gdp CON_PPCH_PRE ES: dims {'freq': 1, 'unit': 1, 's_adj': 1, 'na_item': 39, 'geo': 1, 'time': 7}, 161 values, last time 2026-Q3
-    ('B1G',) 2026-Q3 = 0.63
-    ('B1GQ',) 2026-Q3 = 0.63
-    ('D21X31',) 2026-Q3 = 0.0
-    ('P3',) 2026-Q3 = 0.51
-    ('P31_S13',) 2026-Q3 = 0.08
-    ('P31_S14',) 2026-Q3 = 0.34
-    ('P31_S14_S15',) 2026-Q3 = 0.34
-    ('P31_S15',) 2026-Q3 = 0.01
-    ('P32_S13',) 2026-Q3 = 0.08
-    ('P3_S13',) 2026-Q3 = 0.16
-    ('P41',) 2026-Q3 = 0.43
-    ('P51G',) 2026-Q3 = 0.15
-    ('P52_P53',) 2026-Q3 = -0.13
-    ('P5G',) 2026-Q3 = 0.02
-    ('P6',) 2026-Q3 = 0.46
-    ('P61',) 2026-Q3 = 0.26
-    ('P61X71',) 2026-Q3 = 0.04
-    ('P62',) 2026-Q3 = 0.21
-    ('P62X72',) 2026-Q3 = 0.06
-    ('P6X7',) 2026-Q3 = 0.1
-    ('P7',) 2026-Q3 = -0.36
-    ('P71',) 2026-Q3 = -0.22
-    ('P72',) 2026-Q3 = -0.14
-  OK namq_10_a10 CLV_PCH_PRE ES: dims {'freq': 1, 'unit': 1, 's_adj': 1, 'nace_r2': 12, 'na_item': 1, 'geo': 1, 'time': 7}, 84 values, last time 2026-Q3
-    ('A',) 2026-Q3 = 1.5
-    ('B-E',) 2026-Q3 = 0.7
-    ('C',) 2026-Q3 = 0.4
-    ('F',) 2026-Q3 = 0.0
-    ('G-I',) 2026-Q3 = 0.5
-    ('J',) 2026-Q3 = 1.0
-    ('K',) 2026-Q3 = 1.7
-    ('L',) 2026-Q3 = 0.0
-    ('M_N',) 2026-Q3 = 1.4
-    ('O-Q',) 2026-Q3 = 0.6
-    ('R-U',) 2026-Q3 = 0.9
-    ('TOTAL',) 2026-Q3 = 0.7
-  OK sts_inpr_m I21 B-D ES: dims {'freq': 1, 'indic_bt': 1, 'nace_r2': 1, 's_adj': 1, 'unit': 1, 'geo': 1, 'time': 17}, 17 values, last time 2026-10
-    () 2026-10 = 103.6
-  OK ei_bssi_m_r2 (ESI) ES: dims {'freq': 1, 'indic': 6, 's_adj': 1, 'geo': 1, 'time': 18}, 108 values, last time 2026-11
-    ('BS-CCI-BAL',) 2026-11 = 2.7
-    ('BS-CSMCI-BAL',) 2026-11 = -1.1
-    ('BS-ESI-I',) 2026-11 = 103.3
-    ('BS-ICI-BAL',) 2026-11 = -2.6
-    ('BS-RCI-BAL',) 2026-11 = 4.0
-    ('BS-SCI-BAL',) 2026-11 = 10.9
-== ECB bank lending
-  OK ECB BSI.M.U2.Y.U.A20T.A.I.U2.2240.Z01.A [Adjusted loans to euro area NFCs granted by MFIs, Annual growth rate] 2026-10 = 4.49294870243051
-  OK ECB BSI.M.U2.Y.U.A20T.A.I.U2.2250.Z01.A [Adjusted loans to euro area households granted by MFIs, Annual growth rate] 2026-10 = 3.062603719624546
-  OK ECB BSI.M.ES.N.A.A20.A.I.U2.2240.Z01.A [Loans to euro area NFCs granted by MFIs excluding NCB, Annual growth rate] 2026-10 = 5.587559045979984
-  OK ECB BSI.M.ES.N.A.A20.A.I.U2.2250.Z01.A [Loans to euro area households granted by MFIs excluding NCB, Annual growth rate] 2026-10 = 5.0100031315126525
-  FAIL ECB BSI/M.ES.Y.U.A20T.A.I.U2.2240.Z01.A: HTTP 404
-== ONS monthly GDP by sector (mgdp) and expenditure components (qna)
-  OK ONS ECY2 [Gross Value Added - Monthly (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 103.3
-  OK ONS ECY3 [Agriculture, Forestry and Fishing (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 102.5
-  OK ONS ECY4 [Production Industries - Total (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 101.7
-  OK ONS ECY5 [Mining and Quarrying (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 94.6
-  OK ONS ECY6 [Manufacturing (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 102.0
-  OK ONS ECYX [Gross Value Added - Monthly (period on period growth) :CVM SA] months: 357 obs, last 2026 OCT = 0.0
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyw/mgdp: HTTP 404
-  OK ONS ECYV [Activities of housholds as employers;Undiff goods & services (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 90.8
-  OK ONS ECYU [Other service activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 102.3
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/l2kq/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/l2kx/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/s2kl/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/l2n8/mgdp: HTTP 404
+probe round 2 2026-12-15 19:36 UTC
+== ONS monthly GDP sector codes
+  OK ONS ECY7 [Electricity, gas, steam and air conditioning supply(Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 105.9
+  OK ONS ECY8 [Water supply; Sewerage,waste management & remediation activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 97.7
+  OK ONS ECY9 [Construction (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 100.6
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecya/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyb/mgdp: HTTP 404
+  OK ONS ECYC [Service Industries - Total (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 103.7
+  OK ONS ECYD [Wholesale & retail trade; Repair of motor vehicles/cycles (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 102.4
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecye/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyf/mgdp: HTTP 404
+  OK ONS ECYG [Transportation and Storage (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 106.1
+  OK ONS ECYH [Accommodation and food service activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 100.5
+  OK ONS ECYI [Information and communication (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 111.1
+  OK ONS ECYJ [Financial and insurance activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 101.8
+  OK ONS ECYK [Real estate activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 101.4
+  OK ONS ECYL [Professional, scientific and technical activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 106.8
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecym/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyn/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyo/mgdp: HTTP 404
+  OK ONS ECYP [Administrative and Support Service Activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 103.4
+  OK ONS ECYQ [Public admin and defence; Compulsory social security (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 104.5
+  OK ONS ECYR [Education (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 98.9
+  OK ONS ECYS [Human health and social work activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 105.2
+  OK ONS ECYT [Arts, Entertainment and Recreation (Index 1dp) :CVM SA ] months: 358 obs, last 2026 OCT = 106.5
+  OK ONS ECYZ [Production Industries - Total (period on period growth) :CVM SA] months: 357 obs, last 2026 OCT = 0.3
+  OK ONS ECZ2 [Mining and Quarrying (period on period growth) :CVM SA] months: 357 obs, last 2026 OCT = 0.7
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz3/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz4/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz5/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz6/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz7/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz8/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz9/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/s2ku/mgdp: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/l2nc/mgdp: HTTP 404
+== ONS expenditure components in other datasets
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/pn2: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/ukea: HTTP 404
   FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/qna: HTTP 404
-  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 286 obs, last 2026 Q2 = 156217
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/cxnv: HTTP 404
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/npqx/pn2: HTTP 404
+  OK ONS NPQX [Total Gross Fixed Capital Formation CP NSA £m] quarters: 286 obs, last 2026 Q2 = 141771
   FAIL ONS economy/grossdomesticproductgdp/timeseries/npqx/qna: HTTP 404
-  OK ONS IKBK [Total Trade (TT): WW: Exports: BOP: CVM: SA] quarters: 286 obs, last 2026 Q2 = 230431
-  OK ONS IKBL [Total Trade (TT): WW: Imports: BOP: CVM: SA] quarters: 286 obs, last 2026 Q2 = 239819
-  OK ONS ABMI [Gross Domestic Product: chained volume measures: Seasonally adjusted £m] quarters: 286 obs, last 2026 Q2 = 744453
-  OK ONS IHYQ [Gross Domestic Product: Quarter on Quarter growth: CVM SA %] quarters: 285 obs, last 2026 Q2 = 0.5
-== Bank of England lending
+  OK ONS NPQX [Total Gross Fixed Capital Formation CP NSA £m] quarters: 287 obs, last 2026 Q3 = 148710
+  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 287 obs, last 2026 Q3 = 310
+  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 286 obs, last 2026 Q2 = -4103
+  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 286 obs, last 2026 Q2 = -4103
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/cafu/cxnv: HTTP 404
+  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 287 obs, last 2026 Q3 = 157177
+  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 286 obs, last 2026 Q2 = 156217
+  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 286 obs, last 2026 Q2 = 156217
+  FAIL ONS economy/grossdomesticproductgdp/timeseries/nmry/cxnv: HTTP 404
+== BoE growth codes
   BoE HTTP 200; first 1200 chars:
-    SERIES,DESCRIPTION
-    LPMVQJU,Monthly 12 month growth rate of monetary financial institutions' sterling net lending (historical measure) to private sector (in percent) seasonally adjusted
-    LPMVZRE,Monthly amounts outstanding of total sterling net credit card lending to  individuals (in sterling millions) not seasonally adjusted
-    LPMVZRJ,Monthly amounts outstanding of total sterling net credit card lending to  individuals (in sterling millions) seasonally adjusted
-    LPMB4B3,Monthly number of total sterling approvals for remortgaging to individuals seasonally adjusted
-    LPMVWYH,Monthly amounts outstanding of monetary financial institutions' sterling and all foreign currency M2 (UK estimate of EMU aggregate) liabilities to private and public sectors (in sterling millions) not seasonally adjusted
-    LPMBC57,Monthly amounts outstanding of monetary financial institutions' sterling net lending to private non-financial corporations (in sterling millions) seasonally adjusted
-    LPMB8GE,Monthly amounts outstanding of UK resident monetary financial institutions' (excl. Central Bank) euro securitised loans to other financial corporations (in sterling millions) not seasonally adjusted
-    
-    DATE,LPMVQJU,L
-== Banxico SIE
-  OK SIE SP74625 [Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente] 18 obs, last 01/11/2026 = 147.072268536100
-  OK SIE SP30578 [Índice Nacional de Precios al consumidor variación anual] 18 obs, last 01/11/2026 = 3.88000000
-  OK SIE SP30577 [Índice Nacional de Precios al consumidor Variación mensual] 18 obs, last 01/11/2026 = 0.78000000
-  OK SIE SP1 [IPC Por objeto del gasto                                                         Nacional I n d i c e   G e n e r a l] 18 obs, last 01/11/2026 = 148.176000000000
-  OK SIE SF43718 [Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)] 389 obs, last 15/12/2026 = 19.8737
-  OK SIE SF61745 [Tasa objetivo] 563 obs, last 16/12/2026 = 6.2500
-  OK SIE SP74665 [Inflación No subyacente (nueva definición) Anual] 18 obs, last 01/11/2026 = 4.6500
-== US valuation
-  FAIL multpl (default UA): ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /s-p-500-pe-ratio/table/by-month (Caused by NewConnectionError("HTTPSConnection(host='www.multpl.com', port=443): F
-  FAIL multpl (browser UA): ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /s-p-500-pe-ratio/table/by-month (Caused by NewConnectionError("HTTPSConnection(host='www.multpl.com', port=443): F
-  S&P DJI eps xlsx: HTTP 403, 2011 bytes, type text/html
-  worldperatio US: HTTP 200, 947026 bytes, type text/html; charset=UTF-8
-    P/E matches: ['8.55', '3.90', '1.77', '7.16']
-  worldperatio S&P 500: HTTP 200, 859202 bytes, type text/html; charset=UTF-8
-    P/E matches: ['10.09', '4.43', '2.42', '7.23']
+    <!DOCTYPE html>
+    <html lang="en" class="no-js">
+        <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="format-detection" content="telephone=no">
+        <title>Error</title>
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/layout.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/print.css" media="print">
+        <script>
+    // akam-sw.js install script version 1.3.6
+    "serviceWorker"in navigator&&"find"in[]&&function(){var e=new Promise(function(e){"complete"===document.readyState||!1?e():(window.addEventListener("load",function(){e()}),setTimeout(function(){"complete"!==document.readyState&&e()},1e4))}),n=window.akamServiceWorkerInvoked,r="1.3.6";if(n)aka3pmLog("akam-setup already invoked");else{window.akamServiceWorkerInvoked=!0,window.aka3pmLog=function(){window.akamServiceWorkerDebug&&console.log.apply(console,arguments)};function o(e){(window.BOOMR_mq=window.BOOM
+== SIE core yoy check (core index Nov 2025 vs Nov 2026)
+  headline yoy last: ['2026-09', '2026-10', '2026-11'] [3.45, 3.75, 3.88]
+  core yoy 2026-09: 3.749
+  core yoy 2026-10: 3.801
+  core yoy 2026-11: 3.648
+== worldperatio US history (detailPE_data)
+  OK 108 months 2018-01..2026-12; samples 2018-01=18.5909, 2018-07=16.4081, 2019-01=15.3602, 2019-07=17.372, 2020-01=18.5545, 2020-07=22.8513, 2021-01=23.1109, 2021-07=22.0829, 2022-01=22.1328, 2022-07=16.1189, 2023-01=16.9867, 2023-07=21.6483, 2024-01=22.4336, 2024-07=25.2875, 2025-01=26.0555, 2025-07=25.6421, 2026-01=26.9652, 2026-07=26.3128, 2026-12=22.9663
