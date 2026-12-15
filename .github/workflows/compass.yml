@@ -24,6 +24,8 @@ jobs:
       - name: Install
         run: pip install --quiet requests pandas lxml yfinance numpy
       - name: Fetch compass feed
+        env:
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}   # Mexico CPI, core and policy rate (Banxico SIE)
         run: python compass/fetch_compass.py
       - name: Dry run (feed applied to the frozen inputs, no manual entries)
         continue-on-error: true

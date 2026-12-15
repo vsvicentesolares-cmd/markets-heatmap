@@ -79,6 +79,7 @@ class Store:
             for line in open(os.path.join(workdir, 'raw', f'cds_{c.lower()}.txt')):
                 p = line.split()
                 if len(p) >= 4: self.cds.setdefault(c, {})[f'{p[2]}-{mon[p[0]]:02d}'] = float(p[3])
+                elif len(p) == 2 and p[0][:4].isdigit(): self.cds.setdefault(c, {})[p[0]] = float(p[1])   # "YYYY-MM value" (cds_mx.txt)
         self.log = []
 
     # --- access -------------------------------------------------------------------------------
@@ -233,6 +234,12 @@ def cmd_prep(a):
     print('FEED SERIES (key, mode, periods changed, last period):')
     for k, mo, n, last in stats: print(f'  {k:28s} {mo:7s} {n:4d}  {last}')
     if st.log: print('APPLY LOG:'); [print('  ' + l) for l in st.log]
+    ex = feed.get('extra', [])
+    if ex:   # Phase 1 candidate signals and Outlook series: not used by the build yet, listed for information
+        by = {}
+        for e in ex: by.setdefault(e['country'], []).append(f"{e['key'].split('.', 1)[1]}@{e['last']}")
+        print(f'EXTRA SERIES (not used by the build yet): {len(ex)}')
+        for c in sorted(by): print(f'  {c}: ' + ', '.join(by[c]))
     print('MANUAL TODO (fill in manual.json "series", with the source in "src"):')
     t = todo(st, end); [print('  ' + l) for l in t] or print('  (nothing missing)')
 
