@@ -4,7 +4,7 @@ name: research-cycle
 on:
   push:
     branches: [cycle-research]
-    paths: [compass/research/fetch_us.py, .github/workflows/research-cycle.yml]
+    paths: [compass/research/fetch_intl.py, .github/workflows/research-cycle.yml]
 
 permissions:
   contents: write
@@ -18,13 +18,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet requests pandas
+      - run: pip install --quiet requests pandas yfinance
       - name: Fetch
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python compass/research/fetch_us.py
+        run: python compass/research/fetch_intl.py
       - name: Commit data to the branch
         if: always()
         run: |
           git config user.name "compass-research"; git config user.email "actions@users.noreply.github.com"
-          git add compass/research/*.csv compass/research/fetch_log.txt && git commit -m "research data" && git push || echo "nothing to commit"
+          git add compass/research/*.csv compass/research/*.txt && git commit -m "research data" && git push || echo "nothing to commit"
