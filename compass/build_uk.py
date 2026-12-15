@@ -9,7 +9,7 @@ Approximations:
 - Equity TR: FTSE 100 monthly total return from iShares ISF (dividends reinvested). P/E: worldperatio MSCI country ETF P/E proxy; EPS = index / P/E (raw/pe_inputs.py).
 - Taylor rule: 2 + core + 0.5(core-2) + 0.5 gap."""
 import json, math, sys, os
-sys.path.insert(0,'raw'); import uk_inputs as E; import pe_inputs as P
+sys.path.insert(0,'raw'); import uk_inputs as E; import pe_inputs as P; import cli_inputs as CL
 PE,PEF=P.clean(P.PE_UK)
 END=os.environ.get('COMPASS_END','2026-10'); YE=int(END[:4])+1
 M=[f'{y}-{m:02d}' for y in range(2019,YE) for m in range(1,13) if f'{y}-{m:02d}'<=END]
@@ -49,7 +49,7 @@ for i,m in enumerate(M):
         bond*=price+c/12; bt=bond
     else: bt=None if i>0 else bond
     if i>0 and E.EQ_TR.get(m) is not None: eq*=1+E.EQ_TR[m]/100
-    rows.append(dict(country='UK',month=m,output_gap=gap,
+    rows.append(dict(country='UK',month=m,cli=CL.UK.get(m),output_gap=gap,
         gdp_yoy=round((g/g4-1)*100,2) if g and g4 else None,
         gdp_saar=round(((g/g1)**4-1)*100,2) if g and g1 else None,
         ism=E.PMI.get(m),urate=u,ugap=round(u-nawru,2) if u is not None else None,

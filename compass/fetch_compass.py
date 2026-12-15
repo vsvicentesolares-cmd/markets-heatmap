@@ -113,20 +113,6 @@ def worldperatio(slug):
     return {f'{y}-{int(mo) + 1:02d}': float(v) for y, mo, v in pts if int(y) >= 2018}
 
 
-def multpl(path):
-    html = get(f'https://www.multpl.com/{path}/table/by-month').text
-    df = pd.read_html(io.StringIO(html))[0]
-    out = {}
-    for d, v in zip(df.iloc[:, 0], df.iloc[:, 1]):
-        try: p = pd.to_datetime(d).strftime('%Y-%m')
-        except Exception: continue
-        if p < '2018-01': continue
-        s = str(v); est = ('estimate' in s.lower()) or ('†' in s)
-        n = re.sub(r'[^\d.\-]', '', s.replace('estimate', ''))
-        if n: out[p] = (float(n), est)
-    return out
-
-
 def ameco(var, codes):
     url = 'https://ec.europa.eu/economy_finance/ameco/wq/series'
     years = ','.join(str(y) for y in range(2018, dt.date.today().year + 3))
@@ -152,12 +138,9 @@ def us():
 
 @safe('us_market')
 def us_market():
+    # US P/E and EPS now come from worldperatio (pe_inputs.PE_US, same method as the other countries); multpl has been
+    # unreachable from GitHub runners since early Dec 2026 and is no longer used.
     add('shiller_sp500.csv:SP500', yf_month('^GSPC', 'mean'), 'Yahoo ^GSPC monthly average close', 'fill', 2)
-    pe = multpl('s-p-500-pe-ratio'); eps = multpl('s-p-500-earnings'); dy = multpl('s-p-500-dividend-yield')
-    add('us_sp500_eps_pe.csv:pe_ttm', {p: v for p, (v, e) in pe.items()}, 'multpl S&P 500 P/E by month', 'replace', 2)
-    add('us_sp500_eps_pe.csv:pe_estimate', {p: 1 if e else 0 for p, (v, e) in pe.items()}, 'multpl estimate flag', 'replace', 0)
-    add('us_sp500_eps_pe.csv:eps_ttm', {p: v for p, (v, e) in eps.items() if not e}, 'multpl S&P 500 TTM earnings', 'replace', 2)
-    add('us_divyield.csv:dy', {p: v for p, (v, e) in dy.items()}, 'multpl S&P 500 dividend yield', 'replace', 2)
 
 
 @safe('es')
@@ -218,7 +201,7 @@ def ez():
 
 @safe('pe')
 def pe():
-    for key, slug in (('pe_inputs.PE_ES', 'spain'), ('pe_inputs.PE_MX', 'mexico'), ('pe_inputs.PE_UK', 'united-kingdom'),
+    for key, slug in (('pe_inputs.PE_US', 'united-states'), ('pe_inputs.PE_ES', 'spain'), ('pe_inputs.PE_MX', 'mexico'), ('pe_inputs.PE_UK', 'united-kingdom'),
                       ('ez_inputs.PE_DE', 'germany'), ('ez_inputs.PE_FR', 'france'), ('ez_inputs.PE_NL', 'netherlands'), ('ez_inputs.PE_IT', 'italy')):
         try: add(key, worldperatio(slug), f'worldperatio.com/area/{slug} ETF P/E')
         except Exception as e: log(f'worldperatio {slug}: {e!r}'[:200])
@@ -349,8 +332,10 @@ def x_cli():
                                   ('CCICP', 'OECD consumer confidence (100 = long-term average)', 'EA20' if c == 'EZ' else a)):
             g = df[(df['REF_AREA'] == area) & (df['MEASURE'] == meas)]
             note = ' (Four big European economies)' if c == 'EZ' and meas == 'LI' else ''
-            extra(f'{c}.{meas.lower()}', dict(zip(g['TIME_PERIOD'].astype(str).str[:7], g['OBS_VALUE'])),
-                  'signal' if meas == 'LI' else 'outlook', c, label + note, 'index', 'M', f'OECD DF_CLI {area} {meas}')
+            d = dict(zip(g['TIME_PERIOD'].astype(str).str[:7], g['OBS_VALUE']))
+            extra(f'{c}.{meas.lower()}', d, 'signal' if meas == 'LI' else 'outlook', c, label + note, 'index', 'M', f'OECD DF_CLI {area} {meas}')
+            if meas == 'LI':   # compass signal 14 since Dec 2026
+                add(f'cli_inputs.{c}', {k: v for k, v in d.items() if k < CUR}, f'OECD DF_CLI {area} LI (amplitude adjusted)', 'replace', 3)
 
 
 @safe('x_spreads')
@@ -497,17 +482,10 @@ def x_sectors():
     except Exception as e: log(f'OECD QNA output MEX: {e!r}'[:200])
 
 
-@safe('x_valuation')
-def x_valuation():
-    # multpl (S&P 500 P/E) is unreachable from GitHub runners since early Dec 2026: keep the same-method
-    # worldperatio US ETF P/E alongside, for the Phase 2 decision on replacing the US P/E source.
-    extra('US.pe_worldperatio', worldperatio('united-states'), 'signal', 'US', 'US equity P/E (worldperatio ETF method, same as ES/UK/MX/EZ)', 'x', 'M', 'worldperatio.com/area/united-states', 2)
-
-
 if __name__ == '__main__':
     OUT['timing'] = {}
     steps = dict(us=us, us_market=us_market, es=es, mx=mx, uk=uk, ez=ez, pe=pe, ameco=amc, mx_banxico=mx_banxico, x_cli=x_cli,
-                 x_spreads=x_spreads, x_credit=x_credit, x_fiscal=x_fiscal, x_demand=x_demand, x_sectors=x_sectors, x_valuation=x_valuation)
+                 x_spreads=x_spreads, x_credit=x_credit, x_fiscal=x_fiscal, x_demand=x_demand, x_sectors=x_sectors)
     for name, fn in steps.items():
         t0 = time.time(); fn(); OUT['timing'][name] = round(time.time() - t0)   # seconds per block, to spot slow sources
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'feed.json')

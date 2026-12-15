@@ -9,7 +9,7 @@ Approximations:
 - P/E: harmonic weighted average of worldperatio MSCI country ETF P/Es (FR, DE, NL, ES, IT, approximate MSCI EMU weights); EPS = Euro Stoxx 50 / P/E.
 - Taylor rule: 2 + core + 0.5(core-2) + 0.5 gap. Policy rate: ECB deposit facility rate (monthly average)."""
 import json, math, sys, os
-sys.path.insert(0,'raw'); import ez_inputs as Z; import es_inputs as E; import pe_inputs as P
+sys.path.insert(0,'raw'); import ez_inputs as Z; import es_inputs as E; import pe_inputs as P; import cli_inputs as CL
 END=os.environ.get('COMPASS_END','2026-10'); YE=int(END[:4])+1
 M=[f'{y}-{m:02d}' for y in range(2019,YE) for m in range(1,13) if f'{y}-{m:02d}'<=END]
 def prevm(m,n):
@@ -53,7 +53,7 @@ for i,m in enumerate(M):
     else: bt=None if i>0 else bond
     pm=prevm(m,1)
     if Z.SX5E.get(m) and Z.SX5E.get(pm): eq*=Z.SX5E[m]/Z.SX5E[pm]+Z.DIVY/1200
-    rows.append(dict(country='EZ',month=m,output_gap=gap,
+    rows.append(dict(country='EZ',month=m,cli=CL.EZ.get(m),output_gap=gap,
         gdp_yoy=round((g/g4-1)*100,2) if g and g4 else None,
         gdp_saar=round(((g/g1)**4-1)*100,2) if g and g1 else None,
         ism=Z.PMI.get(m),urate=u,ugap=round(u-nawru,2) if u is not None else None,

@@ -1,8 +1,12 @@
 """Build the US monthly indicator table for the Economic Cycle Compass.
 Inputs (raw/): FRED (UNRATE, FEDFUNDS, GS10, GS2, CPIAUCSL, PCEPILFE, PALLFNFINDEXM,
-GDPC1, GDPPOT, NROU), ISM PMI (ISM releases, YCharts), multpl (S&P 500 EPS, P/E,
-dividend yield, price), Shiller/datahub S&P 500 monthly average price."""
-import csv, json, math, os
+GDPC1, GDPPOT, NROU), ISM PMI (ISM releases, YCharts), worldperatio US ETF P/E (raw/pe_inputs.py PE_US;
+EPS = S&P 500 monthly average price / P/E, the same method as the other countries; multpl until Dec 2026),
+multpl dividend yield (last reading carried forward), Shiller/datahub S&P 500 monthly average price,
+OECD composite leading indicator (raw/cli_inputs.py)."""
+import csv, json, math, os, sys
+sys.path.insert(0,'raw'); import pe_inputs as P, cli_inputs as CL
+PE,PEF=P.clean(P.PE_US)
 def rd(p):
     with open('raw/'+p) as f: return list(csv.DictReader(f))
 def num(x):
@@ -14,7 +18,6 @@ rates={r['date']:r for r in rd('us_rates.csv')}
 px={r['date']:r for r in rd('us_prices.csv')}
 ism={r['date']:num(r['ISM_PMI']) for r in rd('us_ism.csv')}
 q={r['date']:r for r in rd('us_gdp_q.csv')}
-ep={r['date']:r for r in rd('us_sp500_eps_pe.csv')}
 dy={}
 for r in rd('us_divyield.csv'): dy[r['date']]=num(r['dy'])
 spx={r['Date'][:7]:num(r['SP500']) for r in rd('shiller_sp500.csv')}
@@ -28,7 +31,7 @@ def prevm(m,n):
 def yoy(d,m,f):
     a=num(d.get(m,{}).get(f)); b=num(d.get(prevm(m,12),{}).get(f))
     return round((a/b-1)*100,2) if a and b else None
-rows=[];bond=100.0;eq=100.0;base_cmd=None
+rows=[];bond=100.0;eq=100.0;base_cmd=None;last_dy=0.0
 for i,m in enumerate(M):
     qk=qkey(m); qr=q.get(qk,{})
     g=num(qr.get('GDPC1')); p=num(qr.get('GDPPOT')); g4=num(q.get(prevq(qk,4),{}).get('GDPC1'))
@@ -45,11 +48,11 @@ for i,m in enumerate(M):
         c=num(rates[M[i-1]]['GS10'])/100; yy=y10/100; n=20-1/6
         price=sum((c/2)/(1+yy/2)**(k-1/6) for k in range(1,21))+1/(1+yy/2)**n
         bond*=price+c/12
-    eps=num(ep.get(m,{}).get('eps_ttm')); pe=num(ep.get(m,{}).get('pe_ttm')); pe_est=ep.get(m,{}).get('pe_estimate')=='1'
-    if eps is not None: last_eps=eps
-    elif pe is not None: eps=last_eps  # latest reported TTM EPS carried forward; flagged via pe_estimate
+    pe=PE.get(m); pe=round(pe,2) if pe is not None else None; pe_est=m in PEF
+    eps=round(spx[m]/pe,2) if pe and spx.get(m) else None
+    if dy.get(m) is not None: last_dy=dy[m]
     if i>0 and spx.get(m) and spx.get(M[i-1]):
-        eq*=spx[m]/spx[M[i-1]]+(dy.get(M[i-1]) or 0)/1200
+        eq*=spx[m]/spx[M[i-1]]+(dy.get(M[i-1]) if dy.get(M[i-1]) is not None else last_dy)/1200   # yield carried when the source stops
     cm=num(px.get(m,{}).get('PALLFNFINDEXM'))
     if m=='2020-01': base_cmd=cm
     rows.append(dict(country='US',month=m,
@@ -57,7 +60,7 @@ for i,m in enumerate(M):
         ugap=round(u-nrou,2) if u is not None and nrou is not None else None,
         cpi_yoy=cpi,core_pce_yoy=pce,policy_rate=ff,taylor=taylor,y10=y10,y2=y2,
         slope_bp=round((y10-y2)*100) if y10 is not None and y2 is not None else None,
-        eps_ttm=eps,pe_ttm=pe,pe_estimate=pe_est,
+        eps_ttm=eps,pe_ttm=pe,pe_estimate=pe_est,cli=CL.US.get(m),
         bond_tr=None,equity_tr=None,commodity_idx=None,_bond=bond,_eq=eq,_cm=cm))
 # rebase indices to 100 at 2020-01
 b0=dict([r for r in rows if r['month']=='2020-01'][0])
@@ -70,7 +73,7 @@ for r in rows:
     if r['month']>END or not spx.get(r['month']): r['equity_tr']=None
 code=open(__file__).read()
 meta=[{"label":"build_us.py","value":code,"type":"code","lang":"python"},
-      {"label":"Inputs","value":"FRED: UNRATE, FEDFUNDS, GS10, GS2, CPIAUCSL, PCEPILFE, PALLFNFINDEXM, GDPC1, GDPPOT, NROU. ISM Manufacturing PMI (ISM releases; YCharts from Sep 2022). multpl.com: S&P 500 trailing EPS, P/E, dividend yield, monthly average price. datahub/Shiller S&P 500 monthly average price."},
+      {"label":"Inputs","value":"FRED: UNRATE, FEDFUNDS, GS10, GS2, CPIAUCSL, PCEPILFE, PALLFNFINDEXM, GDPC1, GDPPOT, NROU. ISM Manufacturing PMI (ISM releases; YCharts from Sep 2022). worldperatio.com US ETF P/E (EPS = S&P 500 / P/E). multpl.com dividend yield. datahub/Shiller and Yahoo S&P 500 monthly average price. OECD composite leading indicator."},
       {"label":"Built","value":__import__("datetime").date.today().isoformat()}]
 json.dump({"rows":rows,"meta":meta},open('compass_monthly.json','w'),separators=(',',':'))
 print(len(rows)); 

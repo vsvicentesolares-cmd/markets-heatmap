@@ -11,7 +11,7 @@ function phaseEngine(monthly) {
     // carry quarterly / lagging series forward up to 3 months so the latest month still has a reading
     const carry = (f, max = 3) => { let last = null, age = 99; return rows.map((r) => { const v = n(r[f]); if (v !== null) { last = v; age = 0; return { v, carried: false }; } age++; return age <= max && last !== null ? { v: last, carried: true } : { v: null, carried: false }; }); };
     const F = {};
-    for (const f of ['output_gap', 'gdp_yoy', 'ism', 'urate', 'ugap', 'cpi_yoy', 'core_pce_yoy', 'policy_rate', 'taylor', 'slope_bp', 'eps_ttm', 'pe_ttm', 'equity_tr', 'bond_tr', 'commodity_idx']) F[f] = carry(f);
+    for (const f of ['output_gap', 'gdp_yoy', 'ism', 'urate', 'ugap', 'cpi_yoy', 'core_pce_yoy', 'policy_rate', 'taylor', 'slope_bp', 'eps_ttm', 'pe_ttm', 'equity_tr', 'bond_tr', 'commodity_idx', 'cli']) F[f] = carry(f);
     const v = (f, i) => (i >= 0 && F[f][i] ? F[f][i].v : null);
     const lastReal = (f, i) => { while (i >= 0 && F[f][i] && F[f][i].carried) i--; return i; };
     const ch = (f, i, k) => { const j = lastReal(f, i); const a = v(f, j), b = v(f, j - k); return a !== null && b !== null ? a - b : null; };
@@ -50,6 +50,8 @@ function phaseEngine(monthly) {
       { const x = pct('bond_tr', i, 6), eq = pct('equity_tr', i, 6), cm = pct('commodity_idx', i, 6); if (x !== null) vote.bonds = x > 2 ? (eq !== null && eq < 0 ? 'IV' : 'I') : x < -2 ? (cm !== null && cm > 0 ? 'III' : 'II') : 'II'; }
       // 13 Commodities: 6-month change
       { const x = pct('commodity_idx', i, 6); if (x !== null) vote.commodities = x > 10 ? 'III' : x > 0 ? 'II' : x > -10 ? 'I' : 'IV'; }
+      // 14 OECD composite leading indicator: above/below 100 (trend) and 3-month direction (added Dec 2026)
+      { const x = v('cli', i), d = ch('cli', i, 3); if (x !== null && d !== null) vote.cli = x >= 100 ? (d >= 0 ? 'II' : 'III') : d >= 0 ? 'I' : 'IV'; }
       const clock = level !== null && mom !== null ? quad(level, mom) : null;
       const tally = { I: 0, II: 0, III: 0, IV: 0 };
       Object.values(vote).forEach((p) => { if (p) tally[p] += 1; });

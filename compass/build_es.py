@@ -10,7 +10,7 @@ Approximations:
 - Taylor rule: 2 + core + 0.5(core-2) + 0.5 gap (Spain-specific counterfactual; policy is the ECB's).
 - Commodities: same IMF all-commodities index as the US rows."""
 import json, math, sys, os
-sys.path.insert(0,'raw'); import es_inputs as E; import pe_inputs as P
+sys.path.insert(0,'raw'); import es_inputs as E; import pe_inputs as P; import cli_inputs as CL
 PE,PEF=P.clean(P.PE_ES)
 END=os.environ.get('COMPASS_END','2026-10'); YE=int(END[:4])+1
 M=[f'{y}-{m:02d}' for y in range(2019,YE) for m in range(1,13) if f'{y}-{m:02d}'<=END]
@@ -52,7 +52,7 @@ for i,m in enumerate(M):
     pm=prevm(m,1)
     if E.IBEX.get(m) and E.IBEX.get(pm):
         eq*=E.IBEX[m]/E.IBEX[pm]+E.DIVY.get(max(2019,int(pm[:4])),E.DIVY[max(E.DIVY)])/1200
-    rows.append(dict(country='ES',month=m,output_gap=gap,
+    rows.append(dict(country='ES',month=m,cli=CL.ES.get(m),output_gap=gap,
         gdp_yoy=round((g/g4-1)*100,2) if g and g4 else None,
         gdp_saar=round(((g/g1)**4-1)*100,2) if g and g1 else None,
         ism=E.PMI.get(m),urate=u,ugap=round(u-nawru,2) if u is not None else None,

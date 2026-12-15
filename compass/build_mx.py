@@ -11,7 +11,7 @@ Approximations:
 - Taylor rule: 2.5 neutral real rate + core + 0.5(core-3) + 0.5 gap (Banxico targets 3%)."""
 import json, math, sys, os
 import numpy as np
-sys.path.insert(0,'raw'); import mx_inputs as X; import pe_inputs as P
+sys.path.insert(0,'raw'); import mx_inputs as X; import pe_inputs as P; import cli_inputs as CL
 PE,PEF=P.clean(P.PE_MX)
 END=os.environ.get('COMPASS_END','2026-10'); YE=int(END[:4])+1
 M=[f'{y}-{m:02d}' for y in range(2019,YE) for m in range(1,13) if f'{y}-{m:02d}'<=END]
@@ -44,7 +44,7 @@ for i,m in enumerate(M):
     else: bt=None if i>0 else bond
     pm=prevm(m,1)
     if X.IPC.get(m) and X.IPC.get(pm): eq*=X.IPC[m]/X.IPC[pm]+X.DIVY/1200
-    rows.append(dict(country='MX',month=m,output_gap=gap,
+    rows.append(dict(country='MX',month=m,cli=CL.MX.get(m),output_gap=gap,
         gdp_yoy=round((g/g4-1)*100,2) if g and g4 else None,
         gdp_saar=round(((g/g1)**4-1)*100,2) if g and g1 else None,
         ism=X.PMI.get(m),urate=round(u,2) if u is not None else None,

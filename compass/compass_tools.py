@@ -12,14 +12,14 @@ Layers, applied in this order:
   3. manual.json     {"series": {key: {period: value}}, "src": {key: text}, "override": [keys]}
                      kept in the artifact's database (inputs/manual); fills gaps only, unless the key is in "override"
                      (CDS keys always overwrite, so a month-to-date close can be replaced by the month-end close)
-Keys: "<module>.<VAR>" for raw/*_inputs.py dicts (es_inputs, mx_inputs, uk_inputs, ez_inputs, pe_inputs),
+Keys: "<module>.<VAR>" for raw/*_inputs.py dicts (es_inputs, mx_inputs, uk_inputs, ez_inputs, pe_inputs, cli_inputs),
       "<file>.csv:<column>" for the US csv inputs, "cds.<US|ES|UK|MX>" for CDS month-end closes.
 Periods are YYYY-MM (quarters by their first month, e.g. 2026-07 for Q3); AMECO dicts are keyed by year (YYYY).
 """
 import argparse, datetime as dt, importlib, json, math, os, runpy, shutil, subprocess, sys, csv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODS = ['es_inputs', 'mx_inputs', 'uk_inputs', 'ez_inputs', 'pe_inputs']
+MODS = ['es_inputs', 'mx_inputs', 'uk_inputs', 'ez_inputs', 'pe_inputs', 'cli_inputs']
 CSV_FLAGS = {'pe_estimate', 'estimate'}
 # what the scheduled run fills by hand, with where to look
 MANUAL = [
@@ -29,9 +29,9 @@ MANUAL = [
     ('uk_inputs.PMI', 'm', 'S&P Global UK manufacturing PMI, final'),
     ('ez_inputs.PMI', 'm', 'HCOB/S&P Global Eurozone manufacturing PMI, final'),
     ('es_inputs.CPI', 'm', 'INE IPC general annual rate (%), e.g. RateInflation Spain table; flash allowed, replace with final'),
-    ('mx_inputs.CPI', 'm', 'INEGI INPC annual rate (%), RateInflation Mexico table'),
-    ('mx_inputs.CORE', 'm', 'INEGI subyacente annual rate (%), INEGI INPC boletin'),
-    ('mx_inputs.POLICY', 'm', 'Banxico target rate at month end (%)'),
+    ('mx_inputs.CPI', 'm', 'INEGI INPC annual rate (%), RateInflation Mexico table (normally filled by the feed from Banxico SIE)'),
+    ('mx_inputs.CORE', 'm', 'INEGI subyacente annual rate (%), INEGI INPC boletin (normally filled by the feed)'),
+    ('mx_inputs.POLICY', 'm', 'Banxico target rate at month end (%) (normally filled by the feed)'),
     ('uk_inputs.CPI', 'm', 'OECD UK CPI all items annual rate (CPIH basis), OECD Data Explorer DF_PRICES_ALL'),
     ('uk_inputs.CORE', 'm', 'OECD UK CPI excl. food and energy annual rate (CPIH basis)'),
     ('ez_inputs.CPI', 'm', 'Euro area HICP annual rate (Eurostat flash if the feed lacks it)'),
