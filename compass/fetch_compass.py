@@ -447,6 +447,14 @@ def x_sectors():
     """Where growth comes from: output by sector."""
     try: extra('US.ip', yoy(fred('INDPRO', '2017-01-01')), 'outlook', 'US', 'Industrial production, y/y', '%', 'M', 'FRED INDPRO, 12-month change')
     except Exception as e: log(f'FRED INDPRO: {e!r}'[:200])
+    # US by sector: payroll employment (BLS CES), monthly; the US has no free monthly output-by-industry series
+    for sid, k, lab in (('USMINE', 'mining', 'Mining and logging'), ('USCONS', 'construction', 'Construction'), ('MANEMP', 'manufacturing', 'Manufacturing'),
+                        ('USTPU', 'trade', 'Trade, transport and utilities'), ('USINFO', 'information', 'Information'), ('USFIRE', 'finance', 'Financial activities'),
+                        ('USPBS', 'business', 'Professional and business services'), ('USEHS', 'health', 'Education and health'),
+                        ('USLAH', 'leisure', 'Leisure and hospitality'), ('USSERV', 'other', 'Other services'), ('USGOVT', 'government', 'Government'),
+                        ('PAYEMS', 'total', 'All nonfarm payrolls')):
+        try: extra(f'US.emp_{k}', yoy(fred(sid, '2017-01-01')), 'outlook', 'US', f'Payroll employment: {lab}, y/y', '%', 'M', f'FRED {sid} (BLS CES), 12-month change')
+        except Exception as e: log(f'FRED {sid}: {e!r}'[:200])
     for cd, k, lab in (('ecy2', 'gva', 'Total GVA'), ('ecy3', 'agriculture', 'Agriculture'), ('ecy4', 'production', 'Production (industry, energy, water)'),
                        ('ecy6', 'manufacturing', 'Manufacturing'), ('ecy9', 'construction', 'Construction'), ('ecyc', 'services', 'Services')):
         try: extra(f'UK.out_{k}', yoy(ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/mgdp', 'months')), 'outlook', 'UK',
