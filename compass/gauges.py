@@ -1,4 +1,4 @@
-"""Forward gauges for the Economic Cycle Compass (Dec 2026). Runs in GitHub Actions after fetch_compass.py and writes
+"""Forward gauges for the Economic Cycle Compass (Dec 2026): US, euro area (also shown for Spain), UK, Mexico. Runs in GitHub Actions after fetch_compass.py and writes
 compass/gauges.json. Method and choice of models from the research on branch cycle-research (compass/research/cycle_model.py):
 
 - Slowdown gauge: P(activity falls against trend over the next 6 months). Label: the GDP gap to a two-sided HP trend
@@ -147,6 +147,14 @@ def build():
                        slow_model='OECD leading indicator (level and 3-month change)', rec_model='Yield curve: 10Y gilt minus 3M interbank rate (Bank Rate after Feb 2026), level and 6-month change',
                        rec_def='two or more quarters of falling real GDP (ONS)')
     except Exception as e: LOG.append(f'UK: {e!r}'[:200])
+    # Mexico
+    try:
+        gdp = fred('NGDPRSAXDCMXQ'); gdp = gdp[gdp.index.month.isin([1, 4, 7, 10])]
+        E['MX'] = dict(gdp=gdp, rec=None, slow=clif('MEX'), recX=clif('MEX'), start='2005-01-01',
+                       slow_model='OECD leading indicator for Mexico (level and 3-month change)',
+                       rec_model='OECD leading indicator (the US yield curve did not anticipate Mexican recessions in the 2005-2026 test)',
+                       rec_def='two or more quarters of falling real GDP (INEGI via FRED)')
+    except Exception as e: LOG.append(f'MX: {e!r}'[:200])
     OUT = {'generated': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'method': __doc__, 'economies': {}, 'log': LOG}
     for cc, e in E.items():
         try:
