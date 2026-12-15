@@ -1,58 +1,189 @@
-probe round 2 2026-12-15 19:36 UTC
-== ONS monthly GDP sector codes
-  OK ONS ECY7 [Electricity, gas, steam and air conditioning supply(Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 105.9
-  OK ONS ECY8 [Water supply; Sewerage,waste management & remediation activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 97.7
-  OK ONS ECY9 [Construction (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 100.6
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecya/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyb/mgdp: HTTP 404
-  OK ONS ECYC [Service Industries - Total (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 103.7
-  OK ONS ECYD [Wholesale & retail trade; Repair of motor vehicles/cycles (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 102.4
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecye/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyf/mgdp: HTTP 404
-  OK ONS ECYG [Transportation and Storage (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 106.1
-  OK ONS ECYH [Accommodation and food service activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 100.5
-  OK ONS ECYI [Information and communication (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 111.1
-  OK ONS ECYJ [Financial and insurance activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 101.8
-  OK ONS ECYK [Real estate activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 101.4
-  OK ONS ECYL [Professional, scientific and technical activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 106.8
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecym/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyn/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecyo/mgdp: HTTP 404
-  OK ONS ECYP [Administrative and Support Service Activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 103.4
-  OK ONS ECYQ [Public admin and defence; Compulsory social security (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 104.5
-  OK ONS ECYR [Education (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 98.9
-  OK ONS ECYS [Human health and social work activities (Index 1dp) :CVM SA] months: 358 obs, last 2026 OCT = 105.2
-  OK ONS ECYT [Arts, Entertainment and Recreation (Index 1dp) :CVM SA ] months: 358 obs, last 2026 OCT = 106.5
-  OK ONS ECYZ [Production Industries - Total (period on period growth) :CVM SA] months: 357 obs, last 2026 OCT = 0.3
-  OK ONS ECZ2 [Mining and Quarrying (period on period growth) :CVM SA] months: 357 obs, last 2026 OCT = 0.7
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz3/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz4/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz5/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz6/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz7/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz8/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/ecz9/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/s2ku/mgdp: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/l2nc/mgdp: HTTP 404
-== ONS expenditure components in other datasets
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/pn2: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/ukea: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/qna: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/abjr/cxnv: HTTP 404
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/npqx/pn2: HTTP 404
-  OK ONS NPQX [Total Gross Fixed Capital Formation CP NSA £m] quarters: 286 obs, last 2026 Q2 = 141771
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/npqx/qna: HTTP 404
-  OK ONS NPQX [Total Gross Fixed Capital Formation CP NSA £m] quarters: 287 obs, last 2026 Q3 = 148710
-  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 287 obs, last 2026 Q3 = 310
-  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 286 obs, last 2026 Q2 = -4103
-  OK ONS CAFU [Changes in inventories including alignment adjustment - CVM NAYear SA £m] quarters: 286 obs, last 2026 Q2 = -4103
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/cafu/cxnv: HTTP 404
-  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 287 obs, last 2026 Q3 = 157177
-  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 286 obs, last 2026 Q2 = 156217
-  OK ONS NMRY [General Government: Final consumption expenditure: P3: CVM SA £m] quarters: 286 obs, last 2026 Q2 = 156217
-  FAIL ONS economy/grossdomesticproductgdp/timeseries/nmry/cxnv: HTTP 404
-== BoE growth codes
-  BoE HTTP 200; first 1200 chars:
+probe round 3 2026-12-15 19:38 UTC
+== OECD dataflows (national accounts, quarterly)
+  OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_SSCPTOECD,2.0 | Social security contributions and payroll taxes paid by government in OECD member countries
+  OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_AV,1.0 | Personal income tax (PIT) and social security contributions (SSC) - average rates on gross wage earnings
+  OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_AVMR,1.0 | Personal income tax (PIT) and social security contributions (SSC) - average and marginal rates on gross wage and earnings
+  OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_AV_COMB,1.0 | Personal income tax (PIT) and social security contributions (SSC) - average combined rates
+  OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_MR,1.0 | Personal income tax (PIT) and social security contributions (SSC) - marginal rates on gross wage earnings
+  OECD.CTP.TPS,DSD_TAX_SSC@DF_SSC_EMPLOYEE,1.0 | Social security contributions (SSC) - employee rates
+  OECD.CTP.TPS,DSD_TAX_SSC@DF_SSC_EMPLOYER,1.0 | Social security contributions (SSC) - employer rates
+  OECD.CTP.TPS,DSD_TAX_SSC@DF_SSC_SELF,1.0 | Social security contributions (SSC) - self-employed rates
+  OECD.DAF.CM,DSD_FP@DF_BC,1.0 | Benefit payments and contributions to asset-backed pensions
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1 | Quarterly National Accounts (for 'Developer API')
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_BY_ACTIVITY_COE,1.1 | Quarterly compensation of employees by economic activity
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_BY_ACTIVITY_EMPDC,1.1 | Quarterly employment by economic activity, domestic concept
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_BY_ACTIVITY_OUTPUT,1.1 | Quarterly GDP and components - output approach
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CAPITA,1.1 | Quarterly GDP per capita
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB,1.1 | Quarterly GDP and components  - expenditure approach, real growth rates and contributions to real growth
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_DURABILITY,1.1 | Quarterly household final consumption expenditure of durable goods and other goods and services
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GFCF_ASSET,1.1 | Quarterly GFCF by asset
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GFCF_SECTOR,1.1 | Quarterly GFCF by institutional sector
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20,1.1 | Quarterly real GDP growth - G20 countries
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1 | Quarterly real GDP growth - OECD countries
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_INDICES,1.1 | Quarterly GDP and components - expenditure approach -  volume and price indices
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_NATIO_CURR,1.1 | Quarterly GDP and components - expenditure approach, national currency
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_USD,1.1 | Quarterly GDP and components - expenditure approach, US Dollars
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_INCOME,1.1 | Quarterly GDP and components - income approach
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_INC_SAV,1.1 | Quarterly disposable income, saving and net lending/net borrowing
+  OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_POP_EMPNC,1.1 | Quarterly population and employment, national concept
+  OECD.SDD.NAD,DSD_NASEC10@DF_TABLE10,1.1 | Annual government taxes and social contributions receipts
+  OECD.SDD.NAD,DSD_NASEC10_IDC@DF_TABLE10_IDC,1.0 | Annual taxes and social contributions receipts IDC
+  OECD.SDD.TPS,DSD_PRICES@DF_PRICES_CONTRIB,1.0 | Contribution to year-on-year inflation by COICOP 1999 by country
+  OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB,1.0 | Contribution to year-on-year inflation by COICOP 2018 by country
+  OECD.TAD.ARP,DSD_AGR_POLIND@BP_CGE,1.3 | Contribution of Budgetary Payments to change in Producer Support Estimate by country, 2024 to 2025
+  OECD.TAD.ARP,DSD_AGR_POLIND@DF_BOR_PRI,1.3 | Contribution to change in Border Price by country, 2024 to 2025
+  OECD.TAD.ARP,DSD_AGR_POLIND@DF_PSE_CGE,1.3 | Contribution to change in Producer Support Estimate by country, 2024 to 2025
+  OK OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,: 2581 rows; cols ['STRUCTURE', 'STRUCTURE_ID', 'STRUCTURE_NAME', 'ACTION', 'FREQ', 'ADJUSTMENT', 'REF_AREA', 'SECTOR', 'COUNTERPART_SECTOR', 'TRANSACTION', 'INSTR_ASSET', 'ACTIVITY', 'EXPENDITURE', 'UNIT_MEASURE', 'PRICE_BASE', 'TRANSFORMATION', 'TABLE_IDENTIFIER', 'TIME_PERIOD', 'OBS_VALUE', 'REF_YEAR_PRICE', 'BASE_PER', 'CONF_STATUS', 'DECIMALS', 'OBS_STATUS', 'UNIT_MULT', 'CURRENCY']
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.634628753
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 12.587927958
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 2.663177912
+    ('ESP', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.727707324
+    ('ESP', 'S1', 'P51G', '_T', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 18.322492084
+    ('ESP', 'S1', 'P51G', '_T', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 3.936694985
+    ('ESP', 'S1', 'P6', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.271847249
+    ('ESP', 'S1', 'P6', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 17.899777052
+    ('ESP', 'S1', 'P6', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 3.589612193
+    ('ESP', 'S1', 'P7', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.093183371
+    ('ESP', 'S1', 'P7', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 21.129746636
+    ('ESP', 'S1', 'P7', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 3.948624646
+    ('ESP', 'S13', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.860933579
+    ('ESP', 'S13', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 21.995472457
+    ('ESP', 'S13', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 2.495033882
+    ('ESP', 'S1M', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.619269988
+    ('ESP', 'S1M', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 9.326918862
+    ('ESP', 'S1M', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 3.082248398
+    ('GBR', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.744976513
+    ('GBR', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 7.005441591
+    ('GBR', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 1.942205489
+    ('GBR', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.735435969
+    ('GBR', 'S1', 'P51G', '_T', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 15.76498193
+    ('GBR', 'S1', 'P51G', '_T', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 4.14674402
+    ('GBR', 'S1', 'P6', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.590931776
+    ('GBR', 'S1', 'P6', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 1.727344626
+    ('GBR', 'S1', 'P6', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 4.982353231
+    ('GBR', 'S1', 'P7', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.750069844
+    ('GBR', 'S1', 'P7', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 14.006456828
+    ('GBR', 'S1', 'P7', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 4.127710237
+    ('GBR', 'S13', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.614529789
+    ('GBR', 'S13', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 15.532246446
+    ('GBR', 'S13', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 1.553242491
+    ('GBR', 'S1M', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.600911682
+    ('GBR', 'S1M', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 2.978849014
+    ('GBR', 'S1M', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 1.671949891
+    ('MEX', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.87988557
+    ('MEX', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 10.243153894
+    ('MEX', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 3.272473667
+    ('MEX', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q2 = 4.314168192
+    ('MEX', 'S1', 'P51G', '_T', 'L', 'PC', 'GCM', 'Y') 2026-Q2 = 14.570101002
+    ('MEX', 'S1', 'P51G', '_T', 'L', 'PC', 'GY', 'Y') 2026-Q2 = 3.521206761
+    ('MEX', 'S1', 'P6', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q2 = 9.296739935
+    ('MEX', 'S1', 'P6', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q2 = 31.472328118
+    ('MEX', 'S1', 'P6', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q2 = 13.820284312
+    ('MEX', 'S1', 'P7', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q2 = 2.317620029
+    ('MEX', 'S1', 'P7', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q2 = 41.021371011
+    ('MEX', 'S1', 'P7', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q2 = 13.816743918
+    ('MEX', 'S13', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q2 = 0.885082055
+    ('MEX', 'S13', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q2 = 11.128692935
+    ('MEX', 'S13', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q2 = 2.90459802
+    ('MEX', 'S1M', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q2 = 0.865330284
+    ('MEX', 'S1M', 'P3', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q2 = 11.92373342
+    ('MEX', 'S1M', 'P3', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q2 = 2.094547165
+    ('USA', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.053711423
+    ('USA', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 17.534784104
+    ('USA', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 2.290199389
+    ('USA', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 2.705914913
+    ('USA', 'S1', 'P51G', '_T', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 26.170802522
+    ('USA', 'S1', 'P51G', '_T', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 5.854585639
+  OK OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB,: 284 rows; cols ['STRUCTURE', 'STRUCTURE_ID', 'STRUCTURE_NAME', 'ACTION', 'FREQ', 'ADJUSTMENT', 'REF_AREA', 'SECTOR', 'COUNTERPART_SECTOR', 'TRANSACTION', 'INSTR_ASSET', 'ACTIVITY', 'EXPENDITURE', 'UNIT_MEASURE', 'PRICE_BASE', 'TRANSFORMATION', 'TABLE_IDENTIFIER', 'TIME_PERIOD', 'OBS_VALUE', 'REF_YEAR_PRICE', 'BASE_PER', 'CONF_STATUS', 'DECIMALS', 'OBS_STATUS', 'UNIT_MULT', 'CURRENCY']
+    ('GBR', 'S1', 'B11', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.07
+    ('GBR', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.744976513
+    ('GBR', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.735435969
+    ('GBR', 'S1', 'P51G', '_T', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.34
+    ('GBR', 'S1', 'P5M', '_T', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.02
+    ('GBR', 'S1', 'P6', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.590931776
+    ('GBR', 'S1', 'P6', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.49
+    ('GBR', 'S1', 'P7', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.750069844
+    ('GBR', 'S1', 'P7', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.56
+    ('GBR', 'S13', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.614529789
+    ('GBR', 'S13', 'P3', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.13
+    ('GBR', 'S1M', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.600911682
+    ('GBR', 'S1M', 'P3', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.36
+    ('USA', 'S1', 'B11', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.8025
+    ('USA', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.053711423
+    ('USA', 'S1', 'P51G', '_T', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 2.705914913
+    ('USA', 'S1', 'P51G', '_T', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.59
+    ('USA', 'S1', 'P5M', '_T', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.41
+    ('USA', 'S1', 'P6', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = -1.367293673
+    ('USA', 'S1', 'P6', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.1575
+    ('USA', 'S1', 'P7', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 4.486522547
+    ('USA', 'S1', 'P7', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = -0.645
+    ('USA', 'S13', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.261230389
+    ('USA', 'S13', 'P3', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.175
+    ('USA', 'S1M', 'P3', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 1.024314888
+    ('USA', 'S1M', 'P3', '_Z', 'L', 'PD', 'GO1', 'Y') 2026-Q3 = 0.695
+  OK OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,: 60723 rows; cols ['STRUCTURE', 'STRUCTURE_ID', 'STRUCTURE_NAME', 'ACTION', 'FREQ', 'ADJUSTMENT', 'REF_AREA', 'SECTOR', 'COUNTERPART_SECTOR', 'TRANSACTION', 'INSTR_ASSET', 'ACTIVITY', 'EXPENDITURE', 'UNIT_MEASURE', 'PRICE_BASE', 'TRANSFORMATION', 'TABLE_IDENTIFIER', 'TIME_PERIOD', 'OBS_VALUE', 'REF_YEAR_PRICE', 'BASE_PER', 'CONF_STATUS', 'DECIMALS', 'OBS_STATUS', 'UNIT_MULT', 'CURRENCY']
+    ('ESP', 'S1', 'B11', '_Z', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 9921.0
+    ('ESP', 'S1', 'B11', '_Z', 'V', 'XDC', 'N', 'N') 2026-Q3 = 19499.0
+    ('ESP', 'S1', 'B11', '_Z', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 13658.0
+    ('ESP', 'S1', 'B1G', 'A', 'L', 'XDC', 'N', 'N') 2026-Q3 = 8316.0
+    ('ESP', 'S1', 'B1G', 'A', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 10071.0
+    ('ESP', 'S1', 'B1G', 'A', 'V', 'XDC', 'N', 'N') 2026-Q3 = 9269.0
+    ('ESP', 'S1', 'B1G', 'A', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 12498.0
+    ('ESP', 'S1', 'B1G', 'BTE', 'L', 'XDC', 'N', 'N') 2026-Q3 = 45394.0
+    ('ESP', 'S1', 'B1G', 'BTE', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 47602.0
+    ('ESP', 'S1', 'B1G', 'BTE', 'V', 'XDC', 'N', 'N') 2026-Q3 = 60735.0
+    ('ESP', 'S1', 'B1G', 'BTE', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 63634.0
+    ('ESP', 'S1', 'B1G', 'C', 'L', 'XDC', 'N', 'N') 2026-Q3 = 38188.0
+    ('ESP', 'S1', 'B1G', 'C', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 40331.0
+    ('ESP', 'S1', 'B1G', 'C', 'V', 'XDC', 'N', 'N') 2026-Q3 = 44421.0
+    ('ESP', 'S1', 'B1G', 'C', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 47287.0
+    ('ESP', 'S1', 'B1G', 'F', 'L', 'XDC', 'N', 'N') 2026-Q3 = 17358.0
+    ('ESP', 'S1', 'B1G', 'F', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 18524.0
+    ('ESP', 'S1', 'B1G', 'F', 'V', 'XDC', 'N', 'N') 2026-Q3 = 21894.0
+    ('ESP', 'S1', 'B1G', 'F', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 24090.0
+    ('ESP', 'S1', 'B1G', 'GTI', 'L', 'XDC', 'N', 'N') 2026-Q3 = 81620.0
+    ('ESP', 'S1', 'B1G', 'GTI', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 78075.0
+    ('ESP', 'S1', 'B1G', 'GTI', 'V', 'XDC', 'N', 'N') 2026-Q3 = 104954.0
+    ('ESP', 'S1', 'B1G', 'GTI', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 100012.0
+    ('ESP', 'S1', 'B1G', 'GTU', 'L', 'XDC', 'N', 'N') 2026-Q3 = 257074.5
+    ('ESP', 'S1', 'B1G', 'GTU', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 253584.4
+    ('ESP', 'S1', 'B1G', 'GTU', 'V', 'XDC', 'N', 'N') 2026-Q3 = 308061.0
+    ('ESP', 'S1', 'B1G', 'GTU', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 306104.0
+    ('ESP', 'S1', 'B1G', 'J', 'L', 'XDC', 'N', 'N') 2026-Q3 = 15534.0
+    ('ESP', 'S1', 'B1G', 'J', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 15890.0
+    ('ESP', 'S1', 'B1G', 'J', 'V', 'XDC', 'N', 'N') 2026-Q3 = 17178.0
+    ('ESP', 'S1', 'B1G', 'J', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 17636.0
+    ('ESP', 'S1', 'B1G', 'K', 'L', 'XDC', 'N', 'N') 2026-Q3 = 12284.0
+    ('ESP', 'S1', 'B1G', 'K', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 12602.0
+    ('ESP', 'S1', 'B1G', 'K', 'V', 'XDC', 'N', 'N') 2026-Q3 = 19393.0
+    ('ESP', 'S1', 'B1G', 'K', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 19071.0
+    ('ESP', 'S1', 'B1G', 'L', 'L', 'XDC', 'N', 'N') 2026-Q3 = 37251.0
+    ('ESP', 'S1', 'B1G', 'L', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 38265.0
+    ('ESP', 'S1', 'B1G', 'L', 'V', 'XDC', 'N', 'N') 2026-Q3 = 43714.0
+    ('ESP', 'S1', 'B1G', 'L', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 44443.0
+    ('ESP', 'S1', 'B1G', 'M_N', 'L', 'XDC', 'N', 'N') 2026-Q3 = 36481.0
+    ('ESP', 'S1', 'B1G', 'M_N', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 37277.0
+    ('ESP', 'S1', 'B1G', 'M_N', 'V', 'XDC', 'N', 'N') 2026-Q3 = 39257.0
+    ('ESP', 'S1', 'B1G', 'M_N', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 41047.0
+    ('ESP', 'S1', 'B1G', 'OTQ', 'L', 'XDC', 'N', 'N') 2026-Q3 = 60607.0
+    ('ESP', 'S1', 'B1G', 'OTQ', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 58336.0
+    ('ESP', 'S1', 'B1G', 'OTQ', 'V', 'XDC', 'N', 'N') 2026-Q3 = 68183.0
+    ('ESP', 'S1', 'B1G', 'OTQ', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 68765.0
+    ('ESP', 'S1', 'B1G', 'RTU', 'L', 'XDC', 'N', 'N') 2026-Q3 = 13366.0
+    ('ESP', 'S1', 'B1G', 'RTU', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 13362.0
+    ('ESP', 'S1', 'B1G', 'RTU', 'V', 'XDC', 'N', 'N') 2026-Q3 = 15382.0
+    ('ESP', 'S1', 'B1G', 'RTU', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 15130.0
+    ('ESP', 'S1', 'B1G', '_T', 'L', 'XDC', 'N', 'N') 2026-Q3 = 327650.0
+    ('ESP', 'S1', 'B1G', '_T', 'L', 'XDC', 'N', 'Y') 2026-Q3 = 329587.0
+    ('ESP', 'S1', 'B1G', '_T', 'V', 'XDC', 'N', 'N') 2026-Q3 = 399959.0
+    ('ESP', 'S1', 'B1G', '_T', 'V', 'XDC', 'N', 'Y') 2026-Q3 = 406326.0
+    ('ESP', 'S1', 'B1GQ', '_Z', 'D', 'IX', 'N', 'Y') 2026-Q3 = 124.911422587
+    ('ESP', 'S1', 'B1GQ', '_Z', 'DR', 'IX', 'N', 'Y') 2026-Q3 = 124.911422587
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'G1', 'Y') 2026-Q3 = 0.634628753
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GCM', 'Y') 2026-Q3 = 12.587927958
+    ('ESP', 'S1', 'B1GQ', '_Z', 'L', 'PC', 'GY', 'Y') 2026-Q3 = 2.663177912
+== BoE growth codes (default UA, after pause)
+  HTTP 200
     <!DOCTYPE html>
     <html lang="en" class="no-js">
         <head>
@@ -67,12 +198,8 @@ probe round 2 2026-12-15 19:36 UTC
         <link rel="stylesheet" href="assets/css/style.css">
         <link rel="stylesheet" href="assets/css/print.css" media="print">
         <script>
-    // akam-sw.js install script version 1.3.6
-    "serviceWorker"in navigator&&"find"in[]&&function(){var e=new Promise(function(e){"complete"===document.readyState||!1?e():(window.addEventListener("load",function(){e()}),setTimeout(function(){"complete"!==document.readyState&&e()},1e4))}),n=window.akamServiceWorkerInvoked,r="1.3.6";if(n)aka3pmLog("akam-setup already invoked");else{window.akamServiceWorkerInvoked=!0,window.aka3pmLog=function(){window.akamServiceWorkerDebug&&console.log.apply(console,arguments)};function o(e){(window.BOOMR_mq=window.BOOM
-== SIE core yoy check (core index Nov 2025 vs Nov 2026)
-  headline yoy last: ['2026-09', '2026-10', '2026-11'] [3.45, 3.75, 3.88]
-  core yoy 2026-09: 3.749
-  core yoy 2026-10: 3.801
-  core yoy 2026-11: 3.648
-== worldperatio US history (detailPE_data)
-  OK 108 months 2018-01..2026-12; samples 2018-01=18.5909, 2018-07=16.4081, 2019-01=15.3602, 2019-07=17.372, 2020-01=18.5545, 2020-07=22.8513, 2021-01=23.1109, 2021-07=22.0829, 2022-01=22.1328, 2022-07=16.1189, 2023-01=16.9867, 2023-07=21.6483, 2024-01=22.4336, 2024-07=25.2875, 2025-01=26.0555, 2025-07=25.6421, 2026-01=26.9652, 2026-07=26.3128, 2026-12=22.9663
+            var el = document.getElementsByTagName('html')[0];
+            if(el.classList){el.classList.remove('no-js')}else{el.className = el.className.replace('no-js', '')}
+        </script>
+        <script src="assets/js/jquery-3.7.1.min.js"></script>
+        <sc
