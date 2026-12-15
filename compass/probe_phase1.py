@@ -159,40 +159,32 @@ def valuation():
 
 
 if __name__ == '__main__':
-    import re
-    p(f'probe round 2 {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}')
-    p('== ONS monthly GDP sector codes')
-    for c in '789abcdefghijklmnopqrstz':
-        cd = 'ecy' + c
-        check(cd, lambda cd=cd: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/mgdp'))
-    for cd in ['ecz2', 'ecz3', 'ecz4', 'ecz5', 'ecz6', 'ecz7', 'ecz8', 'ecz9', 's2ku', 'l2nc']:
-        check(cd, lambda cd=cd: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/mgdp'))
-    p('== ONS expenditure components in other datasets')
-    for cd in ['abjr', 'npqx', 'cafu', 'nmry']:
-        for ds in ['pn2', 'ukea', 'qna', 'cxnv']:
-            check(cd + ds, lambda cd=cd, ds=ds: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/{ds}'))
-    p('== BoE growth codes')
-    check('boe', lambda: boe(['LPMBZ2K', 'LPMZO8K', 'LPMVTYI', 'LPMB4TC', 'LPMVWNU', 'LPMVWNZ', 'LPMB62Q', 'LPMVQJW']))
-    p('== SIE core yoy check (core index Nov 2025 vs Nov 2026)')
-    def sie_core():
-        h = {'Bmx-Token': SIE_TOKEN, 'Accept': 'application/json', **UA}
-        r = get('https://www.banxico.org.mx/SieAPIRest/service/v1/series/SP74625,SP30578/datos/2024-11-01/2026-12-31', headers=h, timeout=60)
-        for s in r.json()['bmx']['series']:
-            d = {x['fecha'][6:] + '-' + x['fecha'][3:5]: float(x['dato'].replace(',', '')) for x in s['datos'] if x['dato'] not in ('N/E', '')}
-            ks = sorted(d)
-            if s['idSerie'] == 'SP74625':
-                for k in ks[-3:]:
-                    y0 = str(int(k[:4]) - 1) + k[4:]
-                    if y0 in d: p(f'  core yoy {k}: {round((d[k] / d[y0] - 1) * 100, 3)}')
-            else: p(f'  headline yoy last: {ks[-3:]} {[d[k] for k in ks[-3:]]}')
-    check('sie core', sie_core)
-    p('== worldperatio US history (detailPE_data)')
-    def wpr():
-        html = get('https://worldperatio.com/area/united-states/').text
-        m = re.search(r'detailPE_data\s*=\s*\[(.*?)\];', html, re.S)
-        if not m: p('  no detailPE_data'); return
-        pts = re.findall(r'Date\.UTC\((\d+),\s*(\d+),\s*\d+\)\s*,\s*([\d.]+)\]', m.group(1))
-        d = {f'{y}-{int(mo) + 1:02d}': float(v) for y, mo, v in pts if int(y) >= 2018}
-        ks = sorted(d); p(f'  OK {len(ks)} months {ks[0]}..{ks[-1]}; samples ' + ', '.join(f'{k}={d[k]}' for k in ks if k[5:] in ('01', '07') or k == ks[-1]))
-    check('worldperatio', wpr)
+    p(f'probe round 3 {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}')
+    p('== OECD dataflows (national accounts, quarterly)')
+    def flows():
+        r = get('https://sdmx.oecd.org/public/rest/dataflow/all', {'detail': 'allstubs'}, headers={**UA, 'Accept': 'application/vnd.sdmx.structure+json'}, timeout=120)
+        j = r.json(); fl = j['data']['dataflows']
+        for f in fl:
+            nm = f.get('name') or (f.get('names') or {}).get('en', '')
+            if 'QNA' in f['id'] or 'quarterly national' in nm.lower() or 'contribution' in nm.lower():
+                p(f"  {f['agencyID']},{f['id']},{f['version']} | {nm}")
+    check('flows', flows)
+    def qna(flow):
+        r = get(f'https://sdmx.oecd.org/public/rest/data/{flow}/all', {'startPeriod': '2026-Q1', 'format': 'csvfilewithlabels'}, timeout=120)
+        if r.status_code != 200: p(f'  FAIL {flow}: HTTP {r.status_code} {r.text[:150]}'); return
+        df = pd.read_csv(io.StringIO(r.text)); p(f'  OK {flow}: {len(df)} rows; cols {[c for c in df.columns if c.isupper()]}')
+        sub = df[df['REF_AREA'].isin(['USA', 'GBR', 'ESP', 'MEX', 'EA20'])]
+        cols = [c for c in ['REF_AREA', 'SECTOR', 'TRANSACTION', 'ACTIVITY', 'PRICE_BASE', 'UNIT_MEASURE', 'TRANSFORMATION', 'ADJUSTMENT'] if c in df.columns]
+        for key, g in list(sub.groupby(cols))[:60]:
+            g = g.sort_values('TIME_PERIOD'); p(f'    {key} {g["TIME_PERIOD"].iloc[-1]} = {g["OBS_VALUE"].iloc[-1]}')
+    for flow in ['OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,', 'OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB,',
+                 'OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,']:
+        check(flow, lambda flow=flow: qna(flow))
+    p('== BoE growth codes (default UA, after pause)')
+    time.sleep(10)
+    def boe2():
+        url = ('https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2026'
+               '&Dateto=now&SeriesCodes=LPMBZ2K,LPMZO8K,LPMVWNU,LPMVWNZ,LPMB62Q,LPMVQJW&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N')
+        r = get(url, timeout=60); p(f'  HTTP {r.status_code}'); p('    ' + r.text[:900].replace('\n', '\n    '))
+    check('boe2', boe2)
     open(os.path.join(os.path.dirname(__file__), 'probe_phase1.txt'), 'w').write('\n'.join(OUT) + '\n')
