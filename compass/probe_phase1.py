@@ -159,28 +159,40 @@ def valuation():
 
 
 if __name__ == '__main__':
-    p(f'probe run {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}  FRED key: {bool(FRED_KEY)}  SIE token: {bool(SIE_TOKEN)}')
-    for grp, ids in FRED_IDS.items():
-        p(f'== FRED: {grp}')
-        for sid in ids: check(sid, lambda sid=sid: fred(sid))
-    p('== OECD CLI'); check('oecd', oecd_cli)
-    p('== IMF DataMapper'); check('imf', imf)
-    p('== Eurostat')
-    for g in ('EA20', 'ES'):
-        check(f'namq_10_gdp contributions {g}', lambda g=g: eurostat('namq_10_gdp', [('geo', g), ('unit', 'CON_PPCH_PRE'), ('s_adj', 'SCA'), ('sinceTimePeriod', '2025-Q1')], f'namq_10_gdp CON_PPCH_PRE {g}'))
-        check(f'namq_10_a10 {g}', lambda g=g: eurostat('namq_10_a10', [('geo', g), ('unit', 'CLV_PCH_PRE'), ('s_adj', 'SCA'), ('na_item', 'B1G'), ('sinceTimePeriod', '2025-Q1')], f'namq_10_a10 CLV_PCH_PRE {g}'))
-        check(f'sts_inpr_m {g}', lambda g=g: eurostat('sts_inpr_m', [('geo', g), ('unit', 'I21'), ('s_adj', 'SCA'), ('nace_r2', 'B-D'), ('sinceTimePeriod', '2025-06')], f'sts_inpr_m I21 B-D {g}'))
-        check(f'ei_bsco_m {g}', lambda g=g: eurostat('ei_bssi_m_r2', [('geo', g), ('s_adj', 'SA'), ('sinceTimePeriod', '2025-06')], f'ei_bssi_m_r2 (ESI) {g}'))
-    p('== ECB bank lending')
-    for k in ['BSI/M.U2.Y.U.A20T.A.I.U2.2240.Z01.A', 'BSI/M.U2.Y.U.A20T.A.I.U2.2250.Z01.A',
-              'BSI/M.ES.N.A.A20.A.I.U2.2240.Z01.A', 'BSI/M.ES.N.A.A20.A.I.U2.2250.Z01.A', 'BSI/M.ES.Y.U.A20T.A.I.U2.2240.Z01.A']:
-        check(k, lambda k=k: ecb(k))
-    p('== ONS monthly GDP by sector (mgdp) and expenditure components (qna)')
-    for cd in ['ecy2', 'ecy3', 'ecy4', 'ecy5', 'ecy6', 'ecyx', 'ecyw', 'ecyv', 'ecyu', 'l2kq', 'l2kx', 's2kl', 'l2n8']:
+    import re
+    p(f'probe round 2 {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}')
+    p('== ONS monthly GDP sector codes')
+    for c in '789abcdefghijklmnopqrstz':
+        cd = 'ecy' + c
         check(cd, lambda cd=cd: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/mgdp'))
-    for cd in ['abjr', 'nmry', 'npqx', 'ikbk', 'ikbl', 'abmi', 'ihyq']:
-        check(cd, lambda cd=cd: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/qna'))
-    p('== Bank of England lending'); check('boe', lambda: boe(['LPMVQJU', 'LPMVZRE', 'LPMVZRJ', 'LPMB4B3', 'LPMVWYH', 'LPMBC57', 'LPMB8GE']))
-    p('== Banxico SIE'); check('sie', lambda: sie(['SF61745', 'SP1', 'SP30578', 'SP74665', 'SP74625', 'SP30577', 'SF43718']))
-    p('== US valuation'); valuation()
+    for cd in ['ecz2', 'ecz3', 'ecz4', 'ecz5', 'ecz6', 'ecz7', 'ecz8', 'ecz9', 's2ku', 'l2nc']:
+        check(cd, lambda cd=cd: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/mgdp'))
+    p('== ONS expenditure components in other datasets')
+    for cd in ['abjr', 'npqx', 'cafu', 'nmry']:
+        for ds in ['pn2', 'ukea', 'qna', 'cxnv']:
+            check(cd + ds, lambda cd=cd, ds=ds: ons(f'economy/grossdomesticproductgdp/timeseries/{cd}/{ds}'))
+    p('== BoE growth codes')
+    check('boe', lambda: boe(['LPMBZ2K', 'LPMZO8K', 'LPMVTYI', 'LPMB4TC', 'LPMVWNU', 'LPMVWNZ', 'LPMB62Q', 'LPMVQJW']))
+    p('== SIE core yoy check (core index Nov 2025 vs Nov 2026)')
+    def sie_core():
+        h = {'Bmx-Token': SIE_TOKEN, 'Accept': 'application/json', **UA}
+        r = get('https://www.banxico.org.mx/SieAPIRest/service/v1/series/SP74625,SP30578/datos/2024-11-01/2026-12-31', headers=h, timeout=60)
+        for s in r.json()['bmx']['series']:
+            d = {x['fecha'][6:] + '-' + x['fecha'][3:5]: float(x['dato'].replace(',', '')) for x in s['datos'] if x['dato'] not in ('N/E', '')}
+            ks = sorted(d)
+            if s['idSerie'] == 'SP74625':
+                for k in ks[-3:]:
+                    y0 = str(int(k[:4]) - 1) + k[4:]
+                    if y0 in d: p(f'  core yoy {k}: {round((d[k] / d[y0] - 1) * 100, 3)}')
+            else: p(f'  headline yoy last: {ks[-3:]} {[d[k] for k in ks[-3:]]}')
+    check('sie core', sie_core)
+    p('== worldperatio US history (detailPE_data)')
+    def wpr():
+        html = get('https://worldperatio.com/area/united-states/').text
+        m = re.search(r'detailPE_data\s*=\s*\[(.*?)\];', html, re.S)
+        if not m: p('  no detailPE_data'); return
+        pts = re.findall(r'Date\.UTC\((\d+),\s*(\d+),\s*\d+\)\s*,\s*([\d.]+)\]', m.group(1))
+        d = {f'{y}-{int(mo) + 1:02d}': float(v) for y, mo, v in pts if int(y) >= 2018}
+        ks = sorted(d); p(f'  OK {len(ks)} months {ks[0]}..{ks[-1]}; samples ' + ', '.join(f'{k}={d[k]}' for k in ks if k[5:] in ('01', '07') or k == ks[-1]))
+    check('worldperatio', wpr)
     open(os.path.join(os.path.dirname(__file__), 'probe_phase1.txt'), 'w').write('\n'.join(OUT) + '\n')
