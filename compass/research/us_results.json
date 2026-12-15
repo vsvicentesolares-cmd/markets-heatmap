@@ -1,0 +1,218 @@
+{
+ "layer1": {
+  "prototype 1995-2026": {
+   "n": 375,
+   "exact": 38,
+   "level": 59,
+   "direction": 65
+  },
+  "prototype 2019-2026": {
+   "n": 89,
+   "exact": 43,
+   "level": 63,
+   "direction": 63
+  },
+  "compass 2019-2026": {
+   "n": 86,
+   "exact": 56,
+   "level": 95,
+   "direction": 56
+  },
+  "compass clock alone 2019-2026": {
+   "n": 86,
+   "exact": 55,
+   "level": 97,
+   "direction": 58
+  },
+  "OECD CLI quadrant 1995-2026": {
+   "n": 377,
+   "exact": 50,
+   "level": 66,
+   "direction": 67
+  },
+  "OECD CLI quadrant 2019-2026": {
+   "n": 89,
+   "exact": 25,
+   "level": 33,
+   "direction": 46
+  },
+  "our level + CFNAI-MA3 momentum 1995-2026": {
+   "n": 377,
+   "exact": 37,
+   "level": 59,
+   "direction": 64
+  },
+  "prototype, 2 series, latest data 1995-2026": {
+   "n": 375,
+   "exact": 37,
+   "level": 58,
+   "direction": 64
+  },
+  "prototype, 2 series, first-release data 1995-2026": {
+   "n": 375,
+   "exact": 37,
+   "level": 56,
+   "direction": 62
+  },
+  "always the most common phase 1995-2026": {
+   "n": 377,
+   "exact": 31,
+   "phase": "II"
+  }
+ },
+ "layer2": {
+  "target": "gap lower in 12 months; share of months where it was: 39%",
+  "all leading indicators": {
+   "n": 308,
+   "auc": 0.6,
+   "brier": 0.267,
+   "hit": 61
+  },
+  "yield curve only": {
+   "n": 308,
+   "auc": 0.57,
+   "brier": 0.247,
+   "hit": 61
+  },
+  "OECD CLI only": {
+   "n": 308,
+   "auc": 0.59,
+   "brier": 0.24,
+   "hit": 66
+  },
+  "all leading, 2019+": {
+   "n": 80,
+   "auc": 0.44,
+   "brier": 0.316,
+   "hit": 44
+  },
+  "yield curve only, 2019+": {
+   "n": 80,
+   "auc": 0.43,
+   "brier": 0.299,
+   "hit": 40
+  },
+  "CLI only, 2019+": {
+   "n": 80,
+   "auc": 0.6,
+   "brier": 0.25,
+   "hit": 60
+  },
+  "compass (III/IV = downturn ahead), 2019+": {
+   "n": 77,
+   "hit": 36
+  },
+  "OECD CLI quadrant (III/IV = downturn ahead)": {
+   "n": 308,
+   "hit": 58
+  },
+  "coefficients (standardised, full sample)": {
+   "cli": 0.59,
+   "curve_ch6": 0.58,
+   "cli_ch3": -0.55,
+   "curve": -0.54,
+   "claims_ch6": -0.5,
+   "baa_ch6": 0.48,
+   "nfci": 0.39,
+   "spx_6m": -0.34,
+   "sent_ch6": 0.29,
+   "hours_ch6": -0.23,
+   "baa": -0.21,
+   "sahm": -0.08,
+   "permits_ch6": 0.07
+  }
+ },
+ "latest": {
+  "month": "2026-09-01",
+  "level G": -0.18,
+  "momentum F3": 0.03,
+  "prototype phase": "I",
+  "compass phase": "II",
+  "truth phase (latest CBO data, ex post)": NaN,
+  "P(gap lower in 12m), all leading": 0.37,
+  "as of": "2026-09-01",
+  "P, yield curve only": 0.44,
+  "P(recession within 12m), curve only": 0.13,
+  "P(recession within 12m), all leading": 0.04
+ },
+ "layer1_vs_statistical_trend": {
+  "prototype 1995-2026": {
+   "n": 375,
+   "exact": 31,
+   "level": 54,
+   "direction": 57
+  },
+  "prototype 2019-2026": {
+   "n": 89,
+   "exact": 31,
+   "level": 53,
+   "direction": 62
+  },
+  "compass 2019-2026": {
+   "n": 86,
+   "exact": 34,
+   "level": 60,
+   "direction": 57
+  },
+  "OECD CLI quadrant 1995-2026": {
+   "n": 377,
+   "exact": 37,
+   "level": 59,
+   "direction": 63
+  },
+  "OECD CLI quadrant 2019-2026": {
+   "n": 89,
+   "exact": 34,
+   "level": 56,
+   "direction": 49
+  },
+  "agreement of the two truths 1995-2026": {
+   "n": 377,
+   "exact": 46,
+   "level": 61,
+   "direction": 78
+  }
+ },
+ "layer2_6": {
+  "target": "gap lower in 6 months; base 42%",
+  "all leading": {
+   "n": 314,
+   "auc": 0.71,
+   "brier": 0.221,
+   "hit": 64
+  },
+  "curve only": {
+   "n": 314,
+   "auc": 0.53,
+   "brier": 0.251,
+   "hit": 56
+  },
+  "CLI only": {
+   "n": 314,
+   "auc": 0.62,
+   "brier": 0.236,
+   "hit": 61
+  }
+ },
+ "recession12": {
+  "target": "NBER recession in the next 12 months (expansion months only); events since 2000: 2001, 2008, 2020",
+  "all leading": {
+   "n": 283,
+   "auc": 0.79,
+   "brier": 0.153,
+   "hit": 81
+  },
+  "curve only": {
+   "n": 283,
+   "auc": 0.83,
+   "brier": 0.14,
+   "hit": 80
+  },
+  "CLI only": {
+   "n": 283,
+   "auc": 0.46,
+   "brier": 0.126,
+   "hit": 86
+  }
+ }
+}
