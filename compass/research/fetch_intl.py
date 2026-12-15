@@ -87,7 +87,7 @@ except Exception as e: LOG.append(f'OECD CLI: FAIL {e!r}'[:200])
 # ---- OECD financial markets (3M rate, 10Y rate, share prices)
 try:
     df = oecd('OECD.SDD.STES,DSD_STES@DF_FINMARK,', 'EA20+GBR+MEX.M.........')
-    LOG.append('FINMARK measures: ' + json.dumps(df.groupby(['REF_AREA', 'MEASURE']).size().to_dict(), default=str)[:600])
+    LOG.append('FINMARK measures: ' + str(df.groupby(['REF_AREA', 'MEASURE']).size().to_dict())[:600])
     for cc, a in AREA.items():
         for meas, nm in (('IR3TIB', 'rate3m'), ('IRLT', 'rate10y'), ('SHARE', 'shares')):
             g = df[(df['REF_AREA'] == a) & (df['MEASURE'] == meas)]
@@ -138,7 +138,8 @@ put('mx', 'gdp_fred', lambda: fred('NGDPRSAXDCMXQ', 'q'))
 # ---- euro area national/Eurostat monthly
 put('ez', 'ip_es', lambda: eurostat('sts_inpr_m', [('geo', 'EA20'), ('unit', 'I21'), ('s_adj', 'SCA'), ('nace_r2', 'B-D'), ('sinceTimePeriod', '1985-01')]))
 put('ez', 'retail_es', lambda: eurostat('sts_trtu_m', [('geo', 'EA20'), ('unit', 'I21'), ('s_adj', 'SCA'), ('nace_r2', 'G47'), ('indic_bt', 'VOL_SLS'), ('sinceTimePeriod', '1985-01')]))
-put('ez', 'unemp_es', lambda: eurostat('une_rt_m', [('geo', 'EA20'), ('s_adj', 'SA'), ('age', 'TOTAL'), ('sex', 'T'), ('unit', 'PC_ACT'), ('sinceTimePeriod', '1985-01')]))
+put('ez', 'unemp_es', lambda: eurostat('une_rt_m', [('geo', 'EA'), ('s_adj', 'SA'), ('age', 'TOTAL'), ('sex', 'T'), ('unit', 'PC_ACT'), ('sinceTimePeriod', '1985-01')]))
+put('ez', 'unemp_fred', lambda: fred('LRHUTTTTEZM156S'))
 put('ez', 'esi', lambda: eurostat('ei_bssi_m_r2', [('geo', 'EA20'), ('s_adj', 'SA'), ('indic', 'BS-ESI-I'), ('sinceTimePeriod', '1985-01')]))
 put('ez', 'rate10y_fred', lambda: fred('IRLTLT01EZM156N'))
 put('ez', 'rate3m_fred', lambda: fred('IR3TIB01EZM156N'))
