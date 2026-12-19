@@ -32,6 +32,14 @@
 "shAt": "2026-12-13"
 },
 {
+"t": "AMC",
+"y": "AMC.L",
+"n": "Airtel Mobile Commerce",
+"s": "Investment Banking and Brokerage Services",
+"sh": 2700000000.0,
+"shAt": "2026-12-19"
+},
+{
 "t": "ALW",
 "y": "ALW.L",
 "n": "Alliance Witan",
@@ -365,14 +373,6 @@
 "n": "ICG",
 "s": "Investment Banking and Brokerage Services",
 "sh": 285916209.0,
-"shAt": "2026-12-13"
-},
-{
-"t": "IGG",
-"y": "IGG.L",
-"n": "IG Group",
-"s": "Investment Banking and Brokerage Services",
-"sh": 353731838.0,
 "shAt": "2026-12-13"
 },
 {
