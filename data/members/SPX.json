@@ -104,14 +104,6 @@
 "shAt": "2026-12-20"
 },
 {
-"t": "ARE",
-"y": "ARE",
-"n": "Alexandria Real Estate Equities",
-"s": "Real Estate",
-"sh": 174160645.0,
-"shAt": "2026-12-20"
-},
-{
 "t": "ALGN",
 "y": "ALGN",
 "n": "Align Technology",
@@ -149,7 +141,7 @@
 "n": "Alphabet Inc. (Class A)",
 "s": "Communication Services",
 "sh": 5888000000.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "GOOG",
@@ -157,7 +149,7 @@
 "n": "Alphabet Inc. (Class C)",
 "s": "Communication Services",
 "sh": 5579000000.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "MO",
@@ -774,6 +766,14 @@
 "s": "Communication Services",
 "sh": 114454221.0,
 "shAt": "2026-12-20"
+},
+{
+"t": "LNG",
+"y": "LNG",
+"n": "Cheniere Energy",
+"s": "Energy",
+"sh": 204203914.0,
+"shAt": "2026-12-23"
 },
 {
 "t": "CVX",
@@ -1613,7 +1613,7 @@
 "n": "Fox Corporation (Class A)",
 "s": "Communication Services",
 "sh": 201552650.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "FOX",
@@ -1621,7 +1621,7 @@
 "n": "Fox Corporation (Class B)",
 "s": "Communication Services",
 "sh": 220248764.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "BEN",
@@ -2560,14 +2560,6 @@
 "shAt": "2026-12-20"
 },
 {
-"t": "MOS",
-"y": "MOS",
-"n": "Mosaic Company (The)",
-"s": "Materials",
-"sh": 317903655.0,
-"shAt": "2026-12-20"
-},
-{
 "t": "MSI",
 "y": "MSI",
 "n": "Motorola Solutions",
@@ -2621,7 +2613,7 @@
 "n": "News Corp (Class A)",
 "s": "Communication Services",
 "sh": 358254762.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "NWS",
@@ -2629,7 +2621,7 @@
 "n": "News Corp (Class B)",
 "s": "Communication Services",
 "sh": 178920372.0,
-"shAt": "2026-12-22"
+"shAt": "2026-12-23"
 },
 {
 "t": "NEE",
@@ -3150,6 +3142,14 @@
 "s": "Industrials",
 "sh": 109758673.0,
 "shAt": "2026-12-20"
+},
+{
+"t": "ROIV",
+"y": "ROIV",
+"n": "Roivant Sciences",
+"s": "Health Care",
+"sh": 724561460.0,
+"shAt": "2026-12-23"
 },
 {
 "t": "ROL",
